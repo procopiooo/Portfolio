@@ -1,4 +1,4 @@
-import { ReactNode, useState, useEffect } from "react";
+import React, { ReactNode, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
   Github, 
@@ -31,11 +31,11 @@ const PixelDevTag = () => (
     className="flex items-center ml-1 gap-1.5"
   >
     <div className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 flex items-center">
-      <span className="font-mono text-[11px] font-bold text-emerald-400 uppercase tracking-tight shadow-emerald-500/20">ROOT</span>
+      <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-tight">ROOT</span>
     </div>
     <div className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 flex items-center">
-      <span className="font-mono text-[10px] font-bold text-emerald-400 tracking-widest uppercase">
-        <span className="animate-pulse">.</span>DEV
+      <span className="text-[9px] font-bold text-emerald-400 tracking-widest uppercase">
+        .DEV
       </span>
     </div>
   </motion.div>
@@ -79,6 +79,15 @@ export default function App() {
     { id: "contato", label: "Contato" },
   ];
 
+  const handleNavClick = (e: React.MouseEvent, id: string) => {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+      window.history.pushState(null, "", window.location.pathname);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#050505] text-zinc-100 selection:bg-emerald-500/30 selection:text-emerald-200 font-sans antialiased overflow-x-hidden">
       {/* Background Glows */}
@@ -90,21 +99,21 @@ export default function App() {
       {/* Navigation */}
       <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl">
         <div className="glass rounded-full px-6 py-3 flex items-center justify-between border border-white/10 bg-black/40 backdrop-blur-xl">
-          <div className="flex items-center gap-2">
-            <motion.a 
-              href="#hero"
+          <div className="flex items-center gap-2 mx-auto md:mx-0">
+            <motion.button 
+              onClick={(e) => handleNavClick(e as any, "hero")}
               whileHover={{ scale: 1.05 }}
               className="font-display font-bold text-2xl text-emerald-500 tracking-widest uppercase"
             >
               MP
-            </motion.a>
+            </motion.button>
             <PixelDevTag />
           </div>
-          <div className="flex gap-1 md:gap-4">
+          <div className="hidden md:flex gap-1 md:gap-4">
             {navItems.map((item) => (
-              <a 
+              <button 
                 key={item.id}
-                href={`#${item.id}`} 
+                onClick={(e) => handleNavClick(e as any, item.id)} 
                 className={`relative px-3 py-1 text-xs md:text-sm font-medium transition-all duration-300 rounded-full ${
                   activeSection === item.id 
                     ? "text-white" 
@@ -119,7 +128,7 @@ export default function App() {
                     transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                   />
                 )}
-              </a>
+              </button>
             ))}
           </div>
         </div>
