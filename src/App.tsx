@@ -28,16 +28,10 @@ const PixelDevTag = () => (
     transition={{ duration: 0.5, delay: 0.5 }}
     className="flex items-center ml-1"
   >
-    <div className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-1.5">
-      <div className="flex gap-0.5">
-        <motion.div 
-          animate={{ opacity: [1, 0.5, 1] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="w-1.5 h-1.5 bg-emerald-500 rounded-full"
-        />
-      </div>
+    <div className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-2">
+      <span className="font-mono text-[9px] font-bold text-emerald-500/50 uppercase tracking-tighter">ROOT</span>
       <span className="font-mono text-[10px] font-bold text-emerald-500 tracking-widest uppercase">
-        DEV<span className="animate-pulse">.</span>
+        <span className="animate-pulse">.</span>DEV
       </span>
     </div>
   </motion.div>
@@ -96,7 +90,7 @@ export default function App() {
             <motion.a 
               href="#hero"
               whileHover={{ scale: 1.05 }}
-              className="font-mono font-black text-xl text-emerald-500 tracking-tighter"
+              className="font-display font-bold text-2xl text-emerald-500 tracking-widest uppercase"
             >
               MP
             </motion.a>
@@ -146,7 +140,7 @@ export default function App() {
             </motion.span>
           </div>
           
-          <h1 className="text-6xl md:text-8xl font-black tracking-tighter mb-8 bg-gradient-to-b from-white to-zinc-500 bg-clip-text text-transparent leading-[0.9]">
+          <h1 className="text-5xl md:text-8xl font-display font-bold tracking-tight mb-8 bg-gradient-to-b from-white to-zinc-500 bg-clip-text text-transparent leading-[0.9] uppercase">
             {name.split(' ').map((word, i) => (
               <span key={i} className="block">{word}</span>
             ))}
@@ -158,7 +152,9 @@ export default function App() {
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
             <motion.a 
-              href="#contato" 
+              href="https://wa.me/5544933001120" 
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="group px-10 py-5 bg-emerald-500 text-black rounded-2xl font-bold flex items-center gap-2 transition-all shadow-[0_0_40px_rgba(16,185,129,0.2)] hover:shadow-[0_0_60px_rgba(16,185,129,0.4)]"
@@ -169,7 +165,7 @@ export default function App() {
               <a href="#" className="p-5 bg-zinc-900/50 border border-white/5 rounded-2xl hover:border-emerald-500/50 hover:text-emerald-400 transition-all backdrop-blur-sm">
                 <Github size={22} />
               </a>
-              <a href="#" className="p-5 bg-zinc-900/50 border border-white/5 rounded-2xl hover:border-emerald-500/50 hover:text-emerald-400 transition-all backdrop-blur-sm">
+              <a href="https://www.linkedin.com/in/mateus-procopio-2562a82b3/" target="_blank" rel="noopener noreferrer" className="p-5 bg-zinc-900/50 border border-white/5 rounded-2xl hover:border-emerald-500/50 hover:text-emerald-400 transition-all backdrop-blur-sm">
                 <Linkedin size={22} />
               </a>
             </div>
@@ -189,7 +185,7 @@ export default function App() {
               Construindo o futuro da web com <span className="text-emerald-500">precisão</span> e criatividade.
             </h2>
             <p className="text-zinc-400 text-lg leading-relaxed mb-10 font-light">
-              Meu nome é <span className="text-white font-medium">{fullName}</span>. Atualmente mergulhado no mundo do desenvolvimento de sistemas, busco a excelência técnica em cada linha de código. Minha base em infraestrutura de servidores me dá uma visão única sobre como as aplicações devem performar em produção.
+              Meu nome é <span className="text-white font-display font-bold uppercase tracking-wider">{fullName}</span>. Atualmente mergulhado no mundo do desenvolvimento de sistemas, busco a excelência técnica em cada linha de código. Minha base em infraestrutura de servidores me dá uma visão única sobre como as aplicações devem performar em produção.
             </p>
             
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12">
@@ -399,7 +395,7 @@ export default function App() {
             </motion.a>
             
             <div className="flex flex-wrap justify-center gap-8 mt-4">
-              <a href="#" className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors font-mono text-sm tracking-widest uppercase">
+              <a href="https://www.linkedin.com/in/mateus-procopio-2562a82b3/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors font-mono text-sm tracking-widest uppercase">
                 <Linkedin size={18} className="text-emerald-500" /> LinkedIn
               </a>
               <a href="#" className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors font-mono text-sm tracking-widest uppercase">
@@ -413,14 +409,14 @@ export default function App() {
       {/* Footer */}
       <footer className="py-20 border-t border-white/5 text-center relative">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
-          <span className="font-mono font-black text-2xl text-emerald-500">MP</span>
+          <span className="font-display font-bold text-3xl text-emerald-500 uppercase tracking-widest">MP</span>
           <p className="text-zinc-500 text-sm font-light">
-            © {new Date().getFullYear()} Mateus Procopio. Todos os direitos reservados.
+            © {new Date().getFullYear()} <span className="font-display font-medium uppercase tracking-wider">Mateus Procopio</span>. Todos os direitos reservados.
           </p>
           <div className="flex gap-6">
-            <a href="#" className="text-zinc-500 hover:text-white transition-colors"><Mail size={20} /></a>
+            <a href="mailto:mateus22rodrigues@gmail.com" className="text-zinc-500 hover:text-white transition-colors"><Mail size={20} /></a>
             <a href="#" className="text-zinc-500 hover:text-white transition-colors"><Github size={20} /></a>
-            <a href="#" className="text-zinc-500 hover:text-white transition-colors"><Linkedin size={20} /></a>
+            <a href="https://www.linkedin.com/in/mateus-procopio-2562a82b3/" target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-white transition-colors"><Linkedin size={20} /></a>
           </div>
         </div>
       </footer>
