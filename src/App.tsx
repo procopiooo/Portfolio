@@ -1,0 +1,429 @@
+import { ReactNode, useState, useEffect } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { 
+  Github, 
+  Linkedin, 
+  Mail, 
+  ExternalLink, 
+  Code2, 
+  Server, 
+  GraduationCap, 
+  ChevronRight,
+  Terminal,
+  Cpu,
+  ArrowRight,
+  Sparkles
+} from "lucide-react";
+
+const Section = ({ children, id, className = "" }: { children: ReactNode, id?: string, className?: string }) => (
+  <section id={id} className={`py-24 px-6 md:px-12 max-w-7xl mx-auto ${className}`}>
+    {children}
+  </section>
+);
+
+const PixelDevTag = () => (
+  <motion.div
+    initial={{ opacity: 0, x: -10 }}
+    animate={{ opacity: 1, x: 0 }}
+    transition={{ duration: 0.5, delay: 0.5 }}
+    className="flex items-center ml-1"
+  >
+    <div className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-1.5">
+      <div className="flex gap-0.5">
+        <motion.div 
+          animate={{ opacity: [1, 0.5, 1] }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+          className="w-1.5 h-1.5 bg-emerald-500 rounded-full"
+        />
+      </div>
+      <span className="font-mono text-[10px] font-bold text-emerald-500 tracking-widest uppercase">
+        DEV<span className="animate-pulse">.</span>
+      </span>
+    </div>
+  </motion.div>
+);
+
+export default function App() {
+  const name = "Mateus Procopio";
+  const fullName = "Mateus Procopio Rodrigues da Silva";
+  const [activeSection, setActiveSection] = useState("hero");
+
+  // Intersection Observer to track active section
+  useEffect(() => {
+    const sections = ["hero", "sobre", "formacao", "projetos", "contato"];
+    const observerOptions = {
+      root: null,
+      rootMargin: "-20% 0px -70% 0px",
+      threshold: 0
+    };
+
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const navItems = [
+    { id: "sobre", label: "Sobre" },
+    { id: "formacao", label: "Formação" },
+    { id: "projetos", label: "Projetos" },
+    { id: "contato", label: "Contato" },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#050505] text-zinc-100 selection:bg-emerald-500/30 selection:text-emerald-200 font-sans antialiased overflow-x-hidden">
+      {/* Background Glows */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-emerald-500/10 blur-[120px] rounded-full"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/10 blur-[120px] rounded-full"></div>
+      </div>
+
+      {/* Navigation */}
+      <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl">
+        <div className="glass rounded-full px-6 py-3 flex items-center justify-between border border-white/10 bg-black/40 backdrop-blur-xl">
+          <div className="flex items-center gap-2">
+            <motion.a 
+              href="#hero"
+              whileHover={{ scale: 1.05 }}
+              className="font-mono font-black text-xl text-emerald-500 tracking-tighter"
+            >
+              MP
+            </motion.a>
+            <PixelDevTag />
+          </div>
+          <div className="flex gap-1 md:gap-4">
+            {navItems.map((item) => (
+              <a 
+                key={item.id}
+                href={`#${item.id}`} 
+                className={`relative px-3 py-1 text-xs md:text-sm font-medium transition-all duration-300 rounded-full ${
+                  activeSection === item.id 
+                    ? "text-white" 
+                    : "text-zinc-400 hover:text-zinc-200"
+                }`}
+              >
+                {item.label}
+                {activeSection === item.id && (
+                  <motion.div 
+                    layoutId="activeNav"
+                    className="absolute inset-0 bg-emerald-500/20 border border-emerald-500/30 rounded-full -z-10"
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                  />
+                )}
+              </a>
+            ))}
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <Section id="hero" className="pt-48 pb-32 flex flex-col items-center text-center relative">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="relative"
+        >
+          <div className="absolute -top-12 left-1/2 -translate-x-1/2 whitespace-nowrap">
+            <motion.span 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              className="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em] flex items-center gap-2"
+            >
+              <Sparkles size={12} /> Disponível para Freelance
+            </motion.span>
+          </div>
+          
+          <h1 className="text-6xl md:text-8xl font-black tracking-tighter mb-8 bg-gradient-to-b from-white to-zinc-500 bg-clip-text text-transparent leading-[0.9]">
+            {name.split(' ').map((word, i) => (
+              <span key={i} className="block">{word}</span>
+            ))}
+          </h1>
+          
+          <p className="text-lg md:text-xl text-zinc-400 max-w-xl mx-auto mb-12 leading-relaxed font-light">
+            Transformando código em experiências digitais de alto impacto. Estudante de <span className="text-emerald-400 font-medium">ADS</span> & Desenvolvedor focado em <span className="text-blue-400 font-medium">HTML, CSS, JS & IA</span>.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <motion.a 
+              href="#contato" 
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="group px-10 py-5 bg-emerald-500 text-black rounded-2xl font-bold flex items-center gap-2 transition-all shadow-[0_0_40px_rgba(16,185,129,0.2)] hover:shadow-[0_0_60px_rgba(16,185,129,0.4)]"
+            >
+              Vamos conversar <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+            </motion.a>
+            <div className="flex gap-4">
+              <a href="#" className="p-5 bg-zinc-900/50 border border-white/5 rounded-2xl hover:border-emerald-500/50 hover:text-emerald-400 transition-all backdrop-blur-sm">
+                <Github size={22} />
+              </a>
+              <a href="#" className="p-5 bg-zinc-900/50 border border-white/5 rounded-2xl hover:border-emerald-500/50 hover:text-emerald-400 transition-all backdrop-blur-sm">
+                <Linkedin size={22} />
+              </a>
+            </div>
+          </div>
+        </motion.div>
+      </Section>
+
+      {/* About Section */}
+      <Section id="sobre" className="relative">
+        <div className="grid lg:grid-cols-12 gap-16 items-center">
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-4 mb-8">
+              <div className="h-px w-12 bg-emerald-500/50"></div>
+              <span className="text-emerald-500 font-mono text-sm tracking-widest uppercase">Sobre Mim</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold mb-8 leading-tight">
+              Construindo o futuro da web com <span className="text-emerald-500">precisão</span> e criatividade.
+            </h2>
+            <p className="text-zinc-400 text-lg leading-relaxed mb-10 font-light">
+              Meu nome é <span className="text-white font-medium">{fullName}</span>. Atualmente mergulhado no mundo do desenvolvimento de sistemas, busco a excelência técnica em cada linha de código. Minha base em infraestrutura de servidores me dá uma visão única sobre como as aplicações devem performar em produção.
+            </p>
+            
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12">
+              {[
+                { name: "HTML", color: "text-orange-500", bg: "bg-orange-500/10" },
+                { name: "CSS", color: "text-blue-500", bg: "bg-blue-500/10" },
+                { name: "JavaScript", color: "text-yellow-500", bg: "bg-yellow-500/10" },
+                { name: "AI Coding", color: "text-purple-500", bg: "bg-purple-500/10" }
+              ].map((skill) => (
+                <div key={skill.name} className={`p-4 rounded-2xl ${skill.bg} border border-white/5 flex flex-col items-center justify-center gap-2 group hover:border-white/10 transition-all`}>
+                  <span className={`text-xs font-bold uppercase tracking-widest ${skill.color}`}>{skill.name}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-6 mt-8">
+              <div className="p-6 rounded-3xl bg-zinc-900/40 border border-white/5 hover:border-emerald-500/20 transition-all group">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <Terminal className="text-emerald-500" size={24} />
+                </div>
+                <h3 className="text-lg font-bold mb-2">Desenvolvimento</h3>
+                <p className="text-sm text-zinc-500 leading-relaxed">Criação de interfaces modernas e funcionais utilizando as melhores práticas do mercado.</p>
+              </div>
+              <div className="p-6 rounded-3xl bg-zinc-900/40 border border-white/5 hover:border-blue-500/20 transition-all group">
+                <div className="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <Sparkles className="text-blue-500" size={24} />
+                </div>
+                <h3 className="text-lg font-bold mb-2">No-Code & IA</h3>
+                <p className="text-sm text-zinc-500 leading-relaxed">Uso estratégico de Inteligência Artificial para acelerar o desenvolvimento e prototipagem.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div className="lg:col-span-5 relative">
+            <motion.div 
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="relative z-10"
+            >
+              <div className="aspect-[4/5] rounded-[3rem] overflow-hidden border border-white/10 bg-zinc-900 group">
+                <img 
+                  src="https://picsum.photos/seed/mateus-pro/800/1000" 
+                  alt="Mateus Procopio" 
+                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 group-hover:scale-105"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
+              </div>
+              
+              {/* Floating Badge */}
+              <motion.div 
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -bottom-8 -left-8 p-8 glass rounded-3xl border border-white/10 shadow-2xl max-w-[220px] backdrop-blur-2xl bg-white/5"
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-400">Status</span>
+                </div>
+                <p className="text-sm font-medium text-zinc-200 leading-snug italic">
+                  "Transformando desafios em soluções escaláveis."
+                </p>
+              </motion.div>
+            </motion.div>
+            
+            {/* Decorative circles */}
+            <div className="absolute -top-12 -right-12 w-64 h-64 bg-emerald-500/5 blur-[80px] rounded-full -z-10"></div>
+          </div>
+        </div>
+      </Section>
+
+      {/* Education Section */}
+      <Section id="formacao" className="relative">
+        <div className="text-center mb-20">
+          <span className="text-emerald-500 font-mono text-sm tracking-[0.3em] uppercase mb-4 block">Trajetória</span>
+          <h2 className="text-4xl md:text-6xl font-black tracking-tight">Formação Acadêmica</h2>
+        </div>
+        
+        <div className="grid md:grid-cols-2 gap-8">
+          <motion.div 
+            whileHover={{ y: -10 }}
+            className="group p-10 rounded-[3rem] bg-zinc-900/30 border border-white/5 hover:border-emerald-500/30 transition-all relative overflow-hidden"
+          >
+            <div className="relative z-10">
+              <div className="w-16 h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-emerald-500 group-hover:text-black transition-all duration-500">
+                <GraduationCap size={32} />
+              </div>
+              <span className="text-emerald-500 font-mono text-xs mb-2 block">Graduação</span>
+              <h3 className="text-2xl font-bold mb-4">Análise e Desenvolvimento de Sistemas</h3>
+              <p className="text-zinc-300 font-medium mb-6">Faculdade Descomplica</p>
+              <p className="text-zinc-500 leading-relaxed font-light">
+                Foco em arquitetura de sistemas, desenvolvimento ágil e tecnologias emergentes do ecossistema de software.
+              </p>
+            </div>
+            <div className="absolute top-0 right-0 p-10 opacity-5 group-hover:opacity-10 transition-opacity">
+              <GraduationCap size={120} />
+            </div>
+          </motion.div>
+
+          <motion.div 
+            whileHover={{ y: -10 }}
+            className="group p-10 rounded-[3rem] bg-zinc-900/30 border border-white/5 hover:border-blue-500/30 transition-all relative overflow-hidden"
+          >
+            <div className="relative z-10">
+              <div className="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-blue-500 group-hover:text-black transition-all duration-500">
+                <Cpu size={32} />
+              </div>
+              <span className="text-blue-500 font-mono text-xs mb-2 block">Especialização</span>
+              <h3 className="text-2xl font-bold mb-4">Analista de Servidor</h3>
+              <p className="text-blue-300 font-medium mb-6">Forum Telecom</p>
+              <p className="text-zinc-500 leading-relaxed font-light">
+                Domínio técnico em infraestrutura crítica, segurança de redes e gestão de ambientes de alta performance.
+              </p>
+            </div>
+            <div className="absolute top-0 right-0 p-10 opacity-5 group-hover:opacity-10 transition-opacity">
+              <Server size={120} />
+            </div>
+          </motion.div>
+        </div>
+      </Section>
+
+      {/* Projects Section */}
+      <Section id="projetos" className="relative">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+          <div>
+            <span className="text-emerald-500 font-mono text-sm tracking-[0.3em] uppercase mb-4 block">Portfolio</span>
+            <h2 className="text-4xl md:text-6xl font-black tracking-tight">Projetos Recentes</h2>
+          </div>
+          <motion.a 
+            href="#" 
+            whileHover={{ x: 5 }}
+            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors font-medium text-sm group"
+          >
+            Explorar GitHub <ArrowRight size={18} className="text-emerald-500 group-hover:translate-x-1 transition-transform" />
+          </motion.a>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {[1, 2, 3].map((i) => (
+            <motion.div 
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="group relative"
+            >
+              <div className="relative aspect-[16/10] rounded-[2rem] overflow-hidden border border-white/5 bg-zinc-900 mb-6">
+                <img 
+                  src={`https://picsum.photos/seed/dev-mateus-${i}/800/500`} 
+                  alt={`Projeto ${i}`} 
+                  className="w-full h-full object-cover opacity-40 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60"></div>
+                
+                <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                  <div className="flex gap-2">
+                    <a href="#" className="p-3 bg-white text-black rounded-xl hover:bg-emerald-500 transition-colors">
+                      <Github size={18} />
+                    </a>
+                    <a href="#" className="p-3 bg-white text-black rounded-xl hover:bg-emerald-500 transition-colors">
+                      <ExternalLink size={18} />
+                    </a>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="px-2">
+                <div className="flex gap-3 mb-3">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-500">Web App</span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-600">React</span>
+                </div>
+                <h3 className="text-xl font-bold mb-2 group-hover:text-emerald-500 transition-colors">Sistema de Gestão v{i}.0</h3>
+                <p className="text-zinc-500 text-sm leading-relaxed font-light">
+                  Uma solução completa desenvolvida para otimizar processos e melhorar a experiência do usuário final.
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Contact Section */}
+      <Section id="contato" className="relative overflow-hidden rounded-[4rem] bg-zinc-900/50 border border-white/5 my-20">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 right-0 w-full h-full bg-emerald-500/5 blur-[120px] rounded-full translate-x-1/2 -translate-y-1/2"></div>
+        </div>
+        
+        <div className="relative z-10 max-w-3xl mx-auto text-center py-12">
+          <span className="text-emerald-500 font-mono text-sm tracking-[0.3em] uppercase mb-8 block">Contato</span>
+          <h2 className="text-5xl md:text-7xl font-black mb-10 tracking-tighter leading-tight">
+            Vamos criar algo <span className="italic font-serif text-emerald-500">extraordinário</span>?
+          </h2>
+          
+          <div className="flex flex-col items-center gap-8">
+            <motion.a 
+              href="mailto:mateus22rodrigues@gmail.com" 
+              whileHover={{ scale: 1.05 }}
+              className="group relative px-12 py-6 bg-white text-black rounded-[2rem] font-black text-xl flex items-center gap-4 overflow-hidden"
+            >
+              <div className="absolute inset-0 bg-emerald-500 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+              <span className="relative z-10 flex items-center gap-4 group-hover:text-white transition-colors">
+                <Mail size={24} /> Me envie um e-mail
+              </span>
+            </motion.a>
+            
+            <div className="flex flex-wrap justify-center gap-8 mt-4">
+              <a href="#" className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors font-mono text-sm tracking-widest uppercase">
+                <Linkedin size={18} className="text-emerald-500" /> LinkedIn
+              </a>
+              <a href="#" className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors font-mono text-sm tracking-widest uppercase">
+                <Github size={18} className="text-emerald-500" /> GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* Footer */}
+      <footer className="py-20 border-t border-white/5 text-center relative">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+          <span className="font-mono font-black text-2xl text-emerald-500">MP</span>
+          <p className="text-zinc-500 text-sm font-light">
+            © {new Date().getFullYear()} Mateus Procopio. Todos os direitos reservados.
+          </p>
+          <div className="flex gap-6">
+            <a href="#" className="text-zinc-500 hover:text-white transition-colors"><Mail size={20} /></a>
+            <a href="#" className="text-zinc-500 hover:text-white transition-colors"><Github size={20} /></a>
+            <a href="#" className="text-zinc-500 hover:text-white transition-colors"><Linkedin size={20} /></a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
