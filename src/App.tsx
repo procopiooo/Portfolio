@@ -26,11 +26,13 @@ const PixelDevTag = () => (
     initial={{ opacity: 0, x: -10 }}
     animate={{ opacity: 1, x: 0 }}
     transition={{ duration: 0.5, delay: 0.5 }}
-    className="flex items-center ml-1"
+    className="flex items-center ml-1 gap-1.5"
   >
-    <div className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-2">
-      <span className="font-mono text-[9px] font-bold text-emerald-500/50 uppercase tracking-tighter">ROOT</span>
-      <span className="font-mono text-[10px] font-bold text-emerald-500 tracking-widest uppercase">
+    <div className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 flex items-center">
+      <span className="font-mono text-[11px] font-bold text-emerald-400 uppercase tracking-tight shadow-emerald-500/20">ROOT</span>
+    </div>
+    <div className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 flex items-center">
+      <span className="font-mono text-[10px] font-bold text-emerald-400 tracking-widest uppercase">
         <span className="animate-pulse">.</span>DEV
       </span>
     </div>
