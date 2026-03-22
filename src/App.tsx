@@ -12,7 +12,9 @@ import {
   Terminal,
   Cpu,
   ArrowRight,
-  Sparkles
+  Sparkles,
+  Activity,
+  Layers
 } from "lucide-react";
 
 const Section = ({ children, id, className = "" }: { children: ReactNode, id?: string, className?: string }) => (
@@ -149,7 +151,7 @@ export default function App() {
           </h1>
           
           <p className="text-lg md:text-xl text-zinc-400 max-w-xl mx-auto mb-12 leading-relaxed font-light">
-            Transformando código em experiências digitais de alto impacto. Estudante de <span className="text-emerald-400 font-medium">ADS</span> & Desenvolvedor focado em <span className="text-blue-400 font-medium">HTML, CSS, JS & IA</span>.
+            Transformando código em experiências digitais de alto impacto. Estudante de <span className="text-emerald-400 font-medium">ADS</span> & Especialista em <span className="text-blue-400 font-medium">Infraestrutura, Redes & Desenvolvimento</span>.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
@@ -187,18 +189,22 @@ export default function App() {
               Construindo o futuro da web com <span className="text-emerald-500">precisão</span> e criatividade.
             </h2>
             <p className="text-zinc-400 text-lg leading-relaxed mb-10 font-light">
-              Meu nome é <span className="text-white font-display font-bold uppercase tracking-wider">{fullName}</span>. Atualmente mergulhado no mundo do desenvolvimento de sistemas, busco a excelência técnica em cada linha de código. Minha base em infraestrutura de servidores me dá uma visão única sobre como as aplicações devem performar em produção.
+              Meu nome é <span className="text-white font-display font-bold uppercase tracking-wider">{fullName}</span>. Atualmente mergulhado no mundo do desenvolvimento de sistemas e infraestrutura de redes, busco a excelência técnica em cada projeto. Com sólida experiência em <span className="text-emerald-400">Servidores Linux, Mikrotik e Virtualização Proxmox</span>, uno o poder do desenvolvimento com a robustez da infraestrutura para criar soluções completas e resilientes.
             </p>
             
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12">
               {[
-                { name: "HTML", color: "text-orange-500", bg: "bg-orange-500/10" },
-                { name: "CSS", color: "text-blue-500", bg: "bg-blue-500/10" },
-                { name: "JavaScript", color: "text-yellow-500", bg: "bg-yellow-500/10" },
-                { name: "AI Coding", color: "text-purple-500", bg: "bg-purple-500/10" }
+                { name: "HTML/CSS/JS", color: "text-orange-500", bg: "bg-orange-500/10" },
+                { name: "Mikrotik", color: "text-blue-500", bg: "bg-blue-500/10" },
+                { name: "Linux", color: "text-yellow-500", bg: "bg-yellow-500/10" },
+                { name: "Proxmox", color: "text-purple-500", bg: "bg-purple-500/10" },
+                { name: "Zabbix", color: "text-emerald-500", bg: "bg-emerald-500/10" },
+                { name: "Grafana", color: "text-orange-400", bg: "bg-orange-400/10" },
+                { name: "pfSense", color: "text-red-500", bg: "bg-red-500/10" },
+                { name: "Ubuntu Server", color: "text-orange-600", bg: "bg-orange-600/10" }
               ].map((skill) => (
                 <div key={skill.name} className={`p-4 rounded-2xl ${skill.bg} border border-white/5 flex flex-col items-center justify-center gap-2 group hover:border-white/10 transition-all`}>
-                  <span className={`text-xs font-bold uppercase tracking-widest ${skill.color}`}>{skill.name}</span>
+                  <span className={`text-[10px] font-bold uppercase tracking-widest ${skill.color} text-center`}>{skill.name}</span>
                 </div>
               ))}
             </div>
@@ -297,14 +303,54 @@ export default function App() {
                 <Cpu size={32} />
               </div>
               <span className="text-blue-500 font-mono text-xs mb-2 block">Especialização</span>
-              <h3 className="text-2xl font-bold mb-4">Analista de Servidor</h3>
+              <h3 className="text-2xl font-bold mb-4">Analista de Redes</h3>
               <p className="text-blue-300 font-medium mb-6">Forum Telecom</p>
               <p className="text-zinc-500 leading-relaxed font-light">
-                Domínio técnico em infraestrutura crítica, segurança de redes e gestão de ambientes de alta performance.
+                Especialista em Redes, Mikrotik e Linux, focado em infraestrutura crítica e conectividade.
               </p>
             </div>
             <div className="absolute top-0 right-0 p-10 opacity-5 group-hover:opacity-10 transition-opacity">
               <Server size={120} />
+            </div>
+          </motion.div>
+
+          <motion.div 
+            whileHover={{ y: -10 }}
+            className="group p-10 rounded-[3rem] bg-zinc-900/30 border border-white/5 hover:border-emerald-500/30 transition-all relative overflow-hidden"
+          >
+            <div className="relative z-10">
+              <div className="w-16 h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-emerald-500 group-hover:text-black transition-all duration-500">
+                <Activity size={32} />
+              </div>
+              <span className="text-emerald-500 font-mono text-xs mb-2 block">Monitoramento</span>
+              <h3 className="text-2xl font-bold mb-4">Zabbix 7 + Grafana</h3>
+              <p className="text-emerald-300 font-medium mb-6">Observabilidade</p>
+              <p className="text-zinc-500 leading-relaxed font-light">
+                Implementação de dashboards avançados e monitoramento de infraestrutura em tempo real para alta disponibilidade.
+              </p>
+            </div>
+            <div className="absolute top-0 right-0 p-10 opacity-5 group-hover:opacity-10 transition-opacity">
+              <Activity size={120} />
+            </div>
+          </motion.div>
+
+          <motion.div 
+            whileHover={{ y: -10 }}
+            className="group p-10 rounded-[3rem] bg-zinc-900/30 border border-white/5 hover:border-blue-500/30 transition-all relative overflow-hidden"
+          >
+            <div className="relative z-10">
+              <div className="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-blue-500 group-hover:text-black transition-all duration-500">
+                <Layers size={32} />
+              </div>
+              <span className="text-blue-500 font-mono text-xs mb-2 block">Infraestrutura</span>
+              <h3 className="text-2xl font-bold mb-4">Servidores e Proxmox</h3>
+              <p className="text-blue-300 font-medium mb-6">Virtualização</p>
+              <p className="text-zinc-500 leading-relaxed font-light">
+                Gestão de ambientes virtualizados com Proxmox, incluindo ownCloud, Speedtest, pfSense e instalação de Ubuntu Server.
+              </p>
+            </div>
+            <div className="absolute top-0 right-0 p-10 opacity-5 group-hover:opacity-10 transition-opacity">
+              <Layers size={120} />
             </div>
           </motion.div>
         </div>
@@ -327,7 +373,11 @@ export default function App() {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {[1, 2, 3].map((i) => (
+          {[
+            { title: "Monitoramento Zabbix 7", tag: "Infra", tech: "Grafana", desc: "Dashboards avançados para monitoramento de servidores e ativos de rede em tempo real." },
+            { title: "Cluster Proxmox VE", tag: "Virtualização", tech: "Linux", desc: "Ambiente de alta disponibilidade com pfSense, Ubuntu Server e ownCloud." },
+            { title: "Gestão de Redes Mikrotik", tag: "Networking", tech: "RouterOS", desc: "Configuração de roteamento avançado, VPNs e segurança de perímetro." }
+          ].map((project, i) => (
             <motion.div 
               key={i}
               initial={{ opacity: 0, y: 20 }}
@@ -338,8 +388,8 @@ export default function App() {
             >
               <div className="relative aspect-[16/10] rounded-[2rem] overflow-hidden border border-white/5 bg-zinc-900 mb-6">
                 <img 
-                  src={`https://picsum.photos/seed/dev-mateus-${i}/800/500`} 
-                  alt={`Projeto ${i}`} 
+                  src={`https://picsum.photos/seed/dev-mateus-${i + 10}/800/500`} 
+                  alt={project.title} 
                   className="w-full h-full object-cover opacity-40 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
                   referrerPolicy="no-referrer"
                 />
@@ -359,12 +409,12 @@ export default function App() {
               
               <div className="px-2">
                 <div className="flex gap-3 mb-3">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-500">Web App</span>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-600">React</span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-500">{project.tag}</span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-600">{project.tech}</span>
                 </div>
-                <h3 className="text-xl font-bold mb-2 group-hover:text-emerald-500 transition-colors">Sistema de Gestão v{i}.0</h3>
+                <h3 className="text-xl font-bold mb-2 group-hover:text-emerald-500 transition-colors">{project.title}</h3>
                 <p className="text-zinc-500 text-sm leading-relaxed font-light">
-                  Uma solução completa desenvolvida para otimizar processos e melhorar a experiência do usuário final.
+                  {project.desc}
                 </p>
               </div>
             </motion.div>
