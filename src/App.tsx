@@ -245,9 +245,9 @@ export default function App() {
             >
               <div className="aspect-[4/5] rounded-[3rem] overflow-hidden border border-white/10 bg-zinc-900 group">
                 <img 
-                  src="https://picsum.photos/seed/mateus-pro/800/1000" 
+                  src="https://lh3.googleusercontent.com/d/1Rpwr_yx05ZrMWelMA06VCMWapwVJ2MWC" 
                   alt="Mateus Procopio" 
-                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 group-hover:scale-105"
+                  className="w-full h-full object-cover transition-all duration-1000 group-hover:scale-105"
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
