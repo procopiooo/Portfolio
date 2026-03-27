@@ -247,7 +247,7 @@ export default function App() {
                 <img 
                   src="/profile.png" 
                   alt="Mateus Procopio" 
-                  className="w-full h-full object-cover transition-all duration-1000 group-hover:scale-105"
+                  className="w-full h-full object-cover object-top transition-all duration-1000 group-hover:scale-105"
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
