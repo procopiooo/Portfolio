@@ -1,6 +1,5 @@
 import React, { ReactNode, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import profilePhoto from "./foto.png";
 import { 
   Github, 
   Linkedin, 
@@ -246,7 +245,7 @@ export default function App() {
             >
               <div className="aspect-[4/5] rounded-[3rem] overflow-hidden border border-white/10 bg-zinc-900 group">
                 <img 
-                  src={profilePhoto} 
+                  src={`${import.meta.env.BASE_URL}foto.png`} 
                   alt="Mateus Procopio" 
                   className="w-full h-full object-cover transition-all duration-1000 group-hover:scale-105"
                   referrerPolicy="no-referrer"
