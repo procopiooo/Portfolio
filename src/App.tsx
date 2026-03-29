@@ -385,10 +385,10 @@ export default function App() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {[
             {
-              title: "HomeNetSys",
+              title: "HomeNet Telecom",
               tag: "Sistema",
               tech: "Telecom",
-              desc: "Um sistema básico para HomeNet Telecom.",
+              desc: "Sistema de gestão desenvolvido para a HomeNet Telecom. Atualmente em fase de desenvolvimento ativo, com foco em otimizar processos internos e o atendimento ao cliente do provedor.",
               image: "/homenetsys.png",
               instagram: "https://www.instagram.com/homenetprovedor?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
               isEmpty: false
