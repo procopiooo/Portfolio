@@ -14,7 +14,8 @@ import {
   ArrowRight,
   Sparkles,
   Activity,
-  Layers
+  Layers,
+  Instagram
 } from "lucide-react";
 
 const Section = ({ children, id, className = "" }: { children: ReactNode, id?: string, className?: string }) => (
@@ -383,9 +384,17 @@ export default function App() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {[
-            { title: "Monitoramento Zabbix 7", tag: "Infra", tech: "Grafana", desc: "Dashboards avançados para monitoramento de servidores e ativos de rede em tempo real." },
-            { title: "Cluster Proxmox VE", tag: "Virtualização", tech: "Linux", desc: "Ambiente de alta disponibilidade com pfSense, Ubuntu Server e ownCloud." },
-            { title: "Gestão de Redes Mikrotik", tag: "Networking", tech: "RouterOS", desc: "Configuração de roteamento avançado, VPNs e segurança de perímetro." }
+            {
+              title: "HomeNetSys",
+              tag: "Sistema",
+              tech: "Telecom",
+              desc: "Um sistema básico para HomeNet Telecom.",
+              image: "/homenetsys.png",
+              instagram: "https://www.instagram.com/homenetprovedor?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
+              isEmpty: false
+            },
+            { isEmpty: true },
+            { isEmpty: true }
           ].map((project, i) => (
             <motion.div 
               key={i}
@@ -395,37 +404,44 @@ export default function App() {
               transition={{ delay: i * 0.1 }}
               className="group relative"
             >
-              <div className="relative aspect-[16/10] rounded-[2rem] overflow-hidden border border-white/5 bg-zinc-900 mb-6">
-                <img 
-                  src={`https://picsum.photos/seed/dev-mateus-${i + 10}/800/500`} 
-                  alt={project.title} 
-                  className="w-full h-full object-cover opacity-40 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60"></div>
-                
-                <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                  <div className="flex gap-2">
-                    <a href="#" className="p-3 bg-white text-black rounded-xl hover:bg-emerald-500 transition-colors">
-                      <Github size={18} />
-                    </a>
-                    <a href="#" className="p-3 bg-white text-black rounded-xl hover:bg-emerald-500 transition-colors">
-                      <ExternalLink size={18} />
-                    </a>
+              {project.isEmpty ? (
+                <div className="relative aspect-[16/10] rounded-[2rem] overflow-hidden border border-white/5 bg-zinc-900/40 hover:bg-zinc-900/80 hover:border-emerald-500/20 transition-all duration-500">
+                  {/* Placeholder para futuro projeto */}
+                </div>
+              ) : (
+                <>
+                  <div className="relative aspect-[16/10] rounded-[2rem] overflow-hidden border border-white/5 bg-zinc-900 mb-6">
+                    <img 
+                      src={project.image} 
+                      alt={project.title} 
+                      className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                    
+                    <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                      <div className="flex gap-2">
+                        {project.instagram && (
+                          <a href={project.instagram} target="_blank" rel="noopener noreferrer" className="p-3 bg-white text-black rounded-xl hover:bg-emerald-500 transition-colors">
+                            <Instagram size={18} />
+                          </a>
+                        )}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-              
-              <div className="px-2">
-                <div className="flex gap-3 mb-3">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-500">{project.tag}</span>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-600">{project.tech}</span>
-                </div>
-                <h3 className="text-xl font-bold mb-2 group-hover:text-emerald-500 transition-colors">{project.title}</h3>
-                <p className="text-zinc-500 text-sm leading-relaxed font-light">
-                  {project.desc}
-                </p>
-              </div>
+                  
+                  <div className="px-2">
+                    <div className="flex gap-3 mb-3">
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-500">{project.tag}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-600">{project.tech}</span>
+                    </div>
+                    <h3 className="text-xl font-bold mb-2 group-hover:text-emerald-500 transition-colors">{project.title}</h3>
+                    <p className="text-zinc-500 text-sm leading-relaxed font-light">
+                      {project.desc}
+                    </p>
+                  </div>
+                </>
+              )}
             </motion.div>
           ))}
         </div>
