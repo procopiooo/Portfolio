@@ -393,7 +393,15 @@ export default function App() {
               instagram: "https://www.instagram.com/homenetprovedor?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
               isEmpty: false
             },
-            { isEmpty: true },
+            {
+              title: "ZDR Play",
+              tag: "Web",
+              tech: "Plataforma",
+              desc: "Plataforma web ZDR Play. Acesse para conferir o projeto em funcionamento.",
+              image: "/ZDRPlay.png",
+              link: "https://zdplay.vercel.app/",
+              isEmpty: false
+            },
             { isEmpty: true }
           ].map((project, i) => (
             <motion.div 
@@ -424,6 +432,11 @@ export default function App() {
                         {project.instagram && (
                           <a href={project.instagram} target="_blank" rel="noopener noreferrer" className="p-3 bg-white text-black rounded-xl hover:bg-emerald-500 transition-colors">
                             <Instagram size={18} />
+                          </a>
+                        )}
+                        {project.link && (
+                          <a href={project.link} target="_blank" rel="noopener noreferrer" className="p-3 bg-white text-black rounded-xl hover:bg-emerald-500 transition-colors">
+                            <ExternalLink size={18} />
                           </a>
                         )}
                       </div>
