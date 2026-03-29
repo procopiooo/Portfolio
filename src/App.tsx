@@ -176,7 +176,7 @@ export default function App() {
               Vamos conversar <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </motion.a>
             <div className="flex gap-4">
-              <a href="#" className="p-5 bg-zinc-900/50 border border-white/5 rounded-2xl hover:border-emerald-500/50 hover:text-emerald-400 transition-all backdrop-blur-sm">
+              <a href="https://github.com/procopiooo" target="_blank" rel="noopener noreferrer" className="p-5 bg-zinc-900/50 border border-white/5 rounded-2xl hover:border-emerald-500/50 hover:text-emerald-400 transition-all backdrop-blur-sm">
                 <Github size={22} />
               </a>
               <a href="https://www.linkedin.com/in/mateus-procopio-2562a82b3/" target="_blank" rel="noopener noreferrer" className="p-5 bg-zinc-900/50 border border-white/5 rounded-2xl hover:border-emerald-500/50 hover:text-emerald-400 transition-all backdrop-blur-sm">
@@ -374,7 +374,9 @@ export default function App() {
             <h2 className="text-4xl md:text-6xl font-black tracking-tight">Projetos Recentes</h2>
           </div>
           <motion.a 
-            href="#" 
+            href="https://github.com/procopiooo" 
+            target="_blank"
+            rel="noopener noreferrer"
             whileHover={{ x: 5 }}
             className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors font-medium text-sm group"
           >
@@ -488,7 +490,7 @@ export default function App() {
               <a href="https://www.linkedin.com/in/mateus-procopio-2562a82b3/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors font-mono text-sm tracking-widest uppercase">
                 <Linkedin size={18} className="text-emerald-500" /> LinkedIn
               </a>
-              <a href="#" className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors font-mono text-sm tracking-widest uppercase">
+              <a href="https://github.com/procopiooo" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors font-mono text-sm tracking-widest uppercase">
                 <Github size={18} className="text-emerald-500" /> GitHub
               </a>
             </div>
@@ -505,7 +507,7 @@ export default function App() {
           </p>
           <div className="flex gap-6">
             <a href="mailto:mateus22rodrigues@gmail.com" className="text-zinc-500 hover:text-white transition-colors"><Mail size={20} /></a>
-            <a href="#" className="text-zinc-500 hover:text-white transition-colors"><Github size={20} /></a>
+            <a href="https://github.com/procopiooo" target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-white transition-colors"><Github size={20} /></a>
             <a href="https://www.linkedin.com/in/mateus-procopio-2562a82b3/" target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-white transition-colors"><Linkedin size={20} /></a>
           </div>
         </div>
