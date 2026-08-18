@@ -2,6 +2,7 @@ import React, { ReactNode, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { BootSequence } from "./components/BootSequence";
 import { NetworkBackground } from "./components/NetworkBackground";
+import { CustomCursor } from "./components/CustomCursor";
 import { 
   Github, 
   Linkedin, 
@@ -64,7 +65,6 @@ export default function App() {
   const name = "Mateus Procopio";
   const fullName = "Mateus Procopio Rodrigues da Silva";
   const [activeSection, setActiveSection] = useState("hero");
-  const [isBooted, setIsBooted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -119,12 +119,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#050505] text-zinc-100 selection:bg-emerald-500/30 selection:text-emerald-200 font-sans antialiased overflow-x-hidden">
-      
-      {!isBooted && <BootSequence onComplete={() => setIsBooted(true)} />}
-      
+      <CustomCursor />
       <motion.div 
         initial={{ opacity: 0 }}
-        animate={{ opacity: isBooted ? 1 : 0 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 0.8, ease: "easeInOut" }}
       >
         {/* Background Glows */}
@@ -151,13 +149,14 @@ export default function App() {
               <button 
                 key={item.id}
                 onClick={(e) => handleNavClick(e as any, item.id)} 
-                className={`relative px-3 py-1 text-xs md:text-sm font-medium transition-all duration-300 rounded-full ${
+                className={`relative px-3 py-1 text-xs md:text-sm font-medium transition-all duration-300 rounded-full group ${
                   activeSection === item.id 
                     ? "text-white" 
                     : "text-zinc-400 hover:text-zinc-200"
                 }`}
               >
                 {item.label}
+                <div className={`absolute -bottom-1 left-1/2 w-4 h-0.5 bg-emerald-500 rounded-full transition-all duration-300 -translate-x-1/2 scale-x-0 ${activeSection !== item.id ? 'group-hover:scale-x-100' : ''}`} />
                 {activeSection === item.id && (
                   <motion.div 
                     layoutId="activeNav"
@@ -176,63 +175,71 @@ export default function App() {
         <NetworkBackground />
         
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: isBooted ? 1 : 0, y: isBooted ? 0 : 20 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0 }}
           className="relative z-10"
         >
           <div className="absolute -top-12 left-1/2 -translate-x-1/2 whitespace-nowrap">
             <motion.span 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
+              transition={{ delay: 0.1, duration: 0.5, ease: "easeOut" }}
               className="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em] flex items-center gap-2"
             >
               <Sparkles size={12} /> Disponível para Freelance
             </motion.span>
           </div>
           
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: isBooted ? 1 : 0, y: isBooted ? 0 : 20 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-            className="text-5xl md:text-8xl font-display font-bold tracking-tight mb-8 bg-gradient-to-b from-white to-zinc-500 bg-clip-text text-transparent leading-[0.9] uppercase"
-          >
-            {name.split(' ').map((word, i) => (
-              <span key={i} className="block">{word}</span>
-            ))}
-          </motion.h1>
+          <h1 className="text-5xl md:text-8xl font-display font-bold tracking-tight mb-8 bg-gradient-to-b from-white to-zinc-500 bg-clip-text text-transparent leading-[0.9] uppercase">
+            <motion.span 
+              className="block"
+              initial={{ opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" }}
+            >
+              Mateus
+            </motion.span>
+            <motion.span 
+              className="block"
+              initial={{ opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}
+            >
+              Procopio
+            </motion.span>
+          </h1>
           
           <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: isBooted ? 1 : 0, y: isBooted ? 0 : 20 }}
-            transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5, ease: "easeOut" }}
             className="text-lg md:text-xl text-zinc-400 max-w-xl mx-auto mb-12 leading-relaxed font-light"
           >
             Transformando código em experiências digitais de alto impacto. Estudante de <span className="text-emerald-400 font-medium">ADS</span> & Especialista em <span className="text-blue-400 font-medium">Infraestrutura, Redes & Desenvolvimento</span>.
           </motion.p>
           
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: isBooted ? 1 : 0, y: isBooted ? 0 : 20 }}
-            transition={{ duration: 0.8, delay: 0.7, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.7, ease: "easeOut" }}
             className="flex flex-col sm:flex-row items-center justify-center gap-6"
           >
             <motion.a 
               href="https://wa.me/5544933001120" 
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.05 }}
+              whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
               className="group px-10 py-5 bg-emerald-500 text-black rounded-2xl font-bold flex items-center gap-2 transition-all shadow-[0_0_40px_rgba(16,185,129,0.2)] hover:shadow-[0_0_60px_rgba(16,185,129,0.4)]"
             >
-              Vamos conversar <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+              Vamos conversar <ArrowRight size={18} className="group-hover:translate-x-1.5 transition-transform" />
             </motion.a>
             <div className="flex gap-4">
-              <motion.a whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }} href="https://github.com/procopiooo" target="_blank" rel="noopener noreferrer" className="p-5 bg-zinc-900/50 border border-white/5 rounded-2xl hover:border-emerald-500/50 hover:text-emerald-400 transition-all backdrop-blur-sm">
+              <motion.a whileHover={{ y: -2, scale: 1.05 }} whileTap={{ scale: 0.95 }} href="https://github.com/procopiooo" target="_blank" rel="noopener noreferrer" className="p-5 bg-zinc-900/50 border border-white/5 rounded-2xl hover:border-emerald-500/50 hover:text-emerald-400 transition-all backdrop-blur-sm hover:brightness-110">
                 <Github size={22} />
               </motion.a>
-              <motion.a whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }} href="https://www.linkedin.com/in/mateus-procopio-2562a82b3/" target="_blank" rel="noopener noreferrer" className="p-5 bg-zinc-900/50 border border-white/5 rounded-2xl hover:border-emerald-500/50 hover:text-emerald-400 transition-all backdrop-blur-sm">
+              <motion.a whileHover={{ y: -2, scale: 1.05 }} whileTap={{ scale: 0.95 }} href="https://www.linkedin.com/in/mateus-procopio-2562a82b3/" target="_blank" rel="noopener noreferrer" className="p-5 bg-zinc-900/50 border border-white/5 rounded-2xl hover:border-emerald-500/50 hover:text-emerald-400 transition-all backdrop-blur-sm hover:brightness-110">
                 <Linkedin size={22} />
               </motion.a>
             </div>
@@ -241,8 +248,8 @@ export default function App() {
 
         <motion.div 
           initial={{ opacity: 0 }}
-          animate={{ opacity: isBooted ? 1 : 0 }}
-          transition={{ duration: 1, delay: 1.2 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 1.0 }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-zinc-500"
         >
           <span className="text-xs uppercase tracking-widest font-mono">Scroll</span>
@@ -250,7 +257,7 @@ export default function App() {
             animate={{ y: [0, 6, 0] }}
             transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
           >
-            <div className="w-[1px] h-12 bg-gradient-to-b from-emerald-500/50 to-transparent"></div>
+            <ArrowRight size={14} className="rotate-90 text-emerald-500" />
           </motion.div>
         </motion.div>
       </Section>

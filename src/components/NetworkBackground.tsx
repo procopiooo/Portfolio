@@ -56,9 +56,34 @@ export function NetworkBackground() {
         if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
 
         // Draw node
+        let radius = 1.5;
+        let opacity = 0.3;
+
+        // Interaction with mouse
+        const dxMouse = p.x - mouse.x;
+        const dyMouse = p.y - mouse.y;
+        const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
+        
+        if (distMouse < 150) {
+            const influence = 1 - distMouse / 150;
+            radius += influence * 1.5; // Grow slightly
+            opacity += influence * 0.4;
+            
+            // Subtle displacement away from cursor instead of pulling, for a "floating" feel
+            p.x += dxMouse * 0.005;
+            p.y += dyMouse * 0.005;
+            
+            // Connect to mouse with slightly stronger line
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(16, 185, 129, ${0.15 * influence})`;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+        }
+
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(16, 185, 129, 0.3)'; // Emerald 500 with low opacity
+        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(16, 185, 129, ${opacity})`;
         ctx.fill();
 
         // Connect nodes
@@ -69,28 +94,18 @@ export function NetworkBackground() {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < maxDistance) {
+            // Stronger connection if near mouse
+            let connectionOpacity = 0.1 * (1 - dist / maxDistance);
+            if (distMouse < 150) {
+              connectionOpacity += (1 - distMouse / 150) * 0.15;
+            }
+            
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(16, 185, 129, ${0.1 * (1 - dist / maxDistance)})`;
+            ctx.strokeStyle = `rgba(16, 185, 129, ${connectionOpacity})`;
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
             ctx.stroke();
           }
-        }
-
-        // Connect to mouse
-        const dxMouse = p.x - mouse.x;
-        const dyMouse = p.y - mouse.y;
-        const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
-        if (distMouse < 180) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(16, 185, 129, ${0.2 * (1 - distMouse / 180)})`;
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.stroke();
-            
-            // Subtle pull towards mouse
-            p.x -= dxMouse * 0.002;
-            p.y -= dyMouse * 0.002;
         }
       }
 
