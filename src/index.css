@@ -8,6 +8,10 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
   body {
     @apply bg-[#050505] text-zinc-100 font-sans antialiased;
   }
