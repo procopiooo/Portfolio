@@ -2,7 +2,6 @@ import React, { ReactNode, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { BootSequence } from "./components/BootSequence";
 import { NetworkBackground } from "./components/NetworkBackground";
-import { CustomCursor } from "./components/CustomCursor";
 import { 
   Github, 
   Linkedin, 
@@ -120,7 +119,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#050505] text-zinc-100 selection:bg-emerald-500/30 selection:text-emerald-200 font-sans antialiased overflow-x-hidden">
-      <CustomCursor />
       
       {!isBooted && <BootSequence onComplete={() => setIsBooted(true)} />}
       
