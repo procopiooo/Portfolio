@@ -212,7 +212,7 @@ export default function App() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5, ease: "easeOut" }}
-            className="text-xl md:text-2xl text-zinc-200 max-w-2xl mx-auto mb-4 leading-relaxed font-medium"
+            className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto mb-4 leading-relaxed font-medium"
           >
             Transformando tecnologia em soluções digitais de alto impacto.
           </motion.p>
@@ -223,7 +223,7 @@ export default function App() {
             transition={{ duration: 0.6, delay: 0.6, ease: "easeOut" }}
             className="text-base md:text-lg text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed font-light"
           >
-            Estudante de ADS, especialista em <span className="text-emerald-400 font-medium">Infraestrutura e Redes</span>, desenvolvendo soluções digitais com tecnologia, automação e <span className="text-blue-400 font-medium">Inteligência Artificial</span>.
+            Estudante de <span className="text-purple-400 font-medium tracking-wider">ADS</span>, construindo conhecimento e experiência com foco em <span className="text-emerald-400 font-medium">Infraestrutura, Redes e Desenvolvimento</span>, áreas nas quais busco evoluir profissionalmente, enquanto acompanho e exploro novas tecnologias como <span className="text-blue-400 font-medium">Automação e Inteligência Artificial</span>.
           </motion.p>
           
           <motion.div
