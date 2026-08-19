@@ -292,8 +292,11 @@ export default function App() {
             <h2 className="text-4xl md:text-5xl font-bold mb-8 leading-tight">
               Construindo o futuro da web com <span className="text-emerald-500">precisão</span> e criatividade.
             </h2>
+            <p className="text-zinc-400 text-lg leading-relaxed mb-6 font-light">
+              Meu nome é <strong className="text-emerald-400 font-medium">Mateus Procopio Rodrigues da Silva</strong>. Atualmente, estou construindo minha trajetória na área de tecnologia, com maior interesse em <strong className="text-blue-400 font-medium">Infraestrutura, Redes e Desenvolvimento de Sistemas</strong>.
+            </p>
             <p className="text-zinc-400 text-lg leading-relaxed mb-10 font-light">
-              Meu nome é <span className="text-white font-display font-bold uppercase tracking-wider">{fullName}</span>. Atualmente mergulhado no mundo do desenvolvimento de sistemas e infraestrutura de redes, busco a excelência técnica em cada projeto. Com sólida experiência em <span className="text-emerald-400">Servidores Linux, Mikrotik e Virtualização Proxmox</span>, uno o poder do desenvolvimento com a robustez da infraestrutura para criar soluções completas e resilientes.
+              Tenho experiência prática e conhecimentos em <strong className="text-emerald-400 font-medium">Servidores Linux, MikroTik e Virtualização com Proxmox</strong>, além de estar constantemente aprimorando minhas habilidades por meio de estudos e projetos. Busco unir desenvolvimento e infraestrutura para criar <strong className="text-blue-400 font-medium">soluções eficientes, funcionais e confiáveis</strong>, sempre evoluindo junto às novas tecnologias.
             </p>
             
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12">
@@ -399,7 +402,8 @@ export default function App() {
                 <GraduationCap size={32} />
               </div>
               <span className="text-emerald-500 font-mono text-xs mb-2 block">Graduação</span>
-              <h3 className="text-2xl font-bold mb-4">Análise e Desenvolvimento de Sistemas</h3>
+              <h3 className="text-2xl font-bold mb-2">Análise e Desenvolvimento de Sistemas</h3>
+              <p className="text-emerald-300 font-medium mb-1 text-sm">Em andamento</p>
               <p className="text-zinc-300 font-medium mb-6">Faculdade Descomplica</p>
               <p className="text-zinc-500 leading-relaxed font-light">
                 Foco em arquitetura de sistemas, desenvolvimento ágil e tecnologias emergentes do ecossistema de software.
@@ -423,7 +427,8 @@ export default function App() {
                 <Cpu size={32} />
               </div>
               <span className="text-blue-500 font-mono text-xs mb-2 block">Especialização</span>
-              <h3 className="text-2xl font-bold mb-4">Analista de Redes</h3>
+              <h3 className="text-2xl font-bold mb-2">Analista de Redes</h3>
+              <p className="text-blue-400 font-medium mb-1 text-sm">Em andamento</p>
               <p className="text-blue-300 font-medium mb-6">Forum Telecom</p>
               <p className="text-zinc-500 leading-relaxed font-light">
                 Especialista em Redes, Mikrotik e Linux, focado em infraestrutura crítica e conectividade.
@@ -447,7 +452,8 @@ export default function App() {
                 <Activity size={32} />
               </div>
               <span className="text-emerald-500 font-mono text-xs mb-2 block">Monitoramento</span>
-              <h3 className="text-2xl font-bold mb-4">Zabbix 7 + Grafana</h3>
+              <h3 className="text-2xl font-bold mb-2">Zabbix 7 + Grafana</h3>
+              <p className="text-emerald-400 font-medium mb-1 text-sm">Em andamento</p>
               <p className="text-emerald-300 font-medium mb-6">Observabilidade</p>
               <p className="text-zinc-500 leading-relaxed font-light">
                 Implementação de dashboards avançados e monitoramento de infraestrutura em tempo real para alta disponibilidade.
@@ -471,7 +477,8 @@ export default function App() {
                 <Layers size={32} />
               </div>
               <span className="text-blue-500 font-mono text-xs mb-2 block">Infraestrutura</span>
-              <h3 className="text-2xl font-bold mb-4">Servidores e Proxmox</h3>
+              <h3 className="text-2xl font-bold mb-2">Servidores e Proxmox</h3>
+              <p className="text-blue-400 font-medium mb-1 text-sm">Em andamento</p>
               <p className="text-blue-300 font-medium mb-6">Virtualização</p>
               <p className="text-zinc-500 leading-relaxed font-light">
                 Gestão de ambientes virtualizados com Proxmox, incluindo ownCloud, Speedtest, pfSense e instalação de Ubuntu Server.
