@@ -27,8 +27,10 @@ export function NetworkBackground() {
     const initParticles = () => {
       particles = [];
       const isMobile = window.innerWidth < 768;
-      // Reduce drastically on mobile for performance
-      const count = isMobile ? 15 : 60;
+      // Do not render particles on mobile for much better performance
+      if (isMobile) return;
+      
+      const count = 60;
       for (let i = 0; i < count; i++) {
         particles.push({
           x: Math.random() * canvas.width,

@@ -231,7 +231,7 @@ export default function App() {
             <motion.span 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.5, ease: "easeOut" }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
               className="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em] flex items-center gap-2"
             >
               <Sparkles size={12} /> Disponível para Freelance
@@ -241,35 +241,35 @@ export default function App() {
           <h1 className="text-[3.5rem] md:text-8xl font-display font-bold tracking-tight mb-6 md:mb-8 bg-gradient-to-b from-white to-zinc-500 bg-clip-text text-transparent leading-[0.9] uppercase">
             <motion.span 
               className="block"
-              initial={{ opacity: 0, y: 25 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" }}
+              transition={{ delay: 0.1, duration: 0.4, ease: "easeOut" }}
             >
               Mateus
             </motion.span>
             <motion.span 
               className="block"
-              initial={{ opacity: 0, y: 25 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}
+              transition={{ delay: 0.2, duration: 0.4, ease: "easeOut" }}
             >
               Procopio
             </motion.span>
           </h1>
           
           <motion.p 
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5, ease: "easeOut" }}
+            transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
             className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto mb-4 leading-relaxed font-medium"
           >
             {content?.heroSubtitle || "Transformando tecnologia em soluções digitais de alto impacto."}
           </motion.p>
           
           <motion.p 
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6, ease: "easeOut" }}
+            transition={{ duration: 0.4, delay: 0.4, ease: "easeOut" }}
             className="text-base md:text-lg text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed font-light"
           >
             Estudante de <span className="text-purple-400 font-medium tracking-wider">ADS</span>, construindo conhecimento e experiência com foco em <span className="text-emerald-400 font-medium">Infraestrutura, Redes e Desenvolvimento</span>, áreas nas quais busco evoluir profissionalmente, enquanto acompanho e exploro novas tecnologias como <span className="text-blue-400 font-medium">Automação e Inteligência Artificial</span>.
@@ -278,7 +278,7 @@ export default function App() {
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
+            transition={{ duration: 0.4, delay: 0.5 }}
             className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-zinc-900/80 border border-white/10 backdrop-blur-md mb-12 shadow-[0_0_20px_rgba(59,130,246,0.1)]"
           >
             <span className="flex items-center gap-2 text-[11px] font-bold text-blue-400 uppercase tracking-widest font-mono">
@@ -293,7 +293,7 @@ export default function App() {
           <motion.div 
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8, ease: "easeOut" }}
+            transition={{ duration: 0.4, delay: 0.6, ease: "easeOut" }}
             className="flex flex-col sm:flex-row items-center justify-center gap-6"
           >
             <motion.a 
