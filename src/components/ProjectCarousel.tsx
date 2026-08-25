@@ -191,6 +191,7 @@ export function ProjectCarousel() {
                   alt={project.title} 
                   className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover/image:scale-105 transition-all duration-700 pointer-events-none"
                   draggable={false}
+                  loading="lazy"
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-black/20 opacity-0 group-hover/image:opacity-100 transition-opacity flex items-center justify-center z-10">
@@ -205,7 +206,7 @@ export function ProjectCarousel() {
                   </span>
                 </div>
               </div>
-              <div className="p-8 flex-1 flex flex-col bg-[#0a0a0a]">
+              <div className="p-6 md:p-8 flex-1 flex flex-col bg-[#0a0a0a]">
                 <div className="flex gap-2 flex-wrap mb-4">
                   {project.technologies.map((tech, i) => (
                     <span key={i} className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
@@ -213,10 +214,7 @@ export function ProjectCarousel() {
                     </span>
                   ))}
                 </div>
-                <h3 className="text-2xl font-bold mb-3 group-hover:text-emerald-400 transition-colors">{project.title}</h3>
-                <p className="text-sm text-zinc-400 font-light leading-relaxed mb-8 flex-1">
-                  {project.description}
-                </p>
+                <h3 className="text-xl md:text-2xl font-bold mb-6 group-hover:text-emerald-400 transition-colors flex-1">{project.title}</h3>
                 {project.link && (
                   <div className="mt-auto">
                     <a 
@@ -300,8 +298,8 @@ export function ProjectCarousel() {
                   className="text-center w-full max-w-4xl px-4 pointer-events-auto"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <h3 className="text-3xl font-bold text-white mb-3">{selectedProject.title}</h3>
-                  <p className="text-zinc-400 max-w-3xl mx-auto text-lg font-light leading-relaxed">
+                  <h3 className="text-2xl font-bold text-white mb-3">{selectedProject.title}</h3>
+                  <p className="text-zinc-400 max-w-3xl mx-auto text-base font-light leading-relaxed">
                     {selectedProject.description}
                   </p>
                   <div className="flex gap-2 justify-center mt-6">

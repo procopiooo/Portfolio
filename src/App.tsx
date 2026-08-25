@@ -27,7 +27,7 @@ import {
 const Section = ({ children, id, className = "", noAnimation = false }: { children: ReactNode, id?: string, className?: string, noAnimation?: boolean }) => {
   if (noAnimation) {
     return (
-      <section id={id} className={`py-24 px-6 md:px-12 max-w-7xl mx-auto ${className}`}>
+      <section id={id} className={`py-16 md:py-24 px-6 md:px-12 max-w-7xl mx-auto ${className}`}>
         {children}
       </section>
     );
@@ -35,7 +35,7 @@ const Section = ({ children, id, className = "", noAnimation = false }: { childr
   return (
     <motion.section 
       id={id} 
-      className={`py-24 px-6 md:px-12 max-w-7xl mx-auto ${className}`}
+      className={`py-16 md:py-24 px-6 md:px-12 max-w-7xl mx-auto ${className}`}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
@@ -191,12 +191,12 @@ export default function App() {
             </motion.button>
             <PixelDevTag />
           </div>
-          <div className="hidden md:flex gap-1 md:gap-4">
+          <div className="flex flex-1 md:flex-none justify-end gap-1 md:gap-4 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {navItems.map((item) => (
               <button 
                 key={item.id}
                 onClick={(e) => handleNavClick(e as any, item.id)} 
-                className={`relative px-3 py-1 text-xs md:text-sm font-medium transition-all duration-300 rounded-full group ${
+                className={`relative shrink-0 px-2 md:px-3 py-1 text-[10px] md:text-sm font-medium transition-all duration-300 rounded-full group ${
                   activeSection === item.id 
                     ? "text-white" 
                     : "text-zinc-400 hover:text-zinc-200"
@@ -218,7 +218,7 @@ export default function App() {
       </nav>
 
       {/* Hero Section */}
-      <Section id="hero" className="pt-48 pb-32 flex flex-col items-center text-center relative min-h-screen justify-center" noAnimation>
+      <Section id="hero" className="pt-32 md:pt-48 pb-16 md:pb-32 flex flex-col items-center text-center relative min-h-[90vh] md:min-h-screen justify-center" noAnimation>
         <NetworkBackground />
         
         <motion.div
@@ -238,7 +238,7 @@ export default function App() {
             </motion.span>
           </div>
           
-          <h1 className="text-5xl md:text-8xl font-display font-bold tracking-tight mb-8 bg-gradient-to-b from-white to-zinc-500 bg-clip-text text-transparent leading-[0.9] uppercase">
+          <h1 className="text-[3.5rem] md:text-8xl font-display font-bold tracking-tight mb-6 md:mb-8 bg-gradient-to-b from-white to-zinc-500 bg-clip-text text-transparent leading-[0.9] uppercase">
             <motion.span 
               className="block"
               initial={{ opacity: 0, y: 25 }}
