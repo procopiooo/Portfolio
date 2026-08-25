@@ -45,6 +45,7 @@ export function ProjectCarousel() {
   const [projects, setProjects] = useState<Project[]>(fallbackProjects);
   const [loading, setLoading] = useState(true);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [showDetails, setShowDetails] = useState(false);
 
   useEffect(() => {
     async function fetchProjects() {
@@ -182,6 +183,7 @@ export function ProjectCarousel() {
                 onClick={() => {
                   if (isDragging) return;
                   setSelectedProject(project);
+                  setShowDetails(false);
                 }}
               >
                 <img 
@@ -246,11 +248,17 @@ export function ProjectCarousel() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 md:p-8 backdrop-blur-md"
-          onClick={() => setSelectedProject(null)}
+          onClick={() => {
+            setSelectedProject(null);
+            setShowDetails(false);
+          }}
         >
           <button 
             className="absolute top-6 right-6 text-white hover:text-emerald-400 transition-colors bg-white/10 hover:bg-white/20 p-3 rounded-full backdrop-blur-md z-50"
-            onClick={() => setSelectedProject(null)}
+            onClick={() => {
+              setSelectedProject(null);
+              setShowDetails(false);
+            }}
           >
             <X size={24} />
           </button>
@@ -260,31 +268,58 @@ export function ProjectCarousel() {
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 20 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="relative max-w-6xl w-full flex flex-col items-center justify-center max-h-screen py-8"
-            onClick={(e) => e.stopPropagation()} 
+            className="relative w-full flex flex-col items-center justify-center max-h-screen py-8 pointer-events-none"
           >
-            <div className="relative w-full rounded-2xl overflow-hidden bg-zinc-900 border border-white/10 shadow-2xl">
+            <div 
+              className={`relative w-full rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 pointer-events-auto ${showDetails ? 'max-w-4xl bg-zinc-900 border border-white/10' : 'max-w-6xl'}`}
+              onClick={(e) => e.stopPropagation()}
+            >
               <img 
                 src={selectedProject.image} 
                 alt={selectedProject.title} 
-                className="w-full max-h-[70vh] object-contain"
+                className={`w-full object-contain transition-all duration-500 ${showDetails ? 'max-h-[50vh]' : 'max-h-[85vh]'}`}
                 draggable={false}
               />
+              
+              {!showDetails && (
+                <button
+                  onClick={() => setShowDetails(true)}
+                  className="absolute bottom-6 left-1/2 -translate-x-1/2 px-6 py-3 bg-black/60 hover:bg-black/80 backdrop-blur-md border border-white/10 rounded-full text-white text-sm font-bold uppercase tracking-widest transition-all hover:scale-105"
+                >
+                  Ver Descrição
+                </button>
+              )}
             </div>
             
-            <div className="mt-6 text-center w-full px-4">
-              <h3 className="text-3xl font-bold text-white mb-3">{selectedProject.title}</h3>
-              <p className="text-zinc-400 max-w-3xl mx-auto text-lg font-light leading-relaxed">
-                {selectedProject.description}
-              </p>
-              <div className="flex gap-2 justify-center mt-6">
-                {selectedProject.technologies.map((tech, i) => (
-                  <span key={i} className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-zinc-300 uppercase tracking-widest">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
+            <AnimatePresence>
+              {showDetails && (
+                <motion.div 
+                  initial={{ opacity: 0, height: 0, marginTop: 0 }}
+                  animate={{ opacity: 1, height: 'auto', marginTop: 24 }}
+                  exit={{ opacity: 0, height: 0, marginTop: 0 }}
+                  className="text-center w-full max-w-4xl px-4 pointer-events-auto"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <h3 className="text-3xl font-bold text-white mb-3">{selectedProject.title}</h3>
+                  <p className="text-zinc-400 max-w-3xl mx-auto text-lg font-light leading-relaxed">
+                    {selectedProject.description}
+                  </p>
+                  <div className="flex gap-2 justify-center mt-6">
+                    {selectedProject.technologies.map((tech, i) => (
+                      <span key={i} className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-zinc-300 uppercase tracking-widest">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <button
+                    onClick={() => setShowDetails(false)}
+                    className="mt-8 px-6 py-2 bg-transparent border border-white/20 hover:border-white/50 rounded-full text-white text-xs font-bold uppercase tracking-widest transition-all"
+                  >
+                    Ocultar Descrição
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
         </motion.div>
       )}
