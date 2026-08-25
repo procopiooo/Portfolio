@@ -1,0 +1,569 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
+import { signInWithPopup, signOut, onAuthStateChanged, User } from 'firebase/auth';
+import { collection, addDoc, updateDoc, deleteDoc, doc, getDocs, setDoc, getDoc } from 'firebase/firestore';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+import { auth, db, storage, googleProvider } from '../lib/firebase';
+import { X, Plus, Edit2, Trash2, LogOut, Check, AlertCircle, Upload, Layout, User as UserIcon, BookOpen, MessageSquare, Briefcase } from 'lucide-react';
+
+interface Project {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  category: string;
+  technologies: string[];
+  link: string;
+}
+
+interface EducationItem {
+  id: string;
+  course: string;
+  school: string;
+  status: string;
+  description: string;
+}
+
+interface PortfolioContent {
+  heroTitle: string;
+  heroSubtitle: string;
+  aboutText: string;
+  profileImage?: string;
+  education: EducationItem[];
+  contacts: {
+    email: string;
+    linkedin: string;
+  };
+}
+
+const defaultContent: PortfolioContent = {
+  heroTitle: "Desenvolvedor de Software",
+  heroSubtitle: "Transformando ideias em soluções reais.",
+  aboutText: "Sou um desenvolvedor apaixonado por tecnologia...",
+  profileImage: "",
+  education: [],
+  contacts: { email: "", linkedin: "" }
+};
+
+export function AdminPanel({ onClose }: { onClose: () => void }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [content, setContent] = useState<PortfolioContent>(defaultContent);
+  const [error, setError] = useState<string | null>(null);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<'projetos' | 'geral' | 'formacao' | 'contatos'>('projetos');
+  const [uploadingImage, setUploadingImage] = useState(false);
+
+  // Form state projects
+  const [isEditing, setIsEditing] = useState(false);
+  const [currentId, setCurrentId] = useState<string>('');
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [image, setImage] = useState('');
+  const [category, setCategory] = useState('');
+  const [techInput, setTechInput] = useState('');
+  const [link, setLink] = useState('');
+  
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const ALLOWED_EMAIL = 'mateus22rodrigues@gmail.com';
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      if (currentUser) {
+        if (currentUser.email === ALLOWED_EMAIL) {
+          setUser(currentUser);
+          fetchProjects();
+          fetchContent();
+        } else {
+          signOut(auth);
+          setError('Acesso negado. Apenas o administrador pode acessar este painel.');
+        }
+      } else {
+        setUser(null);
+      }
+      setLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  const showSuccess = (msg: string) => {
+    setSuccessMsg(msg);
+    setTimeout(() => setSuccessMsg(null), 3000);
+  }
+
+  const fetchProjects = async () => {
+    try {
+      const querySnapshot = await getDocs(collection(db, 'portfolio_projects'));
+      const projs: Project[] = [];
+      querySnapshot.forEach((doc) => {
+        projs.push({ id: doc.id, ...doc.data() } as Project);
+      });
+      setProjects(projs);
+    } catch (err) {
+      console.error(err);
+      setError('Erro ao buscar projetos.');
+    }
+  };
+
+  const fetchContent = async () => {
+    try {
+      const docRef = doc(db, 'portfolio_content', 'main');
+      const docSnap = await getDoc(docRef);
+      if (docSnap.exists()) {
+        setContent({ ...defaultContent, ...docSnap.data() } as PortfolioContent);
+      }
+    } catch (err) {
+      console.warn("Conteúdo customizado ainda não carregado ou sem permissão (Admin).");
+    }
+  };
+
+  const saveContent = async (newContent: PortfolioContent) => {
+    try {
+      await setDoc(doc(db, 'portfolio_content', 'main'), newContent, { merge: true });
+      setContent(newContent);
+      showSuccess("Conteúdo atualizado com sucesso!");
+    } catch (err: any) {
+      setError('Erro ao salvar conteúdo: ' + err.message);
+    }
+  };
+
+  const handleLogin = async () => {
+    setError(null);
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (err: any) {
+      setError(err.message || 'Erro ao fazer login.');
+    }
+  };
+
+  const handleLogout = async () => {
+    await signOut(auth);
+  };
+
+  const resetForm = () => {
+    setIsEditing(false);
+    setCurrentId('');
+    setTitle('');
+    setDescription('');
+    setImage('');
+    setCategory('');
+    setTechInput('');
+    setLink('');
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
+  const handleEdit = (proj: Project) => {
+    setIsEditing(true);
+    setCurrentId(proj.id);
+    setTitle(proj.title);
+    setDescription(proj.description);
+    setImage(proj.image);
+    setCategory(proj.category);
+    setTechInput(proj.technologies?.join(', ') || '');
+    setLink(proj.link || '');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleDelete = async (id: string) => {
+    if (confirm('Tem certeza que deseja deletar este projeto?')) {
+      try {
+        await deleteDoc(doc(db, 'portfolio_projects', id));
+        fetchProjects();
+        showSuccess("Projeto deletado!");
+      } catch (err: any) {
+        setError('Erro ao deletar: ' + err.message);
+      }
+    }
+  };
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files || e.target.files.length === 0) return;
+    const file = e.target.files[0];
+    
+    setUploadingImage(true);
+    setError(null);
+    try {
+      const storageRef = ref(storage, `projects/${Date.now()}_${file.name}`);
+      await uploadBytes(storageRef, file);
+      const url = await getDownloadURL(storageRef);
+      setImage(url);
+      showSuccess("Imagem enviada com sucesso!");
+    } catch (err: any) {
+      setError("Erro ao fazer upload da imagem. Certifique-se de que o Storage Rules está configurado.");
+      console.error(err);
+    } finally {
+      setUploadingImage(false);
+    }
+  };
+
+  const handleSubmitProject = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    try {
+      const techArray = techInput.split(',').map((t) => t.trim()).filter((t) => t.length > 0);
+      const projectData = {
+        title,
+        description,
+        image,
+        category,
+        technologies: techArray,
+        link,
+      };
+
+      if (isEditing) {
+        await updateDoc(doc(db, 'portfolio_projects', currentId), projectData);
+        showSuccess("Projeto editado!");
+      } else {
+        await addDoc(collection(db, 'portfolio_projects'), projectData);
+        showSuccess("Projeto criado!");
+      }
+      resetForm();
+      fetchProjects();
+    } catch (err: any) {
+      setError('Erro ao salvar: ' + err.message);
+    }
+  };
+
+  
+  const [uploadingProfile, setUploadingProfile] = useState(false);
+  
+  const handleProfileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files || e.target.files.length === 0) return;
+    const file = e.target.files[0];
+    
+    setUploadingProfile(true);
+    setError(null);
+    try {
+      const storageRef = ref(storage, `profile/${Date.now()}_${file.name}`);
+      await uploadBytes(storageRef, file);
+      const url = await getDownloadURL(storageRef);
+      setContent({...content, profileImage: url});
+      showSuccess("Foto de perfil enviada! Clique em 'Salvar Conteúdo' para aplicar.");
+    } catch (err: any) {
+      setError("Erro ao fazer upload da foto. Verifique o Storage.");
+      console.error(err);
+    } finally {
+      setUploadingProfile(false);
+    }
+  };
+
+  // Education Helpers
+  const addEdu = () => {
+    const newEdu = [...content.education, { id: Date.now().toString(), course: '', school: '', status: '', description: '' }];
+    setContent({ ...content, education: newEdu });
+  };
+  
+  const updateEdu = (index: number, field: keyof EducationItem, value: string) => {
+    const newEdu = [...content.education];
+    newEdu[index] = { ...newEdu[index], [field]: value };
+    setContent({ ...content, education: newEdu });
+  };
+
+  const removeEdu = (index: number) => {
+    const newEdu = content.education.filter((_, i) => i !== index);
+    setContent({ ...content, education: newEdu });
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-xl flex flex-col items-center justify-center p-6 overflow-y-auto"
+    >
+      <button
+        onClick={onClose}
+        className="absolute top-6 right-6 p-2 rounded-full bg-zinc-800 text-zinc-400 hover:text-white transition-colors z-50"
+      >
+        <X size={24} />
+      </button>
+
+      <div className="w-full max-w-5xl bg-zinc-900 border border-zinc-800 rounded-3xl p-8 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto custom-scrollbar">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl font-black text-emerald-500 mb-2">Hub Admin</h2>
+          <p className="text-zinc-400">Edite todo o conteúdo do seu portfólio</p>
+        </div>
+
+        {error && (
+          <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-xl flex items-center gap-3 text-red-400">
+            <AlertCircle size={20} />
+            <p className="text-sm">{error}</p>
+          </div>
+        )}
+        
+        {successMsg && (
+          <div className="mb-6 p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex items-center gap-3 text-emerald-400">
+            <Check size={20} />
+            <p className="text-sm">{successMsg}</p>
+          </div>
+        )}
+
+        {loading ? (
+          <div className="text-center py-10">
+            <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+          </div>
+        ) : !user ? (
+          <div className="flex flex-col items-center py-12">
+            <p className="mb-8 text-zinc-400 text-center max-w-md">
+              Área restrita. Apenas o administrador (<span className="text-emerald-400">{ALLOWED_EMAIL}</span>) tem acesso a este painel.
+            </p>
+            <button
+              onClick={handleLogin}
+              className="px-8 py-4 bg-white text-black font-bold rounded-xl hover:bg-zinc-200 transition-colors shadow-lg"
+            >
+              Fazer Login com o Google
+            </button>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-8">
+            {/* Header / Logout */}
+            <div className="flex justify-between items-center bg-zinc-950 p-4 rounded-2xl border border-zinc-800">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full overflow-hidden bg-zinc-800">
+                  {user.photoURL && <img src={user.photoURL} alt="Avatar" referrerPolicy="no-referrer" />}
+                </div>
+                <div>
+                  <p className="font-bold text-sm">{user.displayName}</p>
+                  <p className="text-xs text-emerald-400">{user.email}</p>
+                </div>
+              </div>
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-2 px-4 py-2 bg-red-500/10 text-red-400 rounded-lg hover:bg-red-500/20 transition-colors text-sm font-bold"
+              >
+                <LogOut size={16} /> Sair
+              </button>
+            </div>
+
+            {/* Tabs */}
+            <div className="flex flex-wrap gap-2 border-b border-zinc-800 pb-4">
+              <button onClick={() => setActiveTab('projetos')} className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors ${activeTab === 'projetos' ? 'bg-emerald-500/10 text-emerald-400' : 'text-zinc-400 hover:bg-zinc-800'}`}><Briefcase size={16}/> Projetos</button>
+              <button onClick={() => setActiveTab('geral')} className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors ${activeTab === 'geral' ? 'bg-emerald-500/10 text-emerald-400' : 'text-zinc-400 hover:bg-zinc-800'}`}><UserIcon size={16}/> Sobre Mim</button>
+              <button onClick={() => setActiveTab('formacao')} className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors ${activeTab === 'formacao' ? 'bg-emerald-500/10 text-emerald-400' : 'text-zinc-400 hover:bg-zinc-800'}`}><BookOpen size={16}/> Formação</button>
+              <button onClick={() => setActiveTab('contatos')} className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors ${activeTab === 'contatos' ? 'bg-emerald-500/10 text-emerald-400' : 'text-zinc-400 hover:bg-zinc-800'}`}><MessageSquare size={16}/> Contatos</button>
+            </div>
+
+            {/* TAB: PROJETOS */}
+            {activeTab === 'projetos' && (
+              <>
+                <form onSubmit={handleSubmitProject} className="bg-zinc-950 p-6 rounded-3xl border border-zinc-800">
+                  <h3 className="text-xl font-bold mb-6 text-white flex items-center gap-2">
+                    {isEditing ? <Edit2 size={20} className="text-emerald-500" /> : <Plus size={20} className="text-emerald-500" />}
+                    {isEditing ? 'Editar Projeto' : 'Adicionar Novo Projeto'}
+                  </h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                      <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Título</label>
+                      <input type="text" required value={title} onChange={(e) => setTitle(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="Ex: Sistema de Gestão" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Categoria</label>
+                      <input type="text" required value={category} onChange={(e) => setCategory(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="Ex: SISTEMA WEB" />
+                    </div>
+                    <div className="md:col-span-2">
+                      <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Descrição</label>
+                      <textarea required value={description} onChange={(e) => setDescription(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 min-h-[100px]" placeholder="Descreva o projeto..." />
+                    </div>
+                    
+                    {/* Imagem com Upload */}
+                    <div className="md:col-span-2">
+                      <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Imagem do Projeto</label>
+                      <div className="flex gap-4 items-center">
+                        <input type="url" required value={image} onChange={(e) => setImage(e.target.value)} className="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="https:// URL da imagem" />
+                        
+                        <div className="relative">
+                          <input type="file" accept="image/*" onChange={handleImageUpload} ref={fileInputRef} className="hidden" id="file-upload" />
+                          <label htmlFor="file-upload" className="cursor-pointer px-4 py-3 bg-zinc-800 text-white rounded-xl hover:bg-zinc-700 transition-colors flex items-center gap-2 font-bold text-sm whitespace-nowrap">
+                            {uploadingImage ? <div className="w-4 h-4 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin"></div> : <Upload size={16} />}
+                            {uploadingImage ? 'Enviando...' : 'Upload de Foto'}
+                          </label>
+                        </div>
+                      </div>
+                      {image && (
+                        <div className="mt-4 w-32 h-20 rounded-lg overflow-hidden border border-zinc-800 relative">
+                          <img src={image} alt="Preview" className="w-full h-full object-cover" />
+                        </div>
+                      )}
+                    </div>
+                    
+                    <div>
+                      <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Link do Projeto</label>
+                      <input type="text" value={link} onChange={(e) => setLink(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="https:// ou #" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Tecnologias (separadas por vírgula)</label>
+                      <input type="text" required value={techInput} onChange={(e) => setTechInput(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="React, Tailwind, Firebase..." />
+                    </div>
+                  </div>
+
+                  <div className="flex gap-4">
+                    <button type="submit" disabled={uploadingImage} className="flex-1 bg-emerald-500 text-black font-bold py-3 rounded-xl hover:bg-emerald-400 transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
+                      <Check size={20} /> {isEditing ? 'Salvar Alterações' : 'Cadastrar Projeto'}
+                    </button>
+                    {isEditing && (
+                      <button type="button" onClick={resetForm} className="px-6 bg-zinc-800 text-white font-bold py-3 rounded-xl hover:bg-zinc-700 transition-colors">
+                        Cancelar
+                      </button>
+                    )}
+                  </div>
+                </form>
+
+                <div>
+                  <h3 className="text-xl font-bold mb-4 text-white">Projetos Cadastrados</h3>
+                  <div className="grid gap-4">
+                    {projects.length === 0 ? (
+                      <p className="text-zinc-500 text-center py-8 bg-zinc-950 rounded-2xl border border-zinc-800">Nenhum projeto cadastrado.</p>
+                    ) : (
+                      projects.map((proj) => (
+                        <div key={proj.id} className="flex flex-col sm:flex-row items-center gap-4 bg-zinc-950 p-4 rounded-2xl border border-zinc-800">
+                          <img src={proj.image} alt={proj.title} className="w-24 h-16 object-cover rounded-lg" />
+                          <div className="flex-1">
+                            <h4 className="font-bold text-lg">{proj.title}</h4>
+                            <p className="text-xs text-emerald-400">{proj.category}</p>
+                          </div>
+                          <div className="flex gap-2">
+                            <button onClick={() => handleEdit(proj)} className="p-2 bg-blue-500/10 text-blue-400 rounded-lg hover:bg-blue-500/20 transition-colors"><Edit2 size={18} /></button>
+                            <button onClick={() => handleDelete(proj.id)} className="p-2 bg-red-500/10 text-red-400 rounded-lg hover:bg-red-500/20 transition-colors"><Trash2 size={18} /></button>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              </>
+            )}
+
+            {/* TAB: GERAL */}
+            {activeTab === 'geral' && (
+              <div className="bg-zinc-950 p-6 rounded-3xl border border-zinc-800">
+                <h3 className="text-xl font-bold mb-6 text-white flex items-center gap-2"><UserIcon size={20} className="text-emerald-500" /> Seção: Sobre Mim e Início</h3>
+                <div className="grid gap-6 mb-6">
+                  
+                  <div>
+                    <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Foto de Perfil</label>
+                    <div className="flex gap-4 items-center">
+                      <input type="url" value={content.profileImage || ''} onChange={(e) => setContent({...content, profileImage: e.target.value})} className="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="URL da foto ou faça o upload..." />
+                      <div className="relative">
+                        <input type="file" accept="image/*" onChange={handleProfileUpload} className="hidden" id="profile-upload" />
+                        <label htmlFor="profile-upload" className="cursor-pointer px-4 py-3 bg-zinc-800 text-white rounded-xl hover:bg-zinc-700 transition-colors flex items-center gap-2 font-bold text-sm whitespace-nowrap">
+                          {uploadingProfile ? <div className="w-4 h-4 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin"></div> : <Upload size={16} />}
+                          {uploadingProfile ? 'Enviando...' : 'Upload de Foto'}
+                        </label>
+                      </div>
+                    </div>
+                    {content.profileImage && (
+                      <div className="mt-4 w-24 h-24 rounded-2xl overflow-hidden border border-zinc-800 relative">
+                        <img src={content.profileImage} alt="Preview" className="w-full h-full object-cover" />
+                      </div>
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Título Principal (Hero)</label>
+                    <input type="text" value={content.heroTitle} onChange={(e) => setContent({...content, heroTitle: e.target.value})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Subtítulo Principal (Hero)</label>
+                    <input type="text" value={content.heroSubtitle} onChange={(e) => setContent({...content, heroSubtitle: e.target.value})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Texto "Sobre Mim"</label>
+                    <textarea value={content.aboutText} onChange={(e) => setContent({...content, aboutText: e.target.value})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 min-h-[150px]" />
+                  </div>
+                </div>
+                <button onClick={() => saveContent(content)} className="w-full bg-emerald-500 text-black font-bold py-3 rounded-xl hover:bg-emerald-400 transition-colors flex items-center justify-center gap-2">
+                  <Check size={20} /> Salvar Conteúdo
+                </button>
+              </div>
+            )}
+
+            {/* TAB: FORMAÇÃO */}
+            {activeTab === 'formacao' && (
+              <div className="bg-zinc-950 p-6 rounded-3xl border border-zinc-800">
+                <div className="flex justify-between items-center mb-6">
+                  <h3 className="text-xl font-bold text-white flex items-center gap-2"><BookOpen size={20} className="text-emerald-500" /> Cursos e Especializações</h3>
+                  <button onClick={addEdu} className="px-4 py-2 bg-emerald-500/10 text-emerald-400 font-bold rounded-lg hover:bg-emerald-500/20 transition-colors flex items-center gap-2 text-sm">
+                    <Plus size={16}/> Adicionar Novo
+                  </button>
+                </div>
+                
+                <div className="grid gap-6 mb-8">
+                  {content.education.map((edu, idx) => (
+                    <div key={edu.id} className="p-4 bg-zinc-900 border border-zinc-800 rounded-xl relative group">
+                      <button onClick={() => removeEdu(idx)} className="absolute top-4 right-4 p-2 bg-red-500/10 text-red-400 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"><Trash2 size={16}/></button>
+                      <div className="grid md:grid-cols-2 gap-4 mb-4 pr-12">
+                        <div>
+                          <label className="block text-xs text-zinc-500 mb-1">Curso / Posição</label>
+                          <input type="text" value={edu.course} onChange={(e) => updateEdu(idx, 'course', e.target.value)} className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white" placeholder="Ex: Analista de Redes" />
+                        </div>
+                        <div>
+                          <label className="block text-xs text-zinc-500 mb-1">Instituição</label>
+                          <input type="text" value={edu.school} onChange={(e) => updateEdu(idx, 'school', e.target.value)} className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white" placeholder="Ex: Forum Telecom" />
+                        </div>
+                        <div>
+                          <label className="block text-xs text-zinc-500 mb-1">Status / Data</label>
+                          <input type="text" value={edu.status} onChange={(e) => updateEdu(idx, 'status', e.target.value)} className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white" placeholder="Ex: Em andamento" />
+                        </div>
+                        <div className="md:col-span-2">
+                          <label className="block text-xs text-zinc-500 mb-1">Descrição</label>
+                          <textarea value={edu.description} onChange={(e) => updateEdu(idx, 'description', e.target.value)} className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white min-h-[60px]" placeholder="Breve resumo..." />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                  {content.education.length === 0 && <p className="text-zinc-500 text-center py-4">Nenhum curso adicionado.</p>}
+                </div>
+                
+                <button onClick={() => saveContent(content)} className="w-full bg-emerald-500 text-black font-bold py-3 rounded-xl hover:bg-emerald-400 transition-colors flex items-center justify-center gap-2">
+                  <Check size={20} /> Salvar Formações
+                </button>
+              </div>
+            )}
+
+            {/* TAB: CONTATOS */}
+            {activeTab === 'contatos' && (
+              <div className="bg-zinc-950 p-6 rounded-3xl border border-zinc-800">
+                <h3 className="text-xl font-bold mb-6 text-white flex items-center gap-2"><MessageSquare size={20} className="text-emerald-500" /> Links de Contato</h3>
+                <div className="grid md:grid-cols-2 gap-6 mb-6">
+                  <div>
+                    <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">E-mail</label>
+                    <input type="email" value={content.contacts.email} onChange={(e) => setContent({...content, contacts: {...content.contacts, email: e.target.value}})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="contato@..." />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">URL do LinkedIn</label>
+                    <input type="url" value={content.contacts.linkedin} onChange={(e) => setContent({...content, contacts: {...content.contacts, linkedin: e.target.value}})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="https://linkedin.com/in/..." />
+                  </div>
+                </div>
+                <button onClick={() => saveContent(content)} className="w-full bg-emerald-500 text-black font-bold py-3 rounded-xl hover:bg-emerald-400 transition-colors flex items-center justify-center gap-2">
+                  <Check size={20} /> Salvar Contatos
+                </button>
+              </div>
+            )}
+
+          </div>
+        )}
+      </div>
+      
+      <style>{`
+        .custom-scrollbar::-webkit-scrollbar {
+          width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+          background: rgba(24, 24, 27, 0.5);
+          border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+          background: rgba(16, 185, 129, 0.3);
+          border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: rgba(16, 185, 129, 0.5);
+        }
+      `}</style>
+    </motion.div>
+  );
+}

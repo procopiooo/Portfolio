@@ -3,6 +3,10 @@ import { motion, AnimatePresence } from "motion/react";
 import { BootSequence } from "./components/BootSequence";
 import { NetworkBackground } from "./components/NetworkBackground";
 import { ProjectCarousel } from "./components/ProjectCarousel";
+import { AdminPanel } from "./components/AdminPanel";
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "./lib/firebase";
+import Markdown from "react-markdown";
 import { 
   Linkedin, 
   Mail, 
@@ -60,11 +64,47 @@ const PixelDevTag = () => (
   </motion.div>
 );
 
+interface EducationItem {
+  id: string;
+  course: string;
+  school: string;
+  status: string;
+  description: string;
+}
+
+interface PortfolioContent {
+  heroTitle: string;
+  heroSubtitle: string;
+  aboutText: string;
+  profileImage?: string;
+  education: EducationItem[];
+  contacts: {
+    email: string;
+    linkedin: string;
+  };
+}
+
 export default function App() {
   const name = "Mateus Procopio";
   const fullName = "Mateus Procopio Rodrigues da Silva";
   const [activeSection, setActiveSection] = useState("hero");
   const [scrolled, setScrolled] = useState(false);
+  const [showAdmin, setShowAdmin] = useState(false);
+  const [content, setContent] = useState<PortfolioContent | null>(null);
+
+  useEffect(() => {
+    async function fetchContent() {
+      try {
+        const snap = await getDoc(doc(db, "portfolio_content", "main"));
+        if (snap.exists()) {
+          setContent(snap.data() as PortfolioContent);
+        }
+      } catch (err) {
+        console.warn("Conteúdo customizado ainda não carregado ou sem permissão, usando o padrão.");
+      }
+    }
+    fetchContent();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -116,8 +156,17 @@ export default function App() {
     }
   };
 
+  const handleAdminTriggerClick = () => {
+    if (window.innerWidth >= 1024) { // Desktop only
+      setShowAdmin(true);
+    } else {
+      alert("O painel administrativo está disponível apenas em computadores (Desktop).");
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#050505] text-zinc-100 selection:bg-emerald-500/30 selection:text-emerald-200 font-sans antialiased overflow-x-hidden">
+      {showAdmin && <AdminPanel onClose={() => setShowAdmin(false)} />}
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -214,7 +263,7 @@ export default function App() {
             transition={{ duration: 0.6, delay: 0.5, ease: "easeOut" }}
             className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto mb-4 leading-relaxed font-medium"
           >
-            Transformando tecnologia em soluções digitais de alto impacto.
+            {content?.heroSubtitle || "Transformando tecnologia em soluções digitais de alto impacto."}
           </motion.p>
           
           <motion.p 
@@ -258,7 +307,7 @@ export default function App() {
               Vamos conversar <ArrowRight size={18} className="group-hover:translate-x-1.5 transition-transform" />
             </motion.a>
             <div className="flex gap-4">
-              <motion.a whileHover={{ y: -2, scale: 1.05 }} whileTap={{ scale: 0.95 }} href="https://www.linkedin.com/in/mateus-procopio-2562a82b3/" target="_blank" rel="noopener noreferrer" className="p-5 bg-zinc-900/50 border border-white/5 rounded-2xl hover:border-emerald-500/50 hover:text-emerald-400 transition-all backdrop-blur-sm hover:brightness-110">
+              <motion.a whileHover={{ y: -2, scale: 1.05 }} whileTap={{ scale: 0.95 }} href={content?.contacts?.linkedin || "https://www.linkedin.com/in/mateus-procopio-2562a82b3/"} target="_blank" rel="noopener noreferrer" className="p-5 bg-zinc-900/50 border border-white/5 rounded-2xl hover:border-emerald-500/50 hover:text-emerald-400 transition-all backdrop-blur-sm hover:brightness-110">
                 <Linkedin size={22} />
               </motion.a>
             </div>
@@ -292,12 +341,18 @@ export default function App() {
             <h2 className="text-4xl md:text-5xl font-bold mb-8 leading-tight">
               Construindo o futuro da web com <span className="text-emerald-500">precisão</span> e criatividade.
             </h2>
-            <p className="text-zinc-400 text-lg leading-relaxed mb-6 font-light">
-              Meu nome é <strong className="text-emerald-400 font-medium">Mateus Procopio Rodrigues da Silva</strong>. Atualmente, estou construindo minha trajetória na área de tecnologia, com maior interesse em <strong className="text-blue-400 font-medium">Infraestrutura, Redes e Desenvolvimento de Sistemas</strong>.
-            </p>
-            <p className="text-zinc-400 text-lg leading-relaxed mb-10 font-light">
+            <div className="text-zinc-400 text-lg leading-relaxed mb-6 font-light">
+              {content?.aboutText ? (
+                <div className="prose prose-invert prose-emerald max-w-none prose-p:text-zinc-400 prose-p:font-light">
+                  <Markdown>{content.aboutText}</Markdown>
+                </div>
+              ) : (
+                <>Meu nome é <strong className="text-emerald-400 font-medium">Mateus Procopio Rodrigues da Silva</strong>. Atualmente, estou construindo minha trajetória na área de tecnologia, com maior interesse em <strong className="text-blue-400 font-medium">Infraestrutura, Redes e Desenvolvimento de Sistemas</strong>.</>
+              )}
+            </div>
+            {!content?.aboutText && (<p className="text-zinc-400 text-lg leading-relaxed mb-10 font-light">
               Tenho experiência prática e conhecimentos em <strong className="text-emerald-400 font-medium">Servidores Linux, MikroTik e Virtualização com Proxmox</strong>, além de estar constantemente aprimorando minhas habilidades por meio de estudos e projetos. Busco unir desenvolvimento e infraestrutura para criar <strong className="text-blue-400 font-medium">soluções eficientes, funcionais e confiáveis</strong>, sempre evoluindo junto às novas tecnologias.
-            </p>
+            </p>)}
             
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12">
               {[
@@ -351,7 +406,7 @@ export default function App() {
             >
               <div className="aspect-[4/5] rounded-[3rem] overflow-hidden border border-white/10 bg-zinc-900 group">
                 <img 
-                  src="/profile.png" 
+                  src={content?.profileImage || "/profile.png"} 
                   alt="Mateus Procopio" 
                   className="w-full h-full object-cover object-top transition-all duration-1000 group-hover:scale-105"
                   referrerPolicy="no-referrer"
@@ -515,7 +570,7 @@ export default function App() {
           
           <div className="flex flex-col items-center gap-8">
             <motion.a 
-              href="mailto:mateus22rodrigues@gmail.com" 
+              href={`mailto:${content?.contacts?.email || "mateus22rodrigues@gmail.com"}`} 
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.97 }}
               className="group relative px-12 py-6 bg-white text-black rounded-[2rem] font-black text-xl flex items-center gap-4 overflow-hidden shadow-lg hover:shadow-[0_0_40px_rgba(16,185,129,0.3)] transition-shadow"
@@ -527,7 +582,7 @@ export default function App() {
             </motion.a>
             
             <div className="flex flex-wrap justify-center gap-8 mt-4">
-              <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} href="https://www.linkedin.com/in/mateus-procopio-2562a82b3/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-zinc-400 hover:text-white transition-all font-mono text-sm tracking-widest uppercase hover:brightness-125">
+              <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} href={content?.contacts?.linkedin || "https://www.linkedin.com/in/mateus-procopio-2562a82b3/"} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-zinc-400 hover:text-white transition-all font-mono text-sm tracking-widest uppercase hover:brightness-125">
                 <Linkedin size={18} className="text-emerald-500" /> LinkedIn
               </motion.a>
             </div>
@@ -538,12 +593,18 @@ export default function App() {
       {/* Footer */}
       <footer className="py-20 border-t border-white/5 text-center relative">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
-          <span className="font-display font-bold text-3xl text-emerald-500 uppercase tracking-widest">MP</span>
+          <button 
+            onClick={handleAdminTriggerClick}
+            className="font-display font-bold text-3xl text-emerald-500 uppercase tracking-widest hover:text-emerald-400 transition-colors cursor-default md:cursor-pointer"
+            title="Acesso Admin"
+          >
+            MP
+          </button>
           <p className="text-zinc-500 text-sm font-light">
             © {new Date().getFullYear()} <span className="font-display font-medium uppercase tracking-wider">Mateus Procopio</span>. Todos os direitos reservados.
           </p>
           <div className="flex gap-6">
-            <motion.a whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} href="mailto:mateus22rodrigues@gmail.com" className="text-zinc-500 hover:text-white transition-colors"><Mail size={20} /></motion.a>
+            <motion.a whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} href={`mailto:${content?.contacts?.email || "mateus22rodrigues@gmail.com"}`} className="text-zinc-500 hover:text-white transition-colors"><Mail size={20} /></motion.a>
             <motion.a whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} href="https://www.linkedin.com/in/mateus-procopio-2562a82b3/" target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-white transition-colors"><Linkedin size={20} /></motion.a>
           </div>
         </div>

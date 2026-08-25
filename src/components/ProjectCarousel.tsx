@@ -1,8 +1,20 @@
-import React, { useRef, useState } from 'react';
-import { motion } from 'motion/react';
-import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import React, { useRef, useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { ChevronLeft, ChevronRight, ExternalLink, X, Maximize2 } from 'lucide-react';
+import { collection, getDocs, query, orderBy } from 'firebase/firestore';
+import { db } from '../lib/firebase';
 
-export const projects = [
+export interface Project {
+  id?: string;
+  title: string;
+  description: string;
+  image: string;
+  technologies: string[];
+  category: string;
+  link: string;
+}
+
+export const fallbackProjects: Project[] = [
   {
     title: "HomeNet Telecom",
     description: "Sistema de gestão desenvolvido para a HomeNet Telecom. Atualmente em fase de desenvolvimento ativo, com foco em otimizar processos internos e o atendimento ao cliente do provedor.",
@@ -29,6 +41,52 @@ export function ProjectCarousel() {
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
+  
+  const [projects, setProjects] = useState<Project[]>(fallbackProjects);
+  const [loading, setLoading] = useState(true);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  useEffect(() => {
+    async function fetchProjects() {
+      try {
+        const q = query(collection(db, 'portfolio_projects'));
+        const querySnapshot = await getDocs(q);
+        
+        const fetchedProjects: Project[] = [];
+        querySnapshot.forEach((doc) => {
+          const data = doc.data();
+          fetchedProjects.push({
+            id: doc.id,
+            title: data.title || '',
+            description: data.description || '',
+            image: data.image_url || data.image || '', // Fallback to image if image_url isn't set
+            technologies: data.technologies || [],
+            category: data.category || '',
+            link: data.link || ''
+          });
+        });
+
+        if (fetchedProjects.length > 0) {
+          setProjects(fetchedProjects);
+        }
+      } catch (error) {
+        console.error("Erro ao buscar projetos do Firebase:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    
+    fetchProjects();
+  }, []);
+
+  // Close modal on escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const handleScroll = () => {
     if (carouselRef.current) {
@@ -79,7 +137,8 @@ export function ProjectCarousel() {
   };
 
   return (
-    <div className="relative group/carousel w-full">
+    <>
+      <div className="relative group/carousel w-full">
       <div className="absolute top-1/2 -translate-y-1/2 -left-4 md:-left-8 z-20 pointer-events-none">
         <button 
           onClick={() => scrollBy(-400)} 
@@ -118,16 +177,27 @@ export function ProjectCarousel() {
             className="w-[85vw] md:w-[450px] lg:w-[500px] snap-center shrink-0"
           >
             <div className="group relative h-full flex flex-col rounded-[2.5rem] bg-zinc-900/40 border border-white/5 hover:border-emerald-500/30 overflow-hidden transition-all duration-500 hover:shadow-[0_8px_40px_rgba(16,185,129,0.1)] select-none">
-              <div className="relative aspect-[16/10] overflow-hidden bg-zinc-800">
+              <div 
+                className="relative aspect-[16/10] overflow-hidden bg-zinc-800 cursor-pointer group/image"
+                onClick={() => {
+                  if (isDragging) return;
+                  setSelectedProject(project);
+                }}
+              >
                 <img 
                   src={project.image} 
                   alt={project.title} 
-                  className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 pointer-events-none"
+                  className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover/image:scale-105 transition-all duration-700 pointer-events-none"
                   draggable={false}
                   referrerPolicy="no-referrer"
                 />
+                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover/image:opacity-100 transition-opacity flex items-center justify-center z-10">
+                  <div className="p-3 bg-black/50 rounded-full text-white backdrop-blur-sm transform scale-90 group-hover/image:scale-100 transition-all">
+                    <Maximize2 size={24} />
+                  </div>
+                </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-90"></div>
-                <div className="absolute bottom-4 left-6 flex gap-2">
+                <div className="absolute bottom-4 left-6 flex gap-2 z-20">
                   <span className="px-3 py-1 bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase tracking-widest rounded-full backdrop-blur-md">
                     {project.category}
                   </span>
@@ -167,5 +237,58 @@ export function ProjectCarousel() {
         ))}
       </div>
     </div>
+
+    {/* Modal de Imagem */}
+    <AnimatePresence>
+      {selectedProject && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 md:p-8 backdrop-blur-md"
+          onClick={() => setSelectedProject(null)}
+        >
+          <button 
+            className="absolute top-6 right-6 text-white hover:text-emerald-400 transition-colors bg-white/10 hover:bg-white/20 p-3 rounded-full backdrop-blur-md z-50"
+            onClick={() => setSelectedProject(null)}
+          >
+            <X size={24} />
+          </button>
+          
+          <motion.div 
+            initial={{ scale: 0.95, opacity: 0, y: 20 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            exit={{ scale: 0.95, opacity: 0, y: 20 }}
+            transition={{ type: "spring", damping: 25, stiffness: 300 }}
+            className="relative max-w-6xl w-full flex flex-col items-center justify-center max-h-screen py-8"
+            onClick={(e) => e.stopPropagation()} 
+          >
+            <div className="relative w-full rounded-2xl overflow-hidden bg-zinc-900 border border-white/10 shadow-2xl">
+              <img 
+                src={selectedProject.image} 
+                alt={selectedProject.title} 
+                className="w-full max-h-[70vh] object-contain"
+                draggable={false}
+              />
+            </div>
+            
+            <div className="mt-6 text-center w-full px-4">
+              <h3 className="text-3xl font-bold text-white mb-3">{selectedProject.title}</h3>
+              <p className="text-zinc-400 max-w-3xl mx-auto text-lg font-light leading-relaxed">
+                {selectedProject.description}
+              </p>
+              <div className="flex gap-2 justify-center mt-6">
+                {selectedProject.technologies.map((tech, i) => (
+                  <span key={i} className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-zinc-300 uppercase tracking-widest">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  </>
   );
 }
