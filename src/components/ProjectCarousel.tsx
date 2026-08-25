@@ -177,7 +177,7 @@ export function ProjectCarousel() {
             transition={{ delay: idx * 0.1, duration: 0.5 }}
             className="w-[85vw] md:w-[450px] lg:w-[500px] snap-center shrink-0"
           >
-            <div className="group relative h-full flex flex-col rounded-[2.5rem] bg-zinc-900/40 border border-white/5 hover:border-emerald-500/30 overflow-hidden transition-all duration-500 hover:shadow-[0_8px_40px_rgba(16,185,129,0.1)] select-none">
+            <div className="group relative h-full flex flex-col rounded-3xl md:rounded-[2.5rem] bg-zinc-900/40 border border-white/5 hover:border-emerald-500/30 overflow-hidden transition-all duration-500 hover:shadow-[0_8px_40px_rgba(16,185,129,0.1)] select-none">
               <div 
                 className="relative aspect-[16/10] overflow-hidden bg-zinc-800 cursor-pointer group/image"
                 onClick={() => {
@@ -199,29 +199,29 @@ export function ProjectCarousel() {
                     <Maximize2 size={24} />
                   </div>
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-90"></div>
-                <div className="absolute bottom-4 left-6 flex gap-2 z-20">
-                  <span className="px-3 py-1 bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase tracking-widest rounded-full backdrop-blur-md">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-90 hidden md:block"></div>
+                <div className="absolute bottom-3 md:bottom-4 left-4 md:left-6 flex gap-2 z-20">
+                  <span className="px-2 md:px-3 py-1 bg-emerald-500/20 md:bg-emerald-500/20 border border-emerald-500/30 md:border-emerald-500/30 text-emerald-400 text-[9px] md:text-[10px] font-bold uppercase tracking-widest rounded-full backdrop-blur-md shadow-[0_0_10px_rgba(16,185,129,0.2)] md:shadow-none">
                     {project.category}
                   </span>
                 </div>
               </div>
-              <div className="p-6 md:p-8 flex-1 flex flex-col bg-[#0a0a0a]">
-                <div className="flex gap-2 flex-wrap mb-4">
+              <div className="p-5 md:p-8 flex-1 flex flex-col bg-gradient-to-b from-[#0a0a0a] to-[#050505] md:bg-[#0a0a0a]">
+                <div className="flex gap-1.5 md:gap-2 flex-wrap mb-3 md:mb-4">
                   {project.technologies.map((tech, i) => (
-                    <span key={i} className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
+                    <span key={i} className="text-[9px] md:text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
                       #{tech}
                     </span>
                   ))}
                 </div>
-                <h3 className="text-xl md:text-2xl font-bold mb-6 group-hover:text-emerald-400 transition-colors flex-1">{project.title}</h3>
+                <h3 className="text-xl md:text-2xl font-bold mb-5 md:mb-6 group-hover:text-emerald-400 transition-colors flex-1">{project.title}</h3>
                 {project.link && (
                   <div className="mt-auto">
                     <a 
                       href={project.link} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-white hover:text-emerald-400 transition-colors group/link"
+                      className="inline-flex items-center justify-center md:justify-start w-full md:w-auto h-12 md:h-auto rounded-xl md:rounded-none bg-white/5 md:bg-transparent border border-white/10 md:border-transparent gap-2 text-xs md:text-sm font-bold uppercase tracking-widest text-white hover:text-emerald-400 transition-colors group/link"
                       onClick={(e) => {
                         // Prevent click if dragging
                         if (isDragging) e.preventDefault();

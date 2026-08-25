@@ -179,35 +179,37 @@ export default function App() {
         </div>
 
         {/* Navigation */}
-      <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl">
-        <div className={`rounded-full px-6 py-3 flex items-center justify-between border transition-all duration-300 ${scrolled ? 'bg-[#050505]/80 backdrop-blur-md border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)]' : 'bg-black/40 backdrop-blur-xl border-white/5'}`}>
+      <nav className="fixed bottom-6 md:bottom-auto md:top-6 left-1/2 -translate-x-1/2 z-50 w-[92%] sm:w-[90%] max-w-2xl">
+        <div className={`rounded-2xl md:rounded-full px-4 md:px-6 py-3 flex items-center justify-between border transition-all duration-300 ${scrolled ? 'bg-[#050505]/90 backdrop-blur-xl border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.6)]' : 'bg-[#050505]/70 md:bg-black/40 backdrop-blur-xl border-white/10 md:border-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.4)] md:shadow-none'}`}>
           <div className="flex items-center gap-2 mx-auto md:mx-0">
             <motion.button 
               onClick={(e) => handleNavClick(e as any, "hero")}
               whileHover={{ scale: 1.05 }}
-              className="font-display font-bold text-2xl text-emerald-500 tracking-widest uppercase"
+              className="font-display font-bold text-2xl text-emerald-500 tracking-widest uppercase hidden md:block"
             >
               MP
             </motion.button>
-            <PixelDevTag />
+            <div className="hidden md:block">
+              <PixelDevTag />
+            </div>
           </div>
-          <div className="flex flex-1 md:flex-none justify-end gap-1 md:gap-4 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex flex-1 md:flex-none justify-between md:justify-end gap-1 sm:gap-2 md:gap-4 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {navItems.map((item) => (
               <button 
                 key={item.id}
                 onClick={(e) => handleNavClick(e as any, item.id)} 
-                className={`relative shrink-0 px-2 md:px-3 py-1 text-[10px] md:text-sm font-medium transition-all duration-300 rounded-full group ${
+                className={`relative shrink-0 px-3 md:px-3 py-2 md:py-1 text-[11px] sm:text-[12px] md:text-sm font-medium transition-all duration-300 rounded-xl md:rounded-full group ${
                   activeSection === item.id 
                     ? "text-white" 
                     : "text-zinc-400 hover:text-zinc-200"
                 }`}
               >
                 {item.label}
-                <div className={`absolute -bottom-1 left-1/2 w-4 h-0.5 bg-emerald-500 rounded-full transition-all duration-300 -translate-x-1/2 scale-x-0 ${activeSection !== item.id ? 'group-hover:scale-x-100' : ''}`} />
+                <div className={`absolute -bottom-1 left-1/2 w-4 h-0.5 bg-emerald-500 rounded-full transition-all duration-300 -translate-x-1/2 scale-x-0 ${activeSection !== item.id ? 'group-hover:scale-x-100' : ''} hidden md:block`} />
                 {activeSection === item.id && (
                   <motion.div 
                     layoutId="activeNav"
-                    className="absolute inset-0 bg-emerald-500/20 border border-emerald-500/30 rounded-full -z-10"
+                    className="absolute inset-0 bg-emerald-500/20 md:bg-emerald-500/20 border border-emerald-500/40 md:border-emerald-500/30 rounded-xl md:rounded-full -z-10 shadow-[0_0_15px_rgba(16,185,129,0.15)] md:shadow-none"
                     transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                   />
                 )}
@@ -232,13 +234,13 @@ export default function App() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
-              className="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em] flex items-center gap-2"
+              className="px-4 py-2 md:py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 md:border-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em] flex items-center gap-2 shadow-[0_0_15px_rgba(16,185,129,0.15)] md:shadow-none"
             >
               <Sparkles size={12} /> Disponível para Freelance
             </motion.span>
           </div>
           
-          <h1 className="text-[3.5rem] md:text-8xl font-display font-bold tracking-tight mb-6 md:mb-8 bg-gradient-to-b from-white to-zinc-500 bg-clip-text text-transparent leading-[0.9] uppercase">
+          <h1 className="text-5xl sm:text-6xl md:text-8xl font-display font-bold tracking-tight mb-6 md:mb-8 bg-gradient-to-b from-white to-zinc-400 md:to-zinc-500 bg-clip-text text-transparent leading-[0.9] uppercase">
             <motion.span 
               className="block"
               initial={{ opacity: 0, y: 20 }}
@@ -279,22 +281,22 @@ export default function App() {
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.5 }}
-            className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-zinc-900/80 border border-white/10 backdrop-blur-md mb-12 shadow-[0_0_20px_rgba(59,130,246,0.1)]"
+            className="inline-flex items-center gap-2 md:gap-3 px-4 md:px-5 py-2 md:py-2.5 rounded-2xl md:rounded-full bg-zinc-900/80 border border-white/10 backdrop-blur-md mb-12 shadow-[0_0_25px_rgba(59,130,246,0.15)] md:shadow-[0_0_20px_rgba(59,130,246,0.1)] flex-wrap justify-center"
           >
-            <span className="flex items-center gap-2 text-[11px] font-bold text-blue-400 uppercase tracking-widest font-mono">
+            <span className="flex items-center gap-1.5 md:gap-2 text-[10px] md:text-[11px] font-bold text-blue-400 uppercase tracking-widest font-mono">
               <Sparkles size={14} className="text-blue-400" /> Powered by AI
             </span>
-            <span className="w-1 h-1 rounded-full bg-zinc-700"></span>
-            <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-widest font-mono">Development</span>
-            <span className="w-1 h-1 rounded-full bg-zinc-700"></span>
-            <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-widest font-mono">Networks</span>
+            <span className="w-1 h-1 rounded-full bg-zinc-700 hidden sm:block"></span>
+            <span className="text-[10px] md:text-[11px] font-bold text-zinc-400 uppercase tracking-widest font-mono">Development</span>
+            <span className="w-1 h-1 rounded-full bg-zinc-700 hidden sm:block"></span>
+            <span className="text-[10px] md:text-[11px] font-bold text-zinc-400 uppercase tracking-widest font-mono">Networks</span>
           </motion.div>
           
           <motion.div 
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.6, ease: "easeOut" }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-6"
+            className="flex flex-col sm:flex-row w-full sm:w-auto items-center justify-center gap-4 md:gap-6"
           >
             <motion.a 
               href="https://wa.me/5544933001120" 
@@ -302,12 +304,12 @@ export default function App() {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
-              className="group px-10 py-5 bg-emerald-500 text-black rounded-2xl font-bold flex items-center gap-2 transition-all shadow-[0_0_40px_rgba(16,185,129,0.2)] hover:shadow-[0_0_60px_rgba(16,185,129,0.4)]"
+              className="group w-full sm:w-auto justify-center px-10 py-4 md:py-5 bg-emerald-500 text-black rounded-xl md:rounded-2xl font-bold flex items-center gap-2 transition-all shadow-[0_0_30px_rgba(16,185,129,0.3)] md:shadow-[0_0_40px_rgba(16,185,129,0.2)] hover:shadow-[0_0_60px_rgba(16,185,129,0.4)] text-sm md:text-base"
             >
               Vamos conversar <ArrowRight size={18} className="group-hover:translate-x-1.5 transition-transform" />
             </motion.a>
-            <div className="flex gap-4">
-              <motion.a whileHover={{ y: -2, scale: 1.05 }} whileTap={{ scale: 0.95 }} href={content?.contacts?.linkedin || "https://www.linkedin.com/in/mateus-procopio-2562a82b3/"} target="_blank" rel="noopener noreferrer" className="p-5 bg-zinc-900/50 border border-white/5 rounded-2xl hover:border-emerald-500/50 hover:text-emerald-400 transition-all backdrop-blur-sm hover:brightness-110">
+            <div className="flex w-full sm:w-auto">
+              <motion.a whileHover={{ y: -2, scale: 1.05 }} whileTap={{ scale: 0.95 }} href={content?.contacts?.linkedin || "https://www.linkedin.com/in/mateus-procopio-2562a82b3/"} target="_blank" rel="noopener noreferrer" className="flex-1 sm:flex-none flex justify-center p-4 md:p-5 bg-zinc-900/80 md:bg-zinc-900/50 border border-white/10 md:border-white/5 rounded-xl md:rounded-2xl hover:border-emerald-500/50 hover:text-emerald-400 transition-all backdrop-blur-md md:backdrop-blur-sm hover:brightness-110">
                 <Linkedin size={22} />
               </motion.a>
             </div>
@@ -332,13 +334,13 @@ export default function App() {
 
       {/* About Section */}
       <Section id="sobre" className="relative">
-        <div className="grid lg:grid-cols-12 gap-16 items-center">
+        <div className="grid lg:grid-cols-12 gap-10 md:gap-16 items-center">
           <div className="lg:col-span-7">
-            <div className="flex items-center gap-4 mb-8">
-              <div className="h-px w-12 bg-emerald-500/50"></div>
-              <span className="text-emerald-500 font-mono text-sm tracking-widest uppercase">Sobre Mim</span>
+            <div className="flex items-center gap-3 md:gap-4 mb-6 md:mb-8">
+              <div className="h-px w-8 md:w-12 bg-emerald-500/50"></div>
+              <span className="text-emerald-500 font-mono text-xs md:text-sm tracking-widest uppercase">Sobre Mim</span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold mb-8 leading-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 md:mb-8 leading-tight">
               Construindo o futuro da web com <span className="text-emerald-500">precisão</span> e criatividade.
             </h2>
             <div className="text-zinc-400 text-lg leading-relaxed mb-6 font-light">
@@ -450,22 +452,22 @@ export default function App() {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5, delay: 0 }}
             whileHover={{ y: -6 }}
-            className="group p-10 rounded-[3rem] bg-zinc-900/30 border border-white/5 hover:border-emerald-500/30 transition-all relative overflow-hidden hover:shadow-[0_8px_30px_rgba(16,185,129,0.05)] cursor-default block"
+            className="group p-8 md:p-10 rounded-[2.5rem] md:rounded-[3rem] bg-zinc-900/30 border border-white/5 hover:border-emerald-500/30 transition-all relative overflow-hidden hover:shadow-[0_8px_30px_rgba(16,185,129,0.05)] cursor-default block"
           >
             <div className="relative z-10">
-              <div className="w-16 h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-emerald-500 group-hover:text-black transition-all duration-500">
-                <GraduationCap size={32} />
+              <div className="w-14 h-14 md:w-16 md:h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-6 md:mb-8 group-hover:bg-emerald-500 group-hover:text-black transition-all duration-500">
+                <GraduationCap size={28} className="md:w-8 md:h-8" />
               </div>
-              <span className="text-emerald-500 font-mono text-xs mb-2 block">Graduação</span>
-              <h3 className="text-2xl font-bold mb-2">Análise e Desenvolvimento de Sistemas</h3>
-              <p className="text-emerald-300 font-medium mb-1 text-sm">Em andamento</p>
-              <p className="text-zinc-300 font-medium mb-6">Faculdade Descomplica</p>
-              <p className="text-zinc-500 leading-relaxed font-light">
+              <span className="text-emerald-500 font-mono text-[10px] md:text-xs mb-2 block uppercase tracking-wider">Graduação</span>
+              <h3 className="text-xl md:text-2xl font-bold mb-2">Análise e Desenvolvimento de Sistemas</h3>
+              <p className="text-emerald-300 font-medium mb-1 text-xs md:text-sm">Em andamento</p>
+              <p className="text-zinc-300 font-medium mb-4 md:mb-6 text-sm">Faculdade Descomplica</p>
+              <p className="text-zinc-500 leading-relaxed font-light text-sm">
                 Foco em arquitetura de sistemas, desenvolvimento ágil e tecnologias emergentes do ecossistema de software.
               </p>
             </div>
-            <div className="absolute top-0 right-0 p-10 opacity-5 group-hover:opacity-10 transition-opacity">
-              <GraduationCap size={120} />
+            <div className="absolute top-0 right-0 p-8 md:p-10 opacity-5 group-hover:opacity-10 transition-opacity">
+              <GraduationCap size={100} className="md:w-[120px] md:h-[120px]" />
             </div>
           </motion.div>
 
@@ -475,22 +477,22 @@ export default function App() {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5, delay: 0.1 }}
             whileHover={{ y: -6 }}
-            className="group p-10 rounded-[3rem] bg-zinc-900/30 border border-white/5 hover:border-blue-500/30 transition-all relative overflow-hidden hover:shadow-[0_8px_30px_rgba(59,130,246,0.05)] cursor-default block"
+            className="group p-8 md:p-10 rounded-[2.5rem] md:rounded-[3rem] bg-zinc-900/30 border border-white/5 hover:border-blue-500/30 transition-all relative overflow-hidden hover:shadow-[0_8px_30px_rgba(59,130,246,0.05)] cursor-default block"
           >
             <div className="relative z-10">
-              <div className="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-blue-500 group-hover:text-black transition-all duration-500">
-                <Cpu size={32} />
+              <div className="w-14 h-14 md:w-16 md:h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-6 md:mb-8 group-hover:bg-blue-500 group-hover:text-black transition-all duration-500">
+                <Cpu size={28} className="md:w-8 md:h-8" />
               </div>
-              <span className="text-blue-500 font-mono text-xs mb-2 block">Especialização</span>
-              <h3 className="text-2xl font-bold mb-2">Analista de Redes</h3>
-              <p className="text-blue-400 font-medium mb-1 text-sm">Em andamento</p>
-              <p className="text-blue-300 font-medium mb-6">Forum Telecom</p>
-              <p className="text-zinc-500 leading-relaxed font-light">
+              <span className="text-blue-500 font-mono text-[10px] md:text-xs mb-2 block uppercase tracking-wider">Especialização</span>
+              <h3 className="text-xl md:text-2xl font-bold mb-2">Analista de Redes</h3>
+              <p className="text-blue-400 font-medium mb-1 text-xs md:text-sm">Em andamento</p>
+              <p className="text-blue-300 font-medium mb-4 md:mb-6 text-sm">Forum Telecom</p>
+              <p className="text-zinc-500 leading-relaxed font-light text-sm">
                 Especialista em Redes, Mikrotik e Linux, focado em infraestrutura crítica e conectividade.
               </p>
             </div>
-            <div className="absolute top-0 right-0 p-10 opacity-5 group-hover:opacity-10 transition-opacity">
-              <Server size={120} />
+            <div className="absolute top-0 right-0 p-8 md:p-10 opacity-5 group-hover:opacity-10 transition-opacity">
+              <Server size={100} className="md:w-[120px] md:h-[120px]" />
             </div>
           </motion.div>
 
@@ -500,22 +502,22 @@ export default function App() {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5, delay: 0.2 }}
             whileHover={{ y: -6 }}
-            className="group p-10 rounded-[3rem] bg-zinc-900/30 border border-white/5 hover:border-emerald-500/30 transition-all relative overflow-hidden hover:shadow-[0_8px_30px_rgba(16,185,129,0.05)] cursor-default block"
+            className="group p-8 md:p-10 rounded-[2.5rem] md:rounded-[3rem] bg-zinc-900/30 border border-white/5 hover:border-emerald-500/30 transition-all relative overflow-hidden hover:shadow-[0_8px_30px_rgba(16,185,129,0.05)] cursor-default block"
           >
             <div className="relative z-10">
-              <div className="w-16 h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-emerald-500 group-hover:text-black transition-all duration-500">
-                <Activity size={32} />
+              <div className="w-14 h-14 md:w-16 md:h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-6 md:mb-8 group-hover:bg-emerald-500 group-hover:text-black transition-all duration-500">
+                <Activity size={28} className="md:w-8 md:h-8" />
               </div>
-              <span className="text-emerald-500 font-mono text-xs mb-2 block">Monitoramento</span>
-              <h3 className="text-2xl font-bold mb-2">Zabbix 7 + Grafana</h3>
-              <p className="text-emerald-400 font-medium mb-1 text-sm">Em andamento</p>
-              <p className="text-emerald-300 font-medium mb-6">Observabilidade</p>
-              <p className="text-zinc-500 leading-relaxed font-light">
+              <span className="text-emerald-500 font-mono text-[10px] md:text-xs mb-2 block uppercase tracking-wider">Monitoramento</span>
+              <h3 className="text-xl md:text-2xl font-bold mb-2">Zabbix 7 + Grafana</h3>
+              <p className="text-emerald-400 font-medium mb-1 text-xs md:text-sm">Em andamento</p>
+              <p className="text-emerald-300 font-medium mb-4 md:mb-6 text-sm">Observabilidade</p>
+              <p className="text-zinc-500 leading-relaxed font-light text-sm">
                 Implementação de dashboards avançados e monitoramento de infraestrutura em tempo real para alta disponibilidade.
               </p>
             </div>
-            <div className="absolute top-0 right-0 p-10 opacity-5 group-hover:opacity-10 transition-opacity">
-              <Activity size={120} />
+            <div className="absolute top-0 right-0 p-8 md:p-10 opacity-5 group-hover:opacity-10 transition-opacity">
+              <Activity size={100} className="md:w-[120px] md:h-[120px]" />
             </div>
           </motion.div>
 
@@ -525,22 +527,22 @@ export default function App() {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5, delay: 0.3 }}
             whileHover={{ y: -6 }}
-            className="group p-10 rounded-[3rem] bg-zinc-900/30 border border-white/5 hover:border-blue-500/30 transition-all relative overflow-hidden hover:shadow-[0_8px_30px_rgba(59,130,246,0.05)] cursor-default block"
+            className="group p-8 md:p-10 rounded-[2.5rem] md:rounded-[3rem] bg-zinc-900/30 border border-white/5 hover:border-blue-500/30 transition-all relative overflow-hidden hover:shadow-[0_8px_30px_rgba(59,130,246,0.05)] cursor-default block"
           >
             <div className="relative z-10">
-              <div className="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-blue-500 group-hover:text-black transition-all duration-500">
-                <Layers size={32} />
+              <div className="w-14 h-14 md:w-16 md:h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-6 md:mb-8 group-hover:bg-blue-500 group-hover:text-black transition-all duration-500">
+                <Layers size={28} className="md:w-8 md:h-8" />
               </div>
-              <span className="text-blue-500 font-mono text-xs mb-2 block">Infraestrutura</span>
-              <h3 className="text-2xl font-bold mb-2">Servidores e Proxmox</h3>
-              <p className="text-blue-400 font-medium mb-1 text-sm">Em andamento</p>
-              <p className="text-blue-300 font-medium mb-6">Virtualização</p>
-              <p className="text-zinc-500 leading-relaxed font-light">
+              <span className="text-blue-500 font-mono text-[10px] md:text-xs mb-2 block uppercase tracking-wider">Infraestrutura</span>
+              <h3 className="text-xl md:text-2xl font-bold mb-2">Servidores e Proxmox</h3>
+              <p className="text-blue-400 font-medium mb-1 text-xs md:text-sm">Em andamento</p>
+              <p className="text-blue-300 font-medium mb-4 md:mb-6 text-sm">Virtualização</p>
+              <p className="text-zinc-500 leading-relaxed font-light text-sm">
                 Gestão de ambientes virtualizados com Proxmox, incluindo ownCloud, Speedtest, pfSense e instalação de Ubuntu Server.
               </p>
             </div>
-            <div className="absolute top-0 right-0 p-10 opacity-5 group-hover:opacity-10 transition-opacity">
-              <Layers size={120} />
+            <div className="absolute top-0 right-0 p-8 md:p-10 opacity-5 group-hover:opacity-10 transition-opacity">
+              <Layers size={100} className="md:w-[120px] md:h-[120px]" />
             </div>
           </motion.div>
         </div>
@@ -557,33 +559,33 @@ export default function App() {
       </Section>
 
       {/* Contact Section */}
-      <Section id="contato" className="relative overflow-hidden rounded-[4rem] bg-zinc-900/50 border border-white/5 my-20">
+      <Section id="contato" className="relative overflow-hidden rounded-[2.5rem] md:rounded-[4rem] bg-zinc-900/50 border border-white/5 my-12 md:my-20">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 right-0 w-full h-full bg-emerald-500/5 blur-[120px] rounded-full translate-x-1/2 -translate-y-1/2"></div>
         </div>
         
-        <div className="relative z-10 max-w-3xl mx-auto text-center py-12">
-          <span className="text-emerald-500 font-mono text-sm tracking-[0.3em] uppercase mb-8 block">Contato</span>
-          <h2 className="text-5xl md:text-7xl font-black mb-10 tracking-tighter leading-tight">
+        <div className="relative z-10 max-w-3xl mx-auto text-center py-10 md:py-12">
+          <span className="text-emerald-500 font-mono text-[10px] md:text-sm tracking-[0.3em] uppercase mb-4 md:mb-8 block">Contato</span>
+          <h2 className="text-4xl md:text-7xl font-black mb-8 md:mb-10 tracking-tighter leading-tight">
             Vamos criar algo <span className="italic font-serif text-emerald-500">extraordinário</span>?
           </h2>
           
-          <div className="flex flex-col items-center gap-8">
+          <div className="flex flex-col items-center gap-6 md:gap-8 w-full max-w-sm mx-auto md:max-w-none">
             <motion.a 
               href={`mailto:${content?.contacts?.email || "mateus22rodrigues@gmail.com"}`} 
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.97 }}
-              className="group relative px-12 py-6 bg-white text-black rounded-[2rem] font-black text-xl flex items-center gap-4 overflow-hidden shadow-lg hover:shadow-[0_0_40px_rgba(16,185,129,0.3)] transition-shadow"
+              className="group relative w-full md:w-auto px-6 md:px-12 py-5 md:py-6 bg-white text-black rounded-2xl md:rounded-[2rem] font-black text-sm md:text-xl flex items-center justify-center gap-3 md:gap-4 overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_40px_rgba(16,185,129,0.3)] transition-shadow"
             >
               <div className="absolute inset-0 bg-emerald-500 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
-              <span className="relative z-10 flex items-center gap-4 group-hover:text-white transition-colors">
-                <Mail size={24} /> Me envie um e-mail
+              <span className="relative z-10 flex items-center gap-3 md:gap-4 group-hover:text-white transition-colors">
+                <Mail size={20} className="md:w-6 md:h-6" /> Me envie um e-mail
               </span>
             </motion.a>
             
-            <div className="flex flex-wrap justify-center gap-8 mt-4">
-              <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} href={content?.contacts?.linkedin || "https://www.linkedin.com/in/mateus-procopio-2562a82b3/"} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-zinc-400 hover:text-white transition-all font-mono text-sm tracking-widest uppercase hover:brightness-125">
-                <Linkedin size={18} className="text-emerald-500" /> LinkedIn
+            <div className="flex flex-wrap justify-center gap-8 mt-2 md:mt-4">
+              <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} href={content?.contacts?.linkedin || "https://www.linkedin.com/in/mateus-procopio-2562a82b3/"} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-zinc-400 hover:text-white transition-all font-mono text-[10px] md:text-sm tracking-widest uppercase hover:brightness-125">
+                <Linkedin size={16} className="text-emerald-500 md:w-[18px] md:h-[18px]" /> LinkedIn
               </motion.a>
             </div>
           </div>
