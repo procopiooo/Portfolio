@@ -63,6 +63,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
   const [description, setDescription] = useState('');
   const [image, setImage] = useState('');
   const [images, setImages] = useState<string[]>([]);
+  const [imageUrlInput, setImageUrlInput] = useState('');
   const [category, setCategory] = useState('');
   const [techInput, setTechInput] = useState('');
   const [link, setLink] = useState('');
@@ -181,6 +182,34 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
         setError('Erro ao deletar: ' + err.message);
       }
     }
+  };
+
+  const convertDriveLink = (url: string) => {
+    // Matches standard drive file ID format
+    const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+    if (match && match[1]) {
+      return `https://drive.google.com/uc?export=view&id=${match[1]}`;
+    }
+    // Matches open?id= format
+    const matchOpen = url.match(/open\?id=([a-zA-Z0-9_-]+)/);
+    if (matchOpen && matchOpen[1]) {
+      return `https://drive.google.com/uc?export=view&id=${matchOpen[1]}`;
+    }
+    return url;
+  };
+
+  const handleAddUrl = () => {
+    if (!imageUrlInput.trim()) return;
+    const finalUrl = convertDriveLink(imageUrlInput.trim());
+    setImages(prev => {
+      const updated = [...prev, finalUrl];
+      if (updated.length > 0 && !image) {
+        setImage(updated[0]);
+      }
+      return updated;
+    });
+    setImageUrlInput('');
+    showSuccess('URL da imagem adicionada!');
   };
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -398,12 +427,32 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
                     {/* Imagens com Upload */}
                     <div className="md:col-span-2">
                       <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Imagens do Projeto (A primeira será a capa)</label>
-                      <div className="flex gap-4 items-center">
-                        <div className="relative w-full">
+                      
+                      <div className="flex flex-col md:flex-row gap-4 mb-4">
+                        <div className="flex-1 flex gap-2">
+                          <input 
+                            type="text" 
+                            value={imageUrlInput} 
+                            onChange={(e) => setImageUrlInput(e.target.value)} 
+                            className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" 
+                            placeholder="URL da Imagem ou Link do Google Drive" 
+                          />
+                          <button 
+                            type="button" 
+                            onClick={handleAddUrl}
+                            className="px-6 bg-zinc-800 text-white rounded-xl hover:bg-zinc-700 transition-colors font-bold whitespace-nowrap"
+                          >
+                            Adicionar URL
+                          </button>
+                        </div>
+                        <div className="flex items-center justify-center text-zinc-500 text-sm font-bold">
+                          OU
+                        </div>
+                        <div className="relative w-full md:w-auto">
                           <input type="file" multiple accept="image/*" onChange={handleImageUpload} ref={fileInputRef} className="hidden" id="file-upload" />
-                          <label htmlFor="file-upload" className="cursor-pointer w-full px-4 py-3 bg-zinc-800 text-white rounded-xl hover:bg-zinc-700 transition-colors flex items-center justify-center gap-2 font-bold text-sm whitespace-nowrap">
+                          <label htmlFor="file-upload" className="cursor-pointer w-full px-6 py-3 bg-zinc-800 text-white rounded-xl hover:bg-zinc-700 transition-colors flex items-center justify-center gap-2 font-bold text-sm whitespace-nowrap h-full">
                             {uploadingImage ? <div className="w-4 h-4 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin"></div> : <Upload size={16} />}
-                            {uploadingImage ? 'Enviando...' : 'Adicionar Fotos (Upload múltiplo)'}
+                            {uploadingImage ? 'Enviando...' : 'Fazer Upload'}
                           </label>
                         </div>
                       </div>
