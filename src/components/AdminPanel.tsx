@@ -11,6 +11,7 @@ interface Project {
   title: string;
   description: string;
   image: string;
+  images?: string[];
   category: string;
   technologies: string[];
   link: string;
@@ -61,6 +62,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [image, setImage] = useState('');
+  const [images, setImages] = useState<string[]>([]);
   const [category, setCategory] = useState('');
   const [techInput, setTechInput] = useState('');
   const [link, setLink] = useState('');
@@ -149,6 +151,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
     setTitle('');
     setDescription('');
     setImage('');
+    setImages([]);
     setCategory('');
     setTechInput('');
     setLink('');
@@ -160,7 +163,8 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
     setCurrentId(proj.id);
     setTitle(proj.title);
     setDescription(proj.description);
-    setImage(proj.image);
+    setImage(proj.image || '');
+    setImages(proj.images || (proj.image ? [proj.image] : []));
     setCategory(proj.category);
     setTechInput(proj.technologies?.join(', ') || '');
     setLink(proj.link || '');
@@ -181,22 +185,43 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files || e.target.files.length === 0) return;
-    const file = e.target.files[0];
+    const files = Array.from(e.target.files);
     
     setUploadingImage(true);
     setError(null);
     try {
-      const storageRef = ref(storage, `projects/${Date.now()}_${file.name}`);
-      await uploadBytes(storageRef, file);
-      const url = await getDownloadURL(storageRef);
-      setImage(url);
-      showSuccess("Imagem enviada com sucesso!");
+      const newUrls: string[] = [];
+      for (const file of files) {
+        const storageRef = ref(storage, `projects/${Date.now()}_${file.name}`);
+        await uploadBytes(storageRef, file);
+        const url = await getDownloadURL(storageRef);
+        newUrls.push(url);
+      }
+      
+      setImages(prev => {
+        const updated = [...prev, ...newUrls];
+        if (updated.length > 0 && !image) {
+          setImage(updated[0]);
+        }
+        return updated;
+      });
+      showSuccess(`${files.length > 1 ? 'Imagens enviadas' : 'Imagem enviada'} com sucesso!`);
     } catch (err: any) {
-      setError("Erro ao fazer upload da imagem. Certifique-se de que o Storage Rules está configurado.");
+      setError("Erro ao fazer upload. Certifique-se de que o Storage Rules está configurado.");
       console.error(err);
     } finally {
       setUploadingImage(false);
     }
+  };
+
+  const removeImage = (indexToRemove: number) => {
+    setImages(prev => {
+      const updated = prev.filter((_, i) => i !== indexToRemove);
+      if (images[indexToRemove] === image) {
+        setImage(updated.length > 0 ? updated[0] : '');
+      }
+      return updated;
+    });
   };
 
   const handleSubmitProject = async (e: React.FormEvent) => {
@@ -207,7 +232,8 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
       const projectData = {
         title,
         description,
-        image,
+        image: images.length > 0 ? images[0] : image,
+        images,
         category,
         technologies: techArray,
         link,
@@ -369,23 +395,32 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
                       <textarea required value={description} onChange={(e) => setDescription(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 min-h-[100px]" placeholder="Descreva o projeto..." />
                     </div>
                     
-                    {/* Imagem com Upload */}
+                    {/* Imagens com Upload */}
                     <div className="md:col-span-2">
-                      <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Imagem do Projeto</label>
+                      <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Imagens do Projeto (A primeira será a capa)</label>
                       <div className="flex gap-4 items-center">
-                        <input type="url" required value={image} onChange={(e) => setImage(e.target.value)} className="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="https:// URL da imagem" />
-                        
-                        <div className="relative">
-                          <input type="file" accept="image/*" onChange={handleImageUpload} ref={fileInputRef} className="hidden" id="file-upload" />
-                          <label htmlFor="file-upload" className="cursor-pointer px-4 py-3 bg-zinc-800 text-white rounded-xl hover:bg-zinc-700 transition-colors flex items-center gap-2 font-bold text-sm whitespace-nowrap">
+                        <div className="relative w-full">
+                          <input type="file" multiple accept="image/*" onChange={handleImageUpload} ref={fileInputRef} className="hidden" id="file-upload" />
+                          <label htmlFor="file-upload" className="cursor-pointer w-full px-4 py-3 bg-zinc-800 text-white rounded-xl hover:bg-zinc-700 transition-colors flex items-center justify-center gap-2 font-bold text-sm whitespace-nowrap">
                             {uploadingImage ? <div className="w-4 h-4 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin"></div> : <Upload size={16} />}
-                            {uploadingImage ? 'Enviando...' : 'Upload de Foto'}
+                            {uploadingImage ? 'Enviando...' : 'Adicionar Fotos (Upload múltiplo)'}
                           </label>
                         </div>
                       </div>
-                      {image && (
-                        <div className="mt-4 w-32 h-20 rounded-lg overflow-hidden border border-zinc-800 relative">
-                          <img src={image} alt="Preview" className="w-full h-full object-cover" />
+                      
+                      {images.length > 0 && (
+                        <div className="mt-4 flex gap-4 flex-wrap">
+                          {images.map((imgUrl, idx) => (
+                            <div key={idx} className="w-32 h-20 rounded-lg overflow-hidden border border-zinc-800 relative group">
+                              <img src={imgUrl} alt={`Preview ${idx}`} className="w-full h-full object-cover" />
+                              {idx === 0 && (
+                                <div className="absolute top-1 left-1 bg-emerald-500 text-black text-[9px] font-bold px-2 py-0.5 rounded-sm z-10">CAPA</div>
+                              )}
+                              <button type="button" onClick={() => removeImage(idx)} className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white z-20">
+                                <Trash2 size={20} className="text-red-400" />
+                              </button>
+                            </div>
+                          ))}
                         </div>
                       )}
                     </div>

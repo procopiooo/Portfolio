@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ExternalLink, X, Maximize2 } from 'lucide-react';
+import { ExternalLink, X, Maximize2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { collection, getDocs, query } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import Markdown from "react-markdown";
@@ -10,6 +10,7 @@ export interface Project {
   title: string;
   description: string;
   image: string;
+  images?: string[];
   technologies: string[];
   category: string;
   link: string;
@@ -49,6 +50,7 @@ export function ProjectCarousel() {
   const carouselRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
     async function fetchProjects() {
@@ -64,6 +66,7 @@ export function ProjectCarousel() {
             title: data.title || '',
             description: data.description || '',
             image: data.image_url || data.image || '', 
+            images: data.images || (data.image_url || data.image ? [data.image_url || data.image] : []),
             technologies: data.technologies || [],
             category: data.category || '',
             link: data.link || ''
@@ -104,10 +107,31 @@ export function ProjectCarousel() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedProject(null);
+      
+      // Handle left/right arrows for images
+      if (selectedProject && selectedProject.images && selectedProject.images.length > 1) {
+        if (e.key === 'ArrowRight') {
+          nextImage();
+        } else if (e.key === 'ArrowLeft') {
+          prevImage();
+        }
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [selectedProject, currentImageIndex]);
+
+  const nextImage = () => {
+    if (selectedProject?.images) {
+      setCurrentImageIndex((prev) => (prev + 1) % selectedProject.images!.length);
+    }
+  };
+
+  const prevImage = () => {
+    if (selectedProject?.images) {
+      setCurrentImageIndex((prev) => (prev - 1 + selectedProject.images!.length) % selectedProject.images!.length);
+    }
+  };
 
   if (loading) {
     return (
@@ -142,7 +166,10 @@ export function ProjectCarousel() {
                 <div 
                   className="relative aspect-[16/10] overflow-hidden bg-zinc-800 cursor-pointer group/image"
                   onClick={() => {
-                    if (!isDragging) setSelectedProject(project);
+                    if (!isDragging) {
+                      setSelectedProject(project);
+                      setCurrentImageIndex(0);
+                    }
                   }}
                 >
                   <img 
@@ -225,14 +252,47 @@ export function ProjectCarousel() {
               className="relative w-full max-w-5xl max-h-[90vh] bg-zinc-950 rounded-2xl sm:rounded-[2.5rem] overflow-hidden flex flex-col md:flex-row border border-white/10 shadow-2xl"
               onClick={e => e.stopPropagation()}
             >
-              <div className="w-full md:w-1/2 h-64 md:h-auto relative bg-zinc-900 border-r border-white/5">
-                <img 
-                  src={selectedProject.image || "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop"} 
-                  alt={selectedProject.title}
-                  className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent md:hidden"></div>
+              <div className="w-full md:w-1/2 h-64 md:h-auto relative bg-zinc-900 border-r border-white/5 flex flex-col justify-center overflow-hidden">
+                <AnimatePresence mode="wait">
+                  <motion.img 
+                    key={currentImageIndex}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    transition={{ duration: 0.2 }}
+                    src={selectedProject.images && selectedProject.images.length > 0 ? selectedProject.images[currentImageIndex] : (selectedProject.image || "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop")} 
+                    alt={`${selectedProject.title} - Imagem ${currentImageIndex + 1}`}
+                    className="w-full h-full object-cover"
+                    referrerPolicy="no-referrer"
+                  />
+                </AnimatePresence>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent md:hidden pointer-events-none"></div>
+                
+                {selectedProject.images && selectedProject.images.length > 1 && (
+                  <>
+                    <button 
+                      onClick={(e) => { e.stopPropagation(); prevImage(); }}
+                      className="absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-fuchsia-500 hover:text-black text-white rounded-full transition-colors backdrop-blur-md"
+                    >
+                      <ChevronLeft size={20} />
+                    </button>
+                    <button 
+                      onClick={(e) => { e.stopPropagation(); nextImage(); }}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-fuchsia-500 hover:text-black text-white rounded-full transition-colors backdrop-blur-md"
+                    >
+                      <ChevronRight size={20} />
+                    </button>
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 z-20">
+                      {selectedProject.images.map((_, idx) => (
+                        <div 
+                          key={idx} 
+                          onClick={(e) => { e.stopPropagation(); setCurrentImageIndex(idx); }}
+                          className={`w-2 h-2 rounded-full cursor-pointer transition-all ${idx === currentImageIndex ? 'bg-fuchsia-500 w-4' : 'bg-white/40 hover:bg-white/80'}`}
+                        />
+                      ))}
+                    </div>
+                  </>
+                )}
               </div>
               
               <div className="w-full md:w-1/2 p-8 sm:p-12 flex flex-col overflow-y-auto">
