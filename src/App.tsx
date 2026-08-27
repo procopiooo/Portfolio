@@ -72,10 +72,10 @@ interface EducationItem {
 }
 
 interface PortfolioContent {
-  heroTitle: string;
-  heroSubtitle: string;
-  aboutText: string;
-  profileImage?: string;
+  hero_title: string;
+  hero_subtitle: string;
+  about_text: string;
+  profile_image?: string;
   education: EducationItem[];
   contacts: {
     email: string;
@@ -278,7 +278,7 @@ export default function App() {
             transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
             className="text-lg md:text-2xl text-zinc-300 max-w-3xl mx-auto mb-10 leading-relaxed font-light"
           >
-            {content?.heroSubtitle || "SOLUÇÕES TECNOLÓGICAS COMPLETAS. DO CÓDIGO À INFRAESTRUTURA DE ALTA DISPONIBILIDADE."}
+            {content?.hero_subtitle || "SOLUÇÕES TECNOLÓGICAS COMPLETAS. DO CÓDIGO À INFRAESTRUTURA DE ALTA DISPONIBILIDADE."}
           </motion.p>
           
           <motion.div 
@@ -333,15 +333,15 @@ export default function App() {
               Construindo o futuro da web com <span className="text-fuchsia-500">precisão</span> e criatividade.
             </h2>
             <div className="text-zinc-400 text-lg leading-relaxed mb-6 font-light">
-              {content?.aboutText ? (
+              {content?.about_text ? (
                 <div className="prose prose-invert prose-emerald max-w-none prose-p:text-zinc-400 prose-p:font-light">
-                  <Markdown>{content.aboutText}</Markdown>
+                  <Markdown>{content.about_text}</Markdown>
                 </div>
               ) : (
                 <>Meu nome é <strong className="text-fuchsia-400 font-medium">Mateus Procopio Rodrigues da Silva</strong>. Atualmente, estou construindo minha trajetória na área de tecnologia, com maior interesse em <strong className="text-purple-400 font-medium">Infraestrutura, Redes e Desenvolvimento de Sistemas</strong>.</>
               )}
             </div>
-            {!content?.aboutText && (<p className="text-zinc-400 text-lg leading-relaxed mb-10 font-light">
+            {!content?.about_text && (<p className="text-zinc-400 text-lg leading-relaxed mb-10 font-light">
               Tenho experiência prática e conhecimentos em <strong className="text-fuchsia-400 font-medium">Servidores Linux, MikroTik e Virtualização com Proxmox</strong>, além de estar constantemente aprimorando minhas habilidades por meio de estudos e projetos. Busco unir desenvolvimento e infraestrutura para criar <strong className="text-purple-400 font-medium">soluções eficientes, funcionais e confiáveis</strong>, sempre evoluindo junto às novas tecnologias.
             </p>)}
             
@@ -395,7 +395,7 @@ export default function App() {
             >
               <div className="aspect-[4/5] rounded-[3rem] overflow-hidden border border-white/10 bg-zinc-900 group">
                 <img 
-                  src={content?.profileImage || "/profile.png"} 
+                  src={content?.profile_image || "/profile.png"} 
                   alt="Mateus Procopio" 
                   className="w-full h-full object-cover object-top transition-all duration-1000 group-hover:scale-105"
                   referrerPolicy="no-referrer"

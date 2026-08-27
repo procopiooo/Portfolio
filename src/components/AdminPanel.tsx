@@ -24,10 +24,10 @@ interface EducationItem {
 }
 
 interface PortfolioContent {
-  heroTitle: string;
-  heroSubtitle: string;
-  aboutText: string;
-  profileImage?: string;
+  hero_title: string;
+  hero_subtitle: string;
+  about_text: string;
+  profile_image?: string;
   education: EducationItem[];
   contacts: {
     email: string;
@@ -36,10 +36,10 @@ interface PortfolioContent {
 }
 
 const defaultContent: PortfolioContent = {
-  heroTitle: "Desenvolvedor de Software",
-  heroSubtitle: "Transformando ideias em soluções reais.",
-  aboutText: "Sou um desenvolvedor apaixonado por tecnologia...",
-  profileImage: "",
+  hero_title: "Desenvolvedor de Software",
+  hero_subtitle: "Transformando ideias em soluções reais.",
+  about_text: "Sou um desenvolvedor apaixonado por tecnologia...",
+  profile_image: "",
   education: [],
   contacts: { email: "", linkedin: "" }
 };
@@ -317,7 +317,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
       if (error) throw error;
       const { data: { publicUrl } } = supabase.storage.from('portfolio').getPublicUrl(filePath);
       
-      setContent({...content, profileImage: publicUrl});
+      setContent({...content, profile_image: publicUrl});
       showSuccess("Foto de perfil enviada! Clique em 'Salvar Conteúdo' para aplicar.");
     } catch (err: any) {
       setError("Erro ao fazer upload da foto. Verifique o Storage.");
@@ -565,7 +565,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
                   <div>
                     <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Foto de Perfil</label>
                     <div className="flex gap-4 items-center">
-                      <input type="url" value={content.profileImage || ''} onChange={(e) => setContent({...content, profileImage: e.target.value})} className="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="URL da foto ou faça o upload..." />
+                      <input type="url" value={content.profile_image || ''} onChange={(e) => setContent({...content, profile_image: e.target.value})} className="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="URL da foto ou faça o upload..." />
                       <div className="relative">
                         <input type="file" accept="image/*" onChange={handleProfileUpload} className="hidden" id="profile-upload" />
                         <label htmlFor="profile-upload" className="cursor-pointer px-4 py-3 bg-zinc-800 text-white rounded-xl hover:bg-zinc-700 transition-colors flex items-center gap-2 font-bold text-sm whitespace-nowrap">
@@ -574,24 +574,24 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
                         </label>
                       </div>
                     </div>
-                    {content.profileImage && (
+                    {content.profile_image && (
                       <div className="mt-4 w-24 h-24 rounded-2xl overflow-hidden border border-zinc-800 relative">
-                        <img src={content.profileImage} alt="Preview" className="w-full h-full object-cover" />
+                        <img src={content.profile_image} alt="Preview" className="w-full h-full object-cover" />
                       </div>
                     )}
                   </div>
 
                   <div>
                     <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Título Principal (Hero)</label>
-                    <input type="text" value={content.heroTitle} onChange={(e) => setContent({...content, heroTitle: e.target.value})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" />
+                    <input type="text" value={content.hero_title} onChange={(e) => setContent({...content, hero_title: e.target.value})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Subtítulo Principal (Hero)</label>
-                    <input type="text" value={content.heroSubtitle} onChange={(e) => setContent({...content, heroSubtitle: e.target.value})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" />
+                    <input type="text" value={content.hero_subtitle} onChange={(e) => setContent({...content, hero_subtitle: e.target.value})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Texto "Sobre Mim"</label>
-                    <textarea value={content.aboutText} onChange={(e) => setContent({...content, aboutText: e.target.value})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 min-h-[150px]" />
+                    <textarea value={content.about_text} onChange={(e) => setContent({...content, about_text: e.target.value})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 min-h-[150px]" />
                   </div>
                 </div>
                 <button onClick={() => saveContent(content)} className="w-full bg-emerald-500 text-black font-bold py-3 rounded-xl hover:bg-emerald-400 transition-colors flex items-center justify-center gap-2">
