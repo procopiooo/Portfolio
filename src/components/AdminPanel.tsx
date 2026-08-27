@@ -51,6 +51,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
   const [content, setContent] = useState<PortfolioContent>(defaultContent);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [loginPassword, setLoginPassword] = useState('');
   const [activeTab, setActiveTab] = useState<'projetos' | 'geral' | 'formacao' | 'contatos'>('projetos');
   const [uploadingImage, setUploadingImage] = useState(false);
 
@@ -142,19 +143,18 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
     }
   };
 
-  const handleLogin = async () => {
+  const handleLogin = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
     setError(null);
     try {
-      const { error } = await supabase.auth.signInWithOtp({ 
+      const { error } = await supabase.auth.signInWithPassword({ 
         email: ALLOWED_EMAIL,
-        options: {
-          emailRedirectTo: window.location.origin + '/admin'
-        }
+        password: loginPassword,
       });
       if (error) throw error;
-      showSuccess(`Enviamos um Link Mágico para o e-mail ${ALLOWED_EMAIL}. Verifique sua caixa de entrada (ou spam) e clique no link para entrar!`);
+      setLoginPassword('');
     } catch (err: any) {
-      setError(err.message || 'Erro ao enviar o link de acesso.');
+      setError(err.message || 'Erro ao fazer login. Verifique sua senha.');
     }
   };
 
@@ -383,17 +383,30 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
             <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
           </div>
         ) : !user ? (
-          <div className="flex flex-col items-center py-12">
-            <p className="mb-8 text-zinc-400 text-center max-w-md">
+          <form onSubmit={handleLogin} className="flex flex-col items-center py-12 w-full max-w-sm mx-auto">
+            <p className="mb-8 text-zinc-400 text-center">
               Área restrita. Apenas o administrador (<span className="text-emerald-400">{ALLOWED_EMAIL}</span>) tem acesso a este painel.
             </p>
-            <button
-              onClick={handleLogin}
-              className="px-8 py-4 bg-white text-black font-bold rounded-xl hover:bg-zinc-200 transition-colors shadow-lg"
-            >
-              Receber Link Mágico por E-mail
-            </button>
-          </div>
+            <div className="w-full flex flex-col gap-4">
+              <div>
+                <label className="block text-xs uppercase text-zinc-500 font-bold mb-2">Senha</label>
+                <input
+                  type="password"
+                  value={loginPassword}
+                  onChange={(e) => setLoginPassword(e.target.value)}
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-white focus:outline-none focus:border-emerald-500"
+                  placeholder="Sua senha de administrador"
+                  required
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full px-8 py-4 bg-white text-black font-bold rounded-xl hover:bg-zinc-200 transition-colors shadow-lg"
+              >
+                Acessar Painel
+              </button>
+            </div>
+          </form>
         ) : (
           <div className="flex flex-col gap-8">
             {/* Header / Logout */}
