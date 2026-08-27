@@ -4,8 +4,6 @@ import { BootSequence } from "./components/BootSequence";
 import { NetworkBackground } from "./components/NetworkBackground";
 import { ProjectCarousel } from "./components/ProjectCarousel";
 import { AdminPanel } from "./components/AdminPanel";
-import { doc, getDoc } from "firebase/firestore";
-import { db } from "./lib/firebase";
 import Markdown from "react-markdown";
 import { 
   Linkedin, 
@@ -85,6 +83,8 @@ interface PortfolioContent {
   };
 }
 
+import { supabase } from './lib/supabase';
+
 export default function App() {
   const name = "Mateus Procopio";
   const fullName = "Mateus Procopio Rodrigues da Silva";
@@ -96,12 +96,13 @@ export default function App() {
   useEffect(() => {
     async function fetchContent() {
       try {
-        const snap = await getDoc(doc(db, "portfolio_content", "main"));
-        if (snap.exists()) {
-          setContent(snap.data() as PortfolioContent);
+        const { data, error } = await supabase.from('content').select('*').eq('doc_id', 'main').single();
+        if (error && error.code !== 'PGRST116' && error.code !== 'PGRST205') throw error;
+        if (data) {
+          setContent(data as unknown as PortfolioContent);
         }
       } catch (err) {
-        console.warn("Conteúdo customizado ainda não carregado ou sem permissão, usando o padrão.");
+        console.warn("Conteúdo customizado ainda não carregado, usando o padrão.");
       }
     }
     fetchContent();

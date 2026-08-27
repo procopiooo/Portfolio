@@ -1,8 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ExternalLink, X, Maximize2, ChevronLeft, ChevronRight } from 'lucide-react';
-import { collection, getDocs, query } from 'firebase/firestore';
-import { db } from '../lib/firebase';
 import Markdown from "react-markdown";
 
 export interface Project {
@@ -16,7 +14,9 @@ export interface Project {
   link: string;
 }
 
-export const fallbackProjects: Project[] = [
+import { supabase } from '../lib/supabase';
+
+const fallbackProjects: Project[] = [
   {
     title: "Pandora System",
     description: "Plataforma avançada de gestão com tabelas complexas, relatórios dinâmicos e controle de acesso baseado em roles. Interface construída com foco absoluto em usabilidade.",
@@ -55,29 +55,13 @@ export function ProjectCarousel() {
   useEffect(() => {
     async function fetchProjects() {
       try {
-        const q = query(collection(db, 'portfolio_projects'));
-        const querySnapshot = await getDocs(q);
-        
-        const fetchedProjects: Project[] = [];
-        querySnapshot.forEach((doc) => {
-          const data = doc.data();
-          fetchedProjects.push({
-            id: doc.id,
-            title: data.title || '',
-            description: data.description || '',
-            image: data.image_url || data.image || '', 
-            images: data.images || (data.image_url || data.image ? [data.image_url || data.image] : []),
-            technologies: data.technologies || [],
-            category: data.category || '',
-            link: data.link || ''
-          });
-        });
-
-        if (fetchedProjects.length > 0) {
-          setProjects(fetchedProjects);
+        const { data, error } = await supabase.from('projects').select('*');
+        if (error && error.code !== 'PGRST205') throw error;
+        if (data && data.length > 0) {
+          setProjects(data as unknown as Project[]);
         }
       } catch (error) {
-        console.error("Erro ao buscar projetos do Firebase:", error);
+        console.error("Erro ao buscar projetos:", error);
       } finally {
         setLoading(false);
       }

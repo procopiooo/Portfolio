@@ -1,9 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
-import { signInWithPopup, signOut, onAuthStateChanged, User } from 'firebase/auth';
-import { collection, addDoc, updateDoc, deleteDoc, doc, getDocs, setDoc, getDoc } from 'firebase/firestore';
-import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { auth, db, storage, googleProvider } from '../lib/firebase';
+import { supabase } from '../lib/supabase';
+import { User } from '@supabase/supabase-js';
 import { X, Plus, Edit2, Trash2, LogOut, Check, AlertCircle, Upload, Layout, User as UserIcon, BookOpen, MessageSquare, Briefcase } from 'lucide-react';
 
 interface Project {
@@ -73,24 +71,35 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
   const ALLOWED_EMAIL = 'mateus22rodrigues@gmail.com';
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      if (currentUser) {
-        if (currentUser.email === ALLOWED_EMAIL) {
-          setUser(currentUser);
-          fetchProjects();
-          fetchContent();
-        } else {
-          signOut(auth);
-          setError('Acesso negado. Apenas o administrador pode acessar este painel.');
-        }
-      } else {
-        setUser(null);
-      }
-      setLoading(false);
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      handleSession(session);
     });
 
-    return () => unsubscribe();
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      handleSession(session);
+    });
+
+    return () => subscription.unsubscribe();
   }, []);
+
+  const handleSession = (session: any) => {
+    if (session?.user) {
+      if (session.user.email === ALLOWED_EMAIL) {
+        setUser(session.user);
+        fetchProjects();
+        fetchContent();
+      } else {
+        supabase.auth.signOut();
+        setError('Acesso negado. Apenas o administrador pode acessar este painel.');
+        setUser(null);
+      }
+    } else {
+      setUser(null);
+    }
+    setLoading(false);
+  };
 
   const showSuccess = (msg: string) => {
     setSuccessMsg(msg);
@@ -99,35 +108,35 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
 
   const fetchProjects = async () => {
     try {
-      const querySnapshot = await getDocs(collection(db, 'portfolio_projects'));
-      const projs: Project[] = [];
-      querySnapshot.forEach((doc) => {
-        projs.push({ id: doc.id, ...doc.data() } as Project);
-      });
-      setProjects(projs);
-    } catch (err) {
+      const { data, error } = await supabase.from('projects').select('*');
+      if (error && error.code !== 'PGRST205') throw error; // Ignore missing table
+      if (data) setProjects(data as unknown as Project[]);
+    } catch (err: any) {
       console.error(err);
-      setError('Erro ao buscar projetos.');
+      setError('Erro ao buscar projetos: ' + err.message);
     }
   };
 
   const fetchContent = async () => {
     try {
-      const docRef = doc(db, 'portfolio_content', 'main');
-      const docSnap = await getDoc(docRef);
-      if (docSnap.exists()) {
-        setContent({ ...defaultContent, ...docSnap.data() } as PortfolioContent);
+      const { data, error } = await supabase.from('content').select('*').eq('doc_id', 'main').single();
+      if (error && error.code !== 'PGRST116' && error.code !== 'PGRST205') throw error; 
+      if (data) {
+        setContent({ ...defaultContent, ...(data as any) });
       }
-    } catch (err) {
-      console.warn("Conteúdo customizado ainda não carregado ou sem permissão (Admin).");
+    } catch (err: any) {
+      console.warn("Conteúdo customizado não carregado: " + err.message);
     }
   };
 
   const saveContent = async (newContent: PortfolioContent) => {
     try {
-      await setDoc(doc(db, 'portfolio_content', 'main'), newContent, { merge: true });
-      setContent(newContent);
-      showSuccess("Conteúdo atualizado com sucesso!");
+      const { data, error } = await supabase.from('content').upsert({ doc_id: 'main', ...newContent }).select().single();
+      if (error) throw error;
+      if (data) {
+        setContent(data as any);
+        showSuccess("Conteúdo atualizado com sucesso!");
+      }
     } catch (err: any) {
       setError('Erro ao salvar conteúdo: ' + err.message);
     }
@@ -136,14 +145,21 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
   const handleLogin = async () => {
     setError(null);
     try {
-      await signInWithPopup(auth, googleProvider);
+      const { error } = await supabase.auth.signInWithOtp({ 
+        email: ALLOWED_EMAIL,
+        options: {
+          emailRedirectTo: window.location.origin + '/admin'
+        }
+      });
+      if (error) throw error;
+      showSuccess(`Enviamos um Link Mágico para o e-mail ${ALLOWED_EMAIL}. Verifique sua caixa de entrada (ou spam) e clique no link para entrar!`);
     } catch (err: any) {
-      setError(err.message || 'Erro ao fazer login.');
+      setError(err.message || 'Erro ao enviar o link de acesso.');
     }
   };
 
   const handleLogout = async () => {
-    await signOut(auth);
+    await supabase.auth.signOut();
   };
 
   const resetForm = () => {
@@ -175,7 +191,8 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
   const handleDelete = async (id: string) => {
     if (confirm('Tem certeza que deseja deletar este projeto?')) {
       try {
-        await deleteDoc(doc(db, 'portfolio_projects', id));
+        const { error } = await supabase.from('projects').delete().eq('id', id);
+        if (error) throw error;
         fetchProjects();
         showSuccess("Projeto deletado!");
       } catch (err: any) {
@@ -221,10 +238,11 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
     try {
       const newUrls: string[] = [];
       for (const file of files) {
-        const storageRef = ref(storage, `projects/${Date.now()}_${file.name}`);
-        await uploadBytes(storageRef, file);
-        const url = await getDownloadURL(storageRef);
-        newUrls.push(url);
+        const filePath = `projects/${Date.now()}_${file.name}`;
+        const { error } = await supabase.storage.from('portfolio').upload(filePath, file);
+        if (error) throw error;
+        const { data: { publicUrl } } = supabase.storage.from('portfolio').getPublicUrl(filePath);
+        newUrls.push(publicUrl);
       }
       
       setImages(prev => {
@@ -236,7 +254,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
       });
       showSuccess(`${files.length > 1 ? 'Imagens enviadas' : 'Imagem enviada'} com sucesso!`);
     } catch (err: any) {
-      setError("Erro ao fazer upload. Certifique-se de que o Storage Rules está configurado.");
+      setError("Erro ao fazer upload. Certifique-se de que o bucket 'portfolio' é público.");
       console.error(err);
     } finally {
       setUploadingImage(false);
@@ -269,10 +287,12 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
       };
 
       if (isEditing) {
-        await updateDoc(doc(db, 'portfolio_projects', currentId), projectData);
+        const { error } = await supabase.from('projects').update(projectData).eq('id', currentId);
+        if (error) throw error;
         showSuccess("Projeto editado!");
       } else {
-        await addDoc(collection(db, 'portfolio_projects'), projectData);
+        const { error } = await supabase.from('projects').insert([projectData]);
+        if (error) throw error;
         showSuccess("Projeto criado!");
       }
       resetForm();
@@ -292,10 +312,12 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
     setUploadingProfile(true);
     setError(null);
     try {
-      const storageRef = ref(storage, `profile/${Date.now()}_${file.name}`);
-      await uploadBytes(storageRef, file);
-      const url = await getDownloadURL(storageRef);
-      setContent({...content, profileImage: url});
+      const filePath = `profile/${Date.now()}_${file.name}`;
+      const { error } = await supabase.storage.from('portfolio').upload(filePath, file);
+      if (error) throw error;
+      const { data: { publicUrl } } = supabase.storage.from('portfolio').getPublicUrl(filePath);
+      
+      setContent({...content, profileImage: publicUrl});
       showSuccess("Foto de perfil enviada! Clique em 'Salvar Conteúdo' para aplicar.");
     } catch (err: any) {
       setError("Erro ao fazer upload da foto. Verifique o Storage.");
@@ -369,7 +391,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
               onClick={handleLogin}
               className="px-8 py-4 bg-white text-black font-bold rounded-xl hover:bg-zinc-200 transition-colors shadow-lg"
             >
-              Fazer Login com o Google
+              Receber Link Mágico por E-mail
             </button>
           </div>
         ) : (
