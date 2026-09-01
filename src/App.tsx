@@ -253,7 +253,7 @@ export default function App() {
             </motion.span>
           </div>
           
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight mb-6 md:mb-8 bg-gradient-to-b from-white to-zinc-400 md:to-zinc-500 bg-clip-text text-transparent leading-[1.1] uppercase max-w-5xl mx-auto">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight mb-6 md:mb-8 bg-gradient-to-b from-white to-zinc-400 md:to-zinc-500 bg-clip-text text-transparent leading-tight md:leading-[1.1] uppercase max-w-5xl mx-auto break-words">
             <motion.span 
               className="block"
               initial={{ opacity: 0, y: 20 }}
@@ -263,7 +263,7 @@ export default function App() {
               Mateus Procopio Rodrigues da Silva
             </motion.span>
             <motion.span 
-              className="block text-3xl sm:text-4xl md:text-5xl mt-2 text-fuchsia-500"
+              className="block text-2xl sm:text-4xl md:text-5xl mt-2 md:mt-4 text-fuchsia-500 break-words"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.4, ease: "easeOut" }}
@@ -429,7 +429,7 @@ export default function App() {
       <Section id="formacao" className="relative">
         <div className="text-center mb-20">
           <span className="text-fuchsia-500 font-mono text-sm tracking-[0.3em] uppercase mb-4 block">Trajetória</span>
-          <h2 className="text-4xl md:text-6xl font-black tracking-tight">Formação Acadêmica</h2>
+          <h2 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight">Formação Acadêmica</h2>
         </div>
         
         <div className="grid md:grid-cols-2 gap-8">
@@ -539,7 +539,7 @@ export default function App() {
       <Section id="projetos" className="relative w-full max-w-[100vw] overflow-hidden">
         <div className="flex flex-col mb-12">
           <span className="text-fuchsia-500 font-mono text-sm tracking-[0.3em] uppercase mb-4 block">Portfolio</span>
-          <h2 className="text-4xl md:text-6xl font-black tracking-tight">Projetos Recentes</h2>
+          <h2 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight">Projetos Recentes</h2>
         </div>
 
         <ProjectCarousel />
@@ -552,7 +552,7 @@ export default function App() {
         </div>
         
         <div className="relative z-10 max-w-3xl mx-auto text-center py-10 md:py-12">
-          <h2 className="text-4xl md:text-6xl font-black mb-8 md:mb-10 tracking-tighter leading-tight uppercase">
+          <h2 className="text-3xl md:text-5xl lg:text-6xl font-black mb-8 md:mb-10 tracking-tighter leading-tight uppercase">
             Vamos <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-fuchsia-500">Conversar</span>
           </h2>
           

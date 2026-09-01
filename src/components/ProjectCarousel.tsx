@@ -233,10 +233,10 @@ export function ProjectCarousel() {
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}
-              className="relative w-full max-w-5xl max-h-[90vh] bg-zinc-950 rounded-2xl sm:rounded-[2.5rem] overflow-hidden flex flex-col md:flex-row border border-white/10 shadow-2xl"
+              className="relative w-full max-w-3xl max-h-[90vh] bg-zinc-950 rounded-2xl sm:rounded-[2.5rem] overflow-hidden flex flex-col border border-white/10 shadow-2xl"
               onClick={e => e.stopPropagation()}
             >
-              <div className="w-full md:w-1/2 h-64 md:h-auto relative bg-zinc-900 border-r border-white/5 flex flex-col justify-center overflow-hidden">
+              <div className="w-full h-[30vh] md:h-[45vh] relative bg-zinc-900 border-b border-white/5 flex flex-col justify-center overflow-hidden shrink-0">
                 <AnimatePresence mode="wait">
                   <motion.img 
                     key={currentImageIndex}
@@ -279,7 +279,7 @@ export function ProjectCarousel() {
                 )}
               </div>
               
-              <div className="w-full md:w-1/2 p-8 sm:p-12 flex flex-col overflow-y-auto">
+              <div className="w-full p-6 sm:p-10 flex flex-col overflow-y-auto">
                 <span className="inline-block px-3 py-1 bg-fuchsia-500/10 border border-fuchsia-500/20 text-fuchsia-400 text-xs font-bold uppercase tracking-widest rounded-full w-max mb-6">
                   {selectedProject.category}
                 </span>
