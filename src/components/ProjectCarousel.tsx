@@ -16,35 +16,8 @@ export interface Project {
 
 import { supabase } from '../lib/supabase';
 
-const fallbackProjects: Project[] = [
-  {
-    title: "Pandora System",
-    description: "Plataforma avançada de gestão com tabelas complexas, relatórios dinâmicos e controle de acesso baseado em roles. Interface construída com foco absoluto em usabilidade.",
-    image: "/homenetsys.png",
-    technologies: ["React", "TypeScript", "Node.js", "PostgreSQL"],
-    category: "Sistema Destacado",
-    link: "#"
-  },
-  {
-    title: "HomeNet Telecom",
-    description: "Sistema de gestão desenvolvido para a HomeNet Telecom. Foco em otimizar processos internos.",
-    image: "/homenetsys.png",
-    technologies: ["Telecom", "Gestão"],
-    category: "Sistema",
-    link: "https://www.instagram.com/homenetprovedor?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-  },
-  {
-    title: "ZDR Play",
-    description: "Plataforma web ZDR Play. Desenvolvida com foco em alta performance e entrega de conteúdo.",
-    image: "/ZDRPlay.png",
-    technologies: ["Web", "Plataforma"],
-    category: "Streaming",
-    link: "https://zdplay.vercel.app/"
-  }
-];
-
 export function ProjectCarousel() {
-  const [projects, setProjects] = useState<Project[]>(fallbackProjects);
+  const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
