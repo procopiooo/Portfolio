@@ -43,7 +43,7 @@ export function BootSequence({ onComplete }: { onComplete: () => void }) {
         initial={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.5, ease: "easeInOut" }}
-        className="fixed inset-0 z-[100] flex flex-col justify-end p-8 bg-[#050505] font-mono text-emerald-500 text-sm md:text-base pointer-events-none"
+        className="fixed inset-0 z-[100] flex flex-col justify-end p-8 bg-[#050505] font-mono text-blue-500 text-sm md:text-base pointer-events-none"
       >
         <div className="max-w-7xl mx-auto w-full">
           {sequence.slice(0, step).map((text, i) => (
@@ -60,7 +60,7 @@ export function BootSequence({ onComplete }: { onComplete: () => void }) {
             <motion.div
               animate={{ opacity: [1, 0] }}
               transition={{ repeat: Infinity, duration: 0.8, ease: "linear" }}
-              className="w-2 h-4 bg-emerald-500 inline-block align-middle ml-2 mb-2"
+              className="w-2 h-4 bg-blue-500 inline-block align-middle ml-2 mb-2"
             />
           )}
         </div>

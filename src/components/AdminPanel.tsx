@@ -85,7 +85,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
     return () => subscription.unsubscribe();
   }, []);
 
-  const handleSession = (session: any) => {
+  const handleSession = (session: { user: User | null } | null) => {
     if (session?.user) {
       if (session.user.email === ALLOWED_EMAIL) {
         setUser(session.user);
@@ -112,9 +112,9 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
       const { data, error } = await supabase.from('projects').select('*');
       if (error && error.code !== 'PGRST205') throw error; // Ignore missing table
       if (data) setProjects(data as unknown as Project[]);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      setError('Erro ao buscar projetos: ' + err.message);
+      setError('Erro ao buscar projetos: ' + (err instanceof Error ? err.message : String(err)));
     }
   };
 
@@ -123,10 +123,10 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
       const { data, error } = await supabase.from('content').select('*').eq('doc_id', 'main').single();
       if (error && error.code !== 'PGRST116' && error.code !== 'PGRST205') throw error; 
       if (data) {
-        setContent({ ...defaultContent, ...(data as any) });
+        setContent({ ...defaultContent, ...(data as unknown as PortfolioContent) });
       }
-    } catch (err: any) {
-      console.warn("Conteúdo customizado não carregado: " + err.message);
+    } catch (err: unknown) {
+      console.warn("Conteúdo customizado não carregado: " + (err instanceof Error ? err.message : String(err)));
     }
   };
 
@@ -135,11 +135,11 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
       const { data, error } = await supabase.from('content').upsert({ doc_id: 'main', ...newContent }).select().single();
       if (error) throw error;
       if (data) {
-        setContent(data as any);
+        setContent(data as unknown as PortfolioContent);
         showSuccess("Conteúdo atualizado com sucesso!");
       }
-    } catch (err: any) {
-      setError('Erro ao salvar conteúdo: ' + err.message);
+    } catch (err: unknown) {
+      setError('Erro ao salvar conteúdo: ' + (err instanceof Error ? err.message : String(err)));
     }
   };
 
@@ -153,8 +153,8 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
       });
       if (error) throw error;
       setLoginPassword('');
-    } catch (err: any) {
-      setError(err.message || 'Erro ao fazer login. Verifique sua senha.');
+    } catch (err: unknown) {
+      setError((err instanceof Error ? err.message : String(err)) || 'Erro ao fazer login. Verifique sua senha.');
     }
   };
 
@@ -195,8 +195,8 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
         if (error) throw error;
         fetchProjects();
         showSuccess("Projeto deletado!");
-      } catch (err: any) {
-        setError('Erro ao deletar: ' + err.message);
+      } catch (err: unknown) {
+        setError('Erro ao deletar: ' + (err instanceof Error ? err.message : String(err)));
       }
     }
   };
@@ -253,7 +253,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
         return updated;
       });
       showSuccess(`${files.length > 1 ? 'Imagens enviadas' : 'Imagem enviada'} com sucesso!`);
-    } catch (err: any) {
+    } catch (err: unknown) {
       setError("Erro ao fazer upload. Certifique-se de que o bucket 'portfolio' é público.");
       console.error(err);
     } finally {
@@ -297,8 +297,8 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
       }
       resetForm();
       fetchProjects();
-    } catch (err: any) {
-      setError('Erro ao salvar: ' + err.message);
+    } catch (err: unknown) {
+      setError('Erro ao salvar: ' + (err instanceof Error ? err.message : String(err)));
     }
   };
 
@@ -319,7 +319,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
       
       setContent({...content, profile_image: publicUrl});
       showSuccess("Foto de perfil enviada! Clique em 'Salvar Conteúdo' para aplicar.");
-    } catch (err: any) {
+    } catch (err: unknown) {
       setError("Erro ao fazer upload da foto. Verifique o Storage.");
       console.error(err);
     } finally {
@@ -360,7 +360,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
 
       <div className="w-full max-w-5xl bg-zinc-900 border border-zinc-800 rounded-3xl p-8 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto custom-scrollbar">
         <div className="text-center mb-8">
-          <h2 className="text-3xl font-black text-emerald-500 mb-2">Hub Admin</h2>
+          <h2 className="text-3xl font-black text-blue-500 mb-2">Hub Admin</h2>
           <p className="text-zinc-400">Edite todo o conteúdo do seu portfólio</p>
         </div>
 
@@ -372,7 +372,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
         )}
         
         {successMsg && (
-          <div className="mb-6 p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex items-center gap-3 text-emerald-400">
+          <div className="mb-6 p-4 bg-blue-500/10 border border-blue-500/30 rounded-xl flex items-center gap-3 text-blue-400">
             <Check size={20} />
             <p className="text-sm">{successMsg}</p>
           </div>
@@ -380,12 +380,12 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
 
         {loading ? (
           <div className="text-center py-10">
-            <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+            <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
           </div>
         ) : !user ? (
           <form onSubmit={handleLogin} className="flex flex-col items-center py-12 w-full max-w-sm mx-auto">
             <p className="mb-8 text-zinc-400 text-center">
-              Área restrita. Apenas o administrador (<span className="text-emerald-400">{ALLOWED_EMAIL}</span>) tem acesso a este painel.
+              Área restrita. Apenas o administrador (<span className="text-blue-400">{ALLOWED_EMAIL}</span>) tem acesso a este painel.
             </p>
             <div className="w-full flex flex-col gap-4">
               <div>
@@ -394,7 +394,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
                   type="password"
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-white focus:outline-none focus:border-blue-500"
                   placeholder="Sua senha de administrador"
                   required
                 />
@@ -417,7 +417,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
                 </div>
                 <div>
                   <p className="font-bold text-sm">{user.displayName}</p>
-                  <p className="text-xs text-emerald-400">{user.email}</p>
+                  <p className="text-xs text-blue-400">{user.email}</p>
                 </div>
               </div>
               <button
@@ -430,10 +430,10 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
 
             {/* Tabs */}
             <div className="flex flex-wrap gap-2 border-b border-zinc-800 pb-4">
-              <button onClick={() => setActiveTab('projetos')} className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors ${activeTab === 'projetos' ? 'bg-emerald-500/10 text-emerald-400' : 'text-zinc-400 hover:bg-zinc-800'}`}><Briefcase size={16}/> Projetos</button>
-              <button onClick={() => setActiveTab('geral')} className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors ${activeTab === 'geral' ? 'bg-emerald-500/10 text-emerald-400' : 'text-zinc-400 hover:bg-zinc-800'}`}><UserIcon size={16}/> Sobre Mim</button>
-              <button onClick={() => setActiveTab('formacao')} className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors ${activeTab === 'formacao' ? 'bg-emerald-500/10 text-emerald-400' : 'text-zinc-400 hover:bg-zinc-800'}`}><BookOpen size={16}/> Formação</button>
-              <button onClick={() => setActiveTab('contatos')} className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors ${activeTab === 'contatos' ? 'bg-emerald-500/10 text-emerald-400' : 'text-zinc-400 hover:bg-zinc-800'}`}><MessageSquare size={16}/> Contatos</button>
+              <button onClick={() => setActiveTab('projetos')} className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors ${activeTab === 'projetos' ? 'bg-blue-500/10 text-blue-400' : 'text-zinc-400 hover:bg-zinc-800'}`}><Briefcase size={16}/> Projetos</button>
+              <button onClick={() => setActiveTab('geral')} className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors ${activeTab === 'geral' ? 'bg-blue-500/10 text-blue-400' : 'text-zinc-400 hover:bg-zinc-800'}`}><UserIcon size={16}/> Sobre Mim</button>
+              <button onClick={() => setActiveTab('formacao')} className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors ${activeTab === 'formacao' ? 'bg-blue-500/10 text-blue-400' : 'text-zinc-400 hover:bg-zinc-800'}`}><BookOpen size={16}/> Formação</button>
+              <button onClick={() => setActiveTab('contatos')} className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors ${activeTab === 'contatos' ? 'bg-blue-500/10 text-blue-400' : 'text-zinc-400 hover:bg-zinc-800'}`}><MessageSquare size={16}/> Contatos</button>
             </div>
 
             {/* TAB: PROJETOS */}
@@ -441,22 +441,22 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
               <>
                 <form onSubmit={handleSubmitProject} className="bg-zinc-950 p-6 rounded-3xl border border-zinc-800">
                   <h3 className="text-xl font-bold mb-6 text-white flex items-center gap-2">
-                    {isEditing ? <Edit2 size={20} className="text-emerald-500" /> : <Plus size={20} className="text-emerald-500" />}
+                    {isEditing ? <Edit2 size={20} className="text-blue-500" /> : <Plus size={20} className="text-blue-500" />}
                     {isEditing ? 'Editar Projeto' : 'Adicionar Novo Projeto'}
                   </h3>
                   
                   <div className="grid md:grid-cols-2 gap-6 mb-6">
                     <div>
                       <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Título</label>
-                      <input type="text" required value={title} onChange={(e) => setTitle(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="Ex: Sistema de Gestão" />
+                      <input type="text" required value={title} onChange={(e) => setTitle(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500" placeholder="Ex: Sistema de Gestão" />
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Categoria</label>
-                      <input type="text" required value={category} onChange={(e) => setCategory(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="Ex: SISTEMA WEB" />
+                      <input type="text" required value={category} onChange={(e) => setCategory(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500" placeholder="Ex: SISTEMA WEB" />
                     </div>
                     <div className="md:col-span-2">
                       <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Descrição</label>
-                      <textarea required value={description} onChange={(e) => setDescription(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 min-h-[100px]" placeholder="Descreva o projeto..." />
+                      <textarea required value={description} onChange={(e) => setDescription(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 min-h-[100px]" placeholder="Descreva o projeto..." />
                     </div>
                     
                     {/* Imagens com Upload */}
@@ -469,7 +469,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
                             type="text" 
                             value={imageUrlInput} 
                             onChange={(e) => setImageUrlInput(e.target.value)} 
-                            className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" 
+                            className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500" 
                             placeholder="URL da Imagem ou Link do Google Drive" 
                           />
                           <button 
@@ -486,7 +486,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
                         <div className="relative w-full md:w-auto">
                           <input type="file" multiple accept="image/*" onChange={handleImageUpload} ref={fileInputRef} className="hidden" id="file-upload" />
                           <label htmlFor="file-upload" className="cursor-pointer w-full px-6 py-3 bg-zinc-800 text-white rounded-xl hover:bg-zinc-700 transition-colors flex items-center justify-center gap-2 font-bold text-sm whitespace-nowrap h-full">
-                            {uploadingImage ? <div className="w-4 h-4 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin"></div> : <Upload size={16} />}
+                            {uploadingImage ? <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div> : <Upload size={16} />}
                             {uploadingImage ? 'Enviando...' : 'Fazer Upload'}
                           </label>
                         </div>
@@ -498,7 +498,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
                             <div key={idx} className="w-32 h-20 rounded-lg overflow-hidden border border-zinc-800 relative group">
                               <img src={imgUrl} alt={`Preview ${idx}`} className="w-full h-full object-cover" />
                               {idx === 0 && (
-                                <div className="absolute top-1 left-1 bg-emerald-500 text-black text-[9px] font-bold px-2 py-0.5 rounded-sm z-10">CAPA</div>
+                                <div className="absolute top-1 left-1 bg-blue-500 text-black text-[9px] font-bold px-2 py-0.5 rounded-sm z-10">CAPA</div>
                               )}
                               <button type="button" onClick={() => removeImage(idx)} className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white z-20">
                                 <Trash2 size={20} className="text-red-400" />
@@ -511,16 +511,16 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
                     
                     <div>
                       <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Link do Projeto</label>
-                      <input type="text" value={link} onChange={(e) => setLink(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="https:// ou #" />
+                      <input type="text" value={link} onChange={(e) => setLink(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500" placeholder="https:// ou #" />
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Tecnologias (separadas por vírgula)</label>
-                      <input type="text" required value={techInput} onChange={(e) => setTechInput(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="React, Tailwind, Firebase..." />
+                      <input type="text" required value={techInput} onChange={(e) => setTechInput(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500" placeholder="React, Tailwind, Firebase..." />
                     </div>
                   </div>
 
                   <div className="flex gap-4">
-                    <button type="submit" disabled={uploadingImage} className="flex-1 bg-emerald-500 text-black font-bold py-3 rounded-xl hover:bg-emerald-400 transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
+                    <button type="submit" disabled={uploadingImage} className="flex-1 bg-blue-500 text-black font-bold py-3 rounded-xl hover:bg-blue-400 transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
                       <Check size={20} /> {isEditing ? 'Salvar Alterações' : 'Cadastrar Projeto'}
                     </button>
                     {isEditing && (
@@ -542,7 +542,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
                           <img src={proj.image} alt={proj.title} className="w-24 h-16 object-cover rounded-lg" />
                           <div className="flex-1">
                             <h4 className="font-bold text-lg">{proj.title}</h4>
-                            <p className="text-xs text-emerald-400">{proj.category}</p>
+                            <p className="text-xs text-blue-400">{proj.category}</p>
                           </div>
                           <div className="flex gap-2">
                             <button onClick={() => handleEdit(proj)} className="p-2 bg-blue-500/10 text-blue-400 rounded-lg hover:bg-blue-500/20 transition-colors"><Edit2 size={18} /></button>
@@ -559,17 +559,17 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
             {/* TAB: GERAL */}
             {activeTab === 'geral' && (
               <div className="bg-zinc-950 p-6 rounded-3xl border border-zinc-800">
-                <h3 className="text-xl font-bold mb-6 text-white flex items-center gap-2"><UserIcon size={20} className="text-emerald-500" /> Seção: Sobre Mim e Início</h3>
+                <h3 className="text-xl font-bold mb-6 text-white flex items-center gap-2"><UserIcon size={20} className="text-blue-500" /> Seção: Sobre Mim e Início</h3>
                 <div className="grid gap-6 mb-6">
                   
                   <div>
                     <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Foto de Perfil</label>
                     <div className="flex gap-4 items-center">
-                      <input type="url" value={content.profile_image || ''} onChange={(e) => setContent({...content, profile_image: e.target.value})} className="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="URL da foto ou faça o upload..." />
+                      <input type="url" value={content.profile_image || ''} onChange={(e) => setContent({...content, profile_image: e.target.value})} className="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500" placeholder="URL da foto ou faça o upload..." />
                       <div className="relative">
                         <input type="file" accept="image/*" onChange={handleProfileUpload} className="hidden" id="profile-upload" />
                         <label htmlFor="profile-upload" className="cursor-pointer px-4 py-3 bg-zinc-800 text-white rounded-xl hover:bg-zinc-700 transition-colors flex items-center gap-2 font-bold text-sm whitespace-nowrap">
-                          {uploadingProfile ? <div className="w-4 h-4 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin"></div> : <Upload size={16} />}
+                          {uploadingProfile ? <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div> : <Upload size={16} />}
                           {uploadingProfile ? 'Enviando...' : 'Upload de Foto'}
                         </label>
                       </div>
@@ -583,18 +583,18 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
 
                   <div>
                     <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Título Principal (Hero)</label>
-                    <input type="text" value={content.hero_title} onChange={(e) => setContent({...content, hero_title: e.target.value})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" />
+                    <input type="text" value={content.hero_title} onChange={(e) => setContent({...content, hero_title: e.target.value})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Subtítulo Principal (Hero)</label>
-                    <input type="text" value={content.hero_subtitle} onChange={(e) => setContent({...content, hero_subtitle: e.target.value})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" />
+                    <input type="text" value={content.hero_subtitle} onChange={(e) => setContent({...content, hero_subtitle: e.target.value})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Texto "Sobre Mim"</label>
-                    <textarea value={content.about_text} onChange={(e) => setContent({...content, about_text: e.target.value})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 min-h-[150px]" />
+                    <textarea value={content.about_text} onChange={(e) => setContent({...content, about_text: e.target.value})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 min-h-[150px]" />
                   </div>
                 </div>
-                <button onClick={() => saveContent(content)} className="w-full bg-emerald-500 text-black font-bold py-3 rounded-xl hover:bg-emerald-400 transition-colors flex items-center justify-center gap-2">
+                <button onClick={() => saveContent(content)} className="w-full bg-blue-500 text-black font-bold py-3 rounded-xl hover:bg-blue-400 transition-colors flex items-center justify-center gap-2">
                   <Check size={20} /> Salvar Conteúdo
                 </button>
               </div>
@@ -604,8 +604,8 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
             {activeTab === 'formacao' && (
               <div className="bg-zinc-950 p-6 rounded-3xl border border-zinc-800">
                 <div className="flex justify-between items-center mb-6">
-                  <h3 className="text-xl font-bold text-white flex items-center gap-2"><BookOpen size={20} className="text-emerald-500" /> Cursos e Especializações</h3>
-                  <button onClick={addEdu} className="px-4 py-2 bg-emerald-500/10 text-emerald-400 font-bold rounded-lg hover:bg-emerald-500/20 transition-colors flex items-center gap-2 text-sm">
+                  <h3 className="text-xl font-bold text-white flex items-center gap-2"><BookOpen size={20} className="text-blue-500" /> Cursos e Especializações</h3>
+                  <button onClick={addEdu} className="px-4 py-2 bg-blue-500/10 text-blue-400 font-bold rounded-lg hover:bg-blue-500/20 transition-colors flex items-center gap-2 text-sm">
                     <Plus size={16}/> Adicionar Novo
                   </button>
                 </div>
@@ -637,7 +637,7 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
                   {content.education.length === 0 && <p className="text-zinc-500 text-center py-4">Nenhum curso adicionado.</p>}
                 </div>
                 
-                <button onClick={() => saveContent(content)} className="w-full bg-emerald-500 text-black font-bold py-3 rounded-xl hover:bg-emerald-400 transition-colors flex items-center justify-center gap-2">
+                <button onClick={() => saveContent(content)} className="w-full bg-blue-500 text-black font-bold py-3 rounded-xl hover:bg-blue-400 transition-colors flex items-center justify-center gap-2">
                   <Check size={20} /> Salvar Formações
                 </button>
               </div>
@@ -646,18 +646,18 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
             {/* TAB: CONTATOS */}
             {activeTab === 'contatos' && (
               <div className="bg-zinc-950 p-6 rounded-3xl border border-zinc-800">
-                <h3 className="text-xl font-bold mb-6 text-white flex items-center gap-2"><MessageSquare size={20} className="text-emerald-500" /> Links de Contato</h3>
+                <h3 className="text-xl font-bold mb-6 text-white flex items-center gap-2"><MessageSquare size={20} className="text-blue-500" /> Links de Contato</h3>
                 <div className="grid md:grid-cols-2 gap-6 mb-6">
                   <div>
                     <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">E-mail</label>
-                    <input type="email" value={content.contacts.email} onChange={(e) => setContent({...content, contacts: {...content.contacts, email: e.target.value}})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="contato@..." />
+                    <input type="email" value={content.contacts.email} onChange={(e) => setContent({...content, contacts: {...content.contacts, email: e.target.value}})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500" placeholder="contato@..." />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">URL do LinkedIn</label>
-                    <input type="url" value={content.contacts.linkedin} onChange={(e) => setContent({...content, contacts: {...content.contacts, linkedin: e.target.value}})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" placeholder="https://linkedin.com/in/..." />
+                    <input type="url" value={content.contacts.linkedin} onChange={(e) => setContent({...content, contacts: {...content.contacts, linkedin: e.target.value}})} className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500" placeholder="https://linkedin.com/in/..." />
                   </div>
                 </div>
-                <button onClick={() => saveContent(content)} className="w-full bg-emerald-500 text-black font-bold py-3 rounded-xl hover:bg-emerald-400 transition-colors flex items-center justify-center gap-2">
+                <button onClick={() => saveContent(content)} className="w-full bg-blue-500 text-black font-bold py-3 rounded-xl hover:bg-blue-400 transition-colors flex items-center justify-center gap-2">
                   <Check size={20} /> Salvar Contatos
                 </button>
               </div>

@@ -93,7 +93,7 @@ export function ProjectCarousel() {
   if (loading) {
     return (
       <div className="flex justify-center items-center h-64 w-full">
-        <div className="w-8 h-8 rounded-full border-2 border-fuchsia-500 border-t-transparent animate-spin"></div>
+        <div className="w-8 h-8 rounded-full border-2 border-cyan-500 border-t-transparent animate-spin"></div>
       </div>
     );
   }
@@ -119,7 +119,7 @@ export function ProjectCarousel() {
               transition={{ delay: idx * 0.1, duration: 0.5 }}
               className="w-[85vw] md:w-[450px] lg:w-[500px] shrink-0"
             >
-              <div className="group relative h-full flex flex-col rounded-3xl md:rounded-[2.5rem] bg-zinc-900/40 border border-white/5 hover:border-fuchsia-500/30 overflow-hidden transition-all duration-500 hover:shadow-[0_8px_40px_rgba(217,70,239,0.1)] select-none">
+              <div className="group relative h-full flex flex-col rounded-3xl md:rounded-[2.5rem] bg-zinc-900/40 border border-white/5 hover:border-cyan-500/30 overflow-hidden transition-all duration-500 hover:shadow-[0_8px_40px_rgba(6,182,212,0.1)] select-none">
                 <div 
                   className="relative aspect-[16/10] overflow-hidden bg-zinc-800 cursor-pointer group/image"
                   onClick={() => {
@@ -144,7 +144,7 @@ export function ProjectCarousel() {
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-90 hidden md:block"></div>
                   <div className="absolute bottom-3 md:bottom-4 left-4 md:left-6 flex gap-2 z-20">
-                    <span className="px-2 md:px-3 py-1 bg-fuchsia-500/20 md:bg-fuchsia-500/20 border border-fuchsia-500/30 md:border-fuchsia-500/30 text-fuchsia-400 text-[9px] md:text-[10px] font-bold uppercase tracking-widest rounded-full backdrop-blur-md shadow-[0_0_10px_rgba(217,70,239,0.2)] md:shadow-none">
+                    <span className="px-2 md:px-3 py-1 bg-cyan-500/20 md:bg-cyan-500/20 border border-cyan-500/30 md:border-cyan-500/30 text-cyan-400 text-[9px] md:text-[10px] font-bold uppercase tracking-widest rounded-full backdrop-blur-md shadow-[0_0_10px_rgba(6,182,212,0.2)] md:shadow-none">
                       {project.category}
                     </span>
                   </div>
@@ -158,14 +158,14 @@ export function ProjectCarousel() {
                       </span>
                     ))}
                   </div>
-                  <h3 className="text-xl md:text-2xl font-bold mb-5 md:mb-6 group-hover:text-fuchsia-400 transition-colors flex-1">{project.title}</h3>
+                  <h3 className="text-xl md:text-2xl font-bold mb-5 md:mb-6 group-hover:text-cyan-400 transition-colors flex-1">{project.title}</h3>
                   {project.link && (
                     <div className="mt-auto">
                       <a 
                         href={project.link} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center md:justify-start w-full md:w-auto h-12 md:h-auto rounded-xl md:rounded-none bg-white/5 md:bg-transparent border border-white/10 md:border-transparent gap-2 text-xs md:text-sm font-bold uppercase tracking-widest text-white hover:text-fuchsia-400 transition-colors group/link"
+                        className="inline-flex items-center justify-center md:justify-start w-full md:w-auto h-12 md:h-auto rounded-xl md:rounded-none bg-white/5 md:bg-transparent border border-white/10 md:border-transparent gap-2 text-xs md:text-sm font-bold uppercase tracking-widest text-white hover:text-cyan-400 transition-colors group/link"
                         onClick={(e) => {
                           if (isDragging) e.preventDefault();
                         }}
@@ -229,13 +229,13 @@ export function ProjectCarousel() {
                   <>
                     <button 
                       onClick={(e) => { e.stopPropagation(); prevImage(); }}
-                      className="absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-fuchsia-500 hover:text-black text-white rounded-full transition-colors backdrop-blur-md"
+                      className="absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-cyan-500 hover:text-black text-white rounded-full transition-colors backdrop-blur-md"
                     >
                       <ChevronLeft size={20} />
                     </button>
                     <button 
                       onClick={(e) => { e.stopPropagation(); nextImage(); }}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-fuchsia-500 hover:text-black text-white rounded-full transition-colors backdrop-blur-md"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-cyan-500 hover:text-black text-white rounded-full transition-colors backdrop-blur-md"
                     >
                       <ChevronRight size={20} />
                     </button>
@@ -244,7 +244,7 @@ export function ProjectCarousel() {
                         <div 
                           key={idx} 
                           onClick={(e) => { e.stopPropagation(); setCurrentImageIndex(idx); }}
-                          className={`w-2 h-2 rounded-full cursor-pointer transition-all ${idx === currentImageIndex ? 'bg-fuchsia-500 w-4' : 'bg-white/40 hover:bg-white/80'}`}
+                          className={`w-2 h-2 rounded-full cursor-pointer transition-all ${idx === currentImageIndex ? 'bg-cyan-500 w-4' : 'bg-white/40 hover:bg-white/80'}`}
                         />
                       ))}
                     </div>
@@ -253,13 +253,13 @@ export function ProjectCarousel() {
               </div>
               
               <div className="w-full p-6 sm:p-10 flex flex-col overflow-y-auto">
-                <span className="inline-block px-3 py-1 bg-fuchsia-500/10 border border-fuchsia-500/20 text-fuchsia-400 text-xs font-bold uppercase tracking-widest rounded-full w-max mb-6">
+                <span className="inline-block px-3 py-1 bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold uppercase tracking-widest rounded-full w-max mb-6">
                   {selectedProject.category}
                 </span>
                 
                 <h3 className="text-3xl sm:text-4xl font-bold text-white mb-6 leading-tight">{selectedProject.title}</h3>
                 
-                <div className="prose prose-invert prose-fuchsia max-w-none text-zinc-400 text-sm sm:text-base font-light leading-relaxed mb-8 flex-1">
+                <div className="prose break-words prose-invert prose-cyan max-w-none text-zinc-400 text-sm sm:text-base font-light leading-relaxed mb-8 flex-1">
                   <Markdown>{selectedProject.description}</Markdown>
                 </div>
                 
@@ -277,7 +277,7 @@ export function ProjectCarousel() {
                       href={selectedProject.link} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="w-full py-4 bg-fuchsia-500 text-black rounded-xl font-bold flex items-center justify-center gap-2 transition-all hover:shadow-[0_0_30px_rgba(217,70,239,0.3)] hover:bg-fuchsia-400"
+                      className="w-full py-4 bg-cyan-500 text-black rounded-xl font-bold flex items-center justify-center gap-2 transition-all hover:shadow-[0_0_30px_rgba(6,182,212,0.3)] hover:bg-cyan-400"
                     >
                       Visitar Aplicação <ExternalLink size={18} />
                     </a>
