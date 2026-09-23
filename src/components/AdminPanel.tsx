@@ -412,11 +412,15 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
             {/* Header / Logout */}
             <div className="flex justify-between items-center bg-zinc-950 p-4 rounded-2xl border border-zinc-800">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full overflow-hidden bg-zinc-800">
-                  {user.photoURL && <img src={user.photoURL} alt="Avatar" referrerPolicy="no-referrer" />}
+                <div className="w-10 h-10 rounded-full overflow-hidden bg-zinc-800 flex items-center justify-center text-zinc-400 font-bold">
+                  {user.user_metadata?.avatar_url ? (
+                    <img src={user.user_metadata.avatar_url} alt="Avatar" referrerPolicy="no-referrer" />
+                  ) : (
+                    <span>{(user.email || 'A')[0].toUpperCase()}</span>
+                  )}
                 </div>
                 <div>
-                  <p className="font-bold text-sm">{user.displayName}</p>
+                  <p className="font-bold text-sm">{user.user_metadata?.full_name || user.email?.split('@')[0] || 'Administrador'}</p>
                   <p className="text-xs text-blue-400">{user.email}</p>
                 </div>
               </div>
