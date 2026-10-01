@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="100%" height="100%">
+  <defs>
+    <!-- Background Ambient Glow -->
+    <radialGradient id="fullBgGlow" cx="20%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.3" />
+      <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Facet Gradients -->
+    <linearGradient id="pStemCyan" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#00F2FE" />
+      <stop offset="60%" stop-color="#00C6FF" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+
+    <linearGradient id="pStemDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <linearGradient id="pTopIndigo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="50%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+
+    <linearGradient id="pLoopViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="60%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+
+    <linearGradient id="pLoopMagenta" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="50%" stop-color="#d946ef" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+
+    <linearGradient id="pCoreFacet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- Typography Gradient -->
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#F1F5F9" />
+      <stop offset="90%" stop-color="#A5F3FC" />
+      <stop offset="100%" stop-color="#00F2FE" />
+    </linearGradient>
+
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F2FE" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+
+    <!-- Neon Glow Filter -->
+    <filter id="pNeonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Backdrop -->
+  <circle cx="120" cy="120" r="110" fill="url(#fullBgGlow)" />
+
+  <!-- Monogram Symbol (Scaled and Positioned at left) -->
+  <g transform="translate(10, 0) scale(0.48)">
+    <g filter="url(#pNeonGlow)">
+      <!-- Left Stem -->
+      <polygon points="130,120 180,85 180,390 130,425" fill="url(#pStemCyan)" />
+      <polygon points="180,85 220,115 220,360 180,390" fill="url(#pStemDark)" />
+      <!-- Top Bar -->
+      <polygon points="180,85 320,85 365,130 220,130" fill="url(#pTopIndigo)" />
+      <!-- Outer Loop -->
+      <polygon points="320,85 375,130 375,230 320,185" fill="url(#pLoopViolet)" />
+      <!-- Lower Loop Return -->
+      <polygon points="375,230 320,280 220,280 220,230 320,230" fill="url(#pLoopMagenta)" />
+      <!-- Inner Cavity -->
+      <polygon points="220,130 320,130 320,230 220,230" fill="url(#pCoreFacet)" />
+      <!-- Lower Base Wedge -->
+      <polygon points="220,280 320,280 280,320 220,320" fill="url(#pStemCyan)" opacity="0.85" />
+
+      <!-- Contour Highlights -->
+      <line x1="180" y1="85" x2="320" y2="85" stroke="#a5f3fc" stroke-width="3" stroke-linecap="round" opacity="0.9" />
+      <line x1="130" y1="120" x2="130" y2="425" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" opacity="0.95" />
+      <line x1="375" y1="130" x2="375" y2="230" stroke="#f472b6" stroke-width="3" stroke-linecap="round" opacity="0.9" />
+      <line x1="220" y1="280" x2="320" y2="280" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
+    </g>
+
+    <!-- Corner Nodes -->
+    <circle cx="130" cy="120" r="5" fill="#00F2FE" />
+    <circle cx="320" cy="85" r="5" fill="#818cf8" />
+    <circle cx="375" cy="130" r="5" fill="#c084fc" />
+    <circle cx="375" cy="230" r="5.5" fill="#f472b6" />
+    <circle cx="320" cy="280" r="5" fill="#ec4899" />
+    <circle cx="130" cy="425" r="5" fill="#00F2FE" />
+  </g>
+
+  <!-- Brand Typography -->
+  <g transform="translate(230, 0)">
+    <!-- Main Logotype: PROCÓPIO -->
+    <text 
+      x="0" 
+      y="125" 
+      fill="url(#textGrad)" 
+      font-family="'Chakra Petch', 'Space Grotesk', 'Inter', system-ui, sans-serif" 
+      font-size="78" 
+      font-weight="800" 
+      letter-spacing="9"
+    >PROCÓPIO</text>
+
+    <!-- Accent Dot / Slash -->
+    <circle cx="560" cy="114" r="8" fill="url(#accentGrad)" filter="url(#pNeonGlow)" />
+
+    <!-- Subtitle: FULL STACK & INFRAESTRUTURA -->
+    <g transform="translate(4, 168)">
+      <!-- Gradient Line Under Brand -->
+      <rect x="0" y="-18" width="560" height="2" rx="1" fill="url(#accentGrad)" opacity="0.8" />
+
+      <!-- Tech Badges / Subtitle text -->
+      <text 
+        x="2" 
+        y="12" 
+        fill="#94A3B8" 
+        font-family="'JetBrains Mono', 'Chakra Petch', monospace" 
+        font-size="19" 
+        font-weight="600" 
+        letter-spacing="5"
+      >DEVELOPMENT &amp; INFRASTRUCTURE</text>
+    </g>
+  </g>
+</svg>

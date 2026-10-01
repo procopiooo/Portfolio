@@ -13,9 +13,16 @@ export function NetworkBackground() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let particles: { x: number, y: number, vx: number, vy: number }[] = [];
+    let particles: { x: number, y: number, vx: number, vy: number, color: string, radius: number }[] = [];
     let animationFrameId: number;
     let mouse = { x: -1000, y: -1000 };
+
+    const colors = [
+      'rgba(6, 182, 212, ',   // Cyan
+      'rgba(99, 102, 241, ',  // Indigo
+      'rgba(168, 85, 247, ',  // Purple
+      'rgba(236, 72, 153, ',  // Magenta
+    ];
 
     const resize = () => {
       canvas.width = window.innerWidth;
@@ -30,22 +37,25 @@ export function NetworkBackground() {
       // Do not render particles on mobile for much better performance
       if (isMobile) return;
       
-      const count = 60;
+      const count = 55;
       for (let i = 0; i < count; i++) {
+        const color = colors[i % colors.length];
         particles.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: (Math.random() - 0.5) * 0.4,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          color,
+          radius: 1.2 + Math.random() * 0.8,
         });
       }
     };
 
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.lineWidth = 0.5;
+      ctx.lineWidth = 0.6;
       
-      const maxDistance = 150;
+      const maxDistance = 140;
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -58,34 +68,33 @@ export function NetworkBackground() {
         if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
 
         // Draw node
-        let radius = 1.5;
-        let opacity = 0.3;
+        let currentRadius = p.radius;
+        let opacity = 0.35;
 
         // Interaction with mouse
         const dxMouse = p.x - mouse.x;
         const dyMouse = p.y - mouse.y;
         const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
         
-        if (distMouse < 150) {
-            const influence = 1 - distMouse / 150;
-            radius += influence * 1.5; // Grow slightly
-            opacity += influence * 0.4;
+        if (distMouse < 160) {
+            const influence = 1 - distMouse / 160;
+            currentRadius += influence * 1.5;
+            opacity += influence * 0.5;
             
-            // Subtle displacement away from cursor instead of pulling, for a "floating" feel
-            p.x += dxMouse * 0.005;
-            p.y += dyMouse * 0.005;
+            p.x += dxMouse * 0.006;
+            p.y += dyMouse * 0.006;
             
-            // Connect to mouse with slightly stronger line
+            // Connect to mouse with neon beam
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(16, 185, 129, ${0.15 * influence})`;
+            ctx.strokeStyle = `${p.color}${0.25 * influence})`;
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(mouse.x, mouse.y);
             ctx.stroke();
         }
 
         ctx.beginPath();
-        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(16, 185, 129, ${opacity})`;
+        ctx.arc(p.x, p.y, currentRadius, 0, Math.PI * 2);
+        ctx.fillStyle = `${p.color}${opacity})`;
         ctx.fill();
 
         // Connect nodes
@@ -96,14 +105,13 @@ export function NetworkBackground() {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < maxDistance) {
-            // Stronger connection if near mouse
-            let connectionOpacity = 0.1 * (1 - dist / maxDistance);
-            if (distMouse < 150) {
-              connectionOpacity += (1 - distMouse / 150) * 0.15;
+            let connectionOpacity = 0.12 * (1 - dist / maxDistance);
+            if (distMouse < 160) {
+              connectionOpacity += (1 - distMouse / 160) * 0.2;
             }
             
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(16, 185, 129, ${connectionOpacity})`;
+            ctx.strokeStyle = `${p.color}${connectionOpacity})`;
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
             ctx.stroke();

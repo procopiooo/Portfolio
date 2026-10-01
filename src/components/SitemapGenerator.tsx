@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { generateSitemapXml, downloadSitemapFile, defaultSections } from "../utils/sitemap";
+import { Logo } from "./Logo";
 
 interface SitemapGeneratorProps {
   isOpen: boolean;
@@ -111,10 +112,8 @@ export function SitemapGenerator({ isOpen, onClose }: SitemapGeneratorProps) {
           >
             {/* Header */}
             <div className="flex items-center justify-between px-5 sm:px-8 py-5 border-b border-white/10 bg-zinc-900/50">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
-                  <FileCode size={22} />
-                </div>
+              <div className="flex items-center gap-3.5">
+                <Logo variant="icon" size="sm" showGlow={false} />
                 <div>
                   <h3 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
                     Gerador de Sitemap.xml

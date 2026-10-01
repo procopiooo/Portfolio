@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { supabase } from '../lib/supabase';
 import { User } from '@supabase/supabase-js';
+import { Logo } from './Logo';
 import { X, Plus, Edit2, Trash2, LogOut, Check, AlertCircle, Upload, Layout, User as UserIcon, BookOpen, MessageSquare, Briefcase } from 'lucide-react';
 
 interface Project {
@@ -359,9 +360,12 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
       </button>
 
       <div className="w-full max-w-5xl bg-zinc-900 border border-zinc-800 rounded-3xl p-8 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto custom-scrollbar">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl font-black text-blue-500 mb-2">Hub Admin</h2>
-          <p className="text-zinc-400">Edite todo o conteúdo do seu portfólio</p>
+        <div className="text-center mb-8 flex flex-col items-center">
+          <div className="mb-2">
+            <Logo variant="full" size="md" showGlow={false} />
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 mb-1">Hub Administrativo</h2>
+          <p className="text-zinc-400 text-sm">Gerencie projetos, formação e conteúdo do portfólio</p>
         </div>
 
         {error && (

@@ -4,7 +4,6 @@ import { BootSequence } from "./components/BootSequence";
 import { NetworkBackground } from "./components/NetworkBackground";
 import { ProjectCarousel } from "./components/ProjectCarousel";
 import { AdminPanel } from "./components/AdminPanel";
-import { SitemapGenerator } from "./components/SitemapGenerator";
 import Markdown from "react-markdown";
 import { 
   Linkedin, 
@@ -21,8 +20,7 @@ import {
   Activity,
   Layers,
   Instagram,
-  Github,
-  FileCode
+  Github
 } from "lucide-react";
 
 const Section = ({ children, id, className = "", noAnimation = false }: { children: ReactNode, id?: string, className?: string, noAnimation?: boolean }) => {
@@ -93,7 +91,6 @@ export default function App() {
   const [activeSection, setActiveSection] = useState("hero");
   const [scrolled, setScrolled] = useState(false);
   const [showAdmin, setShowAdmin] = useState(false);
-  const [showSitemap, setShowSitemap] = useState(false);
   const [content, setContent] = useState<PortfolioContent | null>(null);
 
   useEffect(() => {
@@ -172,7 +169,6 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#050505] text-zinc-100 selection:bg-cyan-500/30 selection:text-cyan-200 font-sans antialiased overflow-x-hidden w-full max-w-[100vw]">
       {showAdmin && <AdminPanel onClose={() => setShowAdmin(false)} />}
-      <SitemapGenerator isOpen={showSitemap} onClose={() => setShowSitemap(false)} />
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -594,24 +590,14 @@ export default function App() {
           <div className="font-display font-bold text-2xl sm:text-3xl text-zinc-300 uppercase tracking-widest">
             MP
           </div>
-          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6">
-            <p className="text-zinc-500 text-[10px] sm:text-xs md:text-sm font-light uppercase tracking-wider px-2 break-words">
-              © 2026 MATEUS PROCOPIO. TODOS OS DIREITOS RESERVADOS
-              <span 
-                onClick={handleAdminTriggerClick} 
-                className="cursor-pointer opacity-10 hover:opacity-100 transition-opacity text-cyan-500"
-                title="Acesso Admin"
-              >.</span>
-            </p>
-            <button
-              onClick={() => setShowSitemap(true)}
-              className="inline-flex items-center gap-1.5 text-zinc-500 hover:text-cyan-400 font-mono text-[10px] sm:text-xs tracking-wider uppercase transition-colors px-2.5 py-1 rounded-lg hover:bg-white/5 border border-transparent hover:border-cyan-500/20"
-              title="Gerar e inspecionar sitemap.xml para indexação no Google"
-            >
-              <FileCode size={13} className="text-cyan-500 shrink-0" />
-              <span>Sitemap.xml</span>
-            </button>
-          </div>
+          <p className="text-zinc-500 text-[10px] sm:text-xs md:text-sm font-light uppercase tracking-wider px-2 break-words">
+            © 2026 MATEUS PROCOPIO. TODOS OS DIREITOS RESERVADOS
+            <span 
+              onClick={handleAdminTriggerClick} 
+              className="cursor-pointer opacity-10 hover:opacity-100 transition-opacity text-cyan-500"
+              title="Acesso Admin"
+            >.</span>
+          </p>
           <div className="flex gap-6">
             <motion.a whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} href={`mailto:${content?.contacts?.email || "mateus22rodrigues@gmail.com"}`} className="text-zinc-500 hover:text-white transition-colors" aria-label="Email"><Mail size={20} /></motion.a>
             <motion.a whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} href={content?.contacts?.linkedin || "https://www.linkedin.com/in/mateus-procopio-2562a82b3/"} target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-white transition-colors" aria-label="LinkedIn"><Linkedin size={20} /></motion.a>
