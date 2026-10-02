@@ -124,8 +124,6 @@ const DEFAULT_EDUCATION: EducationItem[] = [
 import { supabase } from './lib/supabase';
 
 export default function App() {
-  const name = "Mateus Procopio";
-  const fullName = "Mateus Procopio Rodrigues da Silva";
   const [activeSection, setActiveSection] = useState("hero");
   const [scrolled, setScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -226,6 +224,10 @@ export default function App() {
       alert("O painel administrativo está disponível apenas em computadores (Desktop).");
     }
   };
+
+  const educationItems = (content?.education && content.education.length > 0) 
+    ? content.education 
+    : DEFAULT_EDUCATION;
 
   return (
     <div className="min-h-screen bg-[#050505] text-zinc-100 selection:bg-cyan-500/30 selection:text-cyan-200 font-sans antialiased overflow-x-clip w-full">
@@ -712,7 +714,7 @@ export default function App() {
         </div>
         
         <div className="grid md:grid-cols-2 gap-4 sm:gap-8 w-full">
-          {((content?.education && content.education.length > 0) ? content.education : DEFAULT_EDUCATION).map((item, index) => {
+          {educationItems.map((item, index) => {
             const isCyan = index % 2 === 0;
             const IconComponent = index % 4 === 0 
               ? GraduationCap 

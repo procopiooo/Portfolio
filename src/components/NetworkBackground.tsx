@@ -26,7 +26,6 @@ export function NetworkBackground() {
 
     const resize = () => {
       canvas.width = window.innerWidth;
-      // Make canvas cover the whole hero section area (approx 100vh)
       canvas.height = window.innerHeight;
       initParticles();
     };
