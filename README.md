@@ -11,6 +11,7 @@
   </p>
 
   <p>
+    <a href="https://mateusprocopio.com.br"><img src="https://img.shields.io/badge/Site_Oficial-mateusprocopio.com.br-06b6d4?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Website Oficial" /></a>
     <a href="https://github.com/procopiooo/Portfolio/stargazers"><img src="https://img.shields.io/github/stars/procopiooo/Portfolio?color=06b6d4&style=for-the-badge" alt="Stars" /></a>
     <a href="https://github.com/procopiooo/Portfolio/network/members"><img src="https://img.shields.io/github/forks/procopiooo/Portfolio?color=3b82f6&style=for-the-badge" alt="Forks" /></a>
     <a href="https://github.com/procopiooo/Portfolio/blob/main/package.json"><img src="https://img.shields.io/badge/React-19.0-61dafb?style=for-the-badge&logo=react&logoColor=black" alt="React 19" /></a>
@@ -24,6 +25,8 @@
 ---
 
 ## 🚀 Sobre o Projeto
+
+> 🌐 **Acesse a aplicação em produção:** [https://mateusprocopio.com.br](https://mateusprocopio.com.br)
 
 Este repositório contém o código-fonte do portfólio oficial de **Mateus Procópio**. Desenvolvido com uma estética *cyberpunk/dark modern*, o projeto reflete uma atuação híbrida rara: desenvolvimento de aplicações web completas e domínio aprofundado de infraestrutura, roteamento e servidores físicos.
 
@@ -146,11 +149,12 @@ procopio-_-dev/
 ---
 
 ## 📬 Contato
-
-- **Desenvolvedor:** Mateus Procópio Rodrigues da Silva
-- **GitHub:** [@procopiooo](https://github.com/procopiooo)
-- **LinkedIn:** [linkedin.com/in/mateus-procopio](https://linkedin.com/in/mateus-procopio)
-- **E-mail:** [mateus22rodrigues@gmail.com](mailto:mateus22rodrigues@gmail.com)
+ 
+ - **Website Oficial:** [https://mateusprocopio.com.br](https://mateusprocopio.com.br)
+ - **Desenvolvedor:** Mateus Procópio Rodrigues da Silva
+ - **GitHub:** [@procopiooo](https://github.com/procopiooo)
+ - **LinkedIn:** [linkedin.com/in/mateus-procopio](https://linkedin.com/in/mateus-procopio)
+ - **E-mail:** [mateus22rodrigues@gmail.com](mailto:mateus22rodrigues@gmail.com)
 
 ---
 

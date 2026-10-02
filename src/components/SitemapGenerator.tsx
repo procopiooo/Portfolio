@@ -31,7 +31,7 @@ export function SitemapGenerator({ isOpen, onClose }: SitemapGeneratorProps) {
   useEffect(() => {
     if (typeof window !== "undefined") {
       const currentOrigin = window.location.origin.includes("localhost") || window.location.origin.includes("ais-")
-        ? "https://procopiodev.com.br"
+        ? "https://mateusprocopio.com.br"
         : window.location.origin;
       setDomain(currentOrigin);
     }
@@ -62,7 +62,7 @@ export function SitemapGenerator({ isOpen, onClose }: SitemapGeneratorProps) {
   };
 
   const xmlContent = generateSitemapXml({
-    baseUrl: domain || "https://procopiodev.com.br"
+    baseUrl: domain || "https://mateusprocopio.com.br"
   });
 
   const handleCopy = async () => {
