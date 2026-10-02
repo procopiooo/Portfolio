@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
-import { supabase } from '../lib/supabase';
+import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { User } from '@supabase/supabase-js';
 import { Logo } from './Logo';
 import { X, Plus, Edit2, Trash2, LogOut, Check, AlertCircle, Upload, Layout, User as UserIcon, BookOpen, MessageSquare, Briefcase } from 'lucide-react';
@@ -367,6 +367,15 @@ export function AdminPanel({ onClose }: { onClose: () => void }) {
           <h2 className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 mb-1">Hub Administrativo</h2>
           <p className="text-zinc-400 text-sm">Gerencie projetos, formação e conteúdo do portfólio</p>
         </div>
+
+        {!isSupabaseConfigured && (
+          <div className="mb-6 p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl flex items-center gap-3 text-amber-300 text-xs sm:text-sm">
+            <AlertCircle size={20} className="shrink-0 text-amber-400" />
+            <p>
+              Supabase não configurado. Adicione <code className="bg-black/50 px-1.5 py-0.5 rounded font-mono text-amber-200">VITE_SUPABASE_URL</code> e <code className="bg-black/50 px-1.5 py-0.5 rounded font-mono text-amber-200">VITE_SUPABASE_PUBLISHABLE_KEY</code> no seu arquivo <code className="bg-black/50 px-1.5 py-0.5 rounded font-mono text-amber-200">.env.local</code>.
+            </p>
+          </div>
+        )}
 
         {error && (
           <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-xl flex items-center gap-3 text-red-400">

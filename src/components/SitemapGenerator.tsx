@@ -47,12 +47,12 @@ export function SitemapGenerator({ isOpen, onClose }: SitemapGeneratorProps) {
     try {
       setLoading(true);
       const { data, error } = await supabase
-        .from("portfolio_projects")
-        .select("id, title")
+        .from("projects")
+        .select("id, title, link")
         .order("created_at", { ascending: false });
 
       if (!error && data) {
-        setProjects(data);
+        setProjects(data as Array<{ id: string; title: string; link?: string }>);
       }
     } catch {
       // Supabase optional
@@ -61,16 +61,8 @@ export function SitemapGenerator({ isOpen, onClose }: SitemapGeneratorProps) {
     }
   };
 
-  const projectCustomUrls = projects.map((p) => ({
-    loc: `${domain.replace(/\/+$/, '')}/#projetos`,
-    priority: 0.8,
-    changefreq: "monthly",
-    label: `Projeto: ${p.title}`
-  }));
-
   const xmlContent = generateSitemapXml({
-    baseUrl: domain || "https://procopiodev.com.br",
-    customUrls: projectCustomUrls.length > 0 ? projectCustomUrls.slice(0, 3) : undefined
+    baseUrl: domain || "https://procopiodev.com.br"
   });
 
   const handleCopy = async () => {

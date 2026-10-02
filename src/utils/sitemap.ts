@@ -6,11 +6,7 @@ export interface SitemapItem {
 }
 
 export const defaultSections: SitemapItem[] = [
-  { path: '', label: 'Início (Hero)', changefreq: 'weekly', priority: 1.0 },
-  { path: '#sobre', label: 'Sobre Mim', changefreq: 'monthly', priority: 0.8 },
-  { path: '#formacao', label: 'Formação Acadêmica', changefreq: 'monthly', priority: 0.8 },
-  { path: '#projetos', label: 'Projetos Recentes', changefreq: 'weekly', priority: 0.9 },
-  { path: '#contato', label: 'Contato & Redes', changefreq: 'monthly', priority: 0.7 },
+  { path: '', label: 'Página Inicial (Portfólio)', changefreq: 'weekly', priority: 1.0 },
 ];
 
 export interface GenerateSitemapOptions {
@@ -27,9 +23,9 @@ export function generateSitemapXml(options: GenerateSitemapOptions): string {
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
   xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
 
-  // Standard sections
+  // Standard pages
   for (const item of items) {
-    const loc = item.path ? `${cleanBase}/${item.path}` : `${cleanBase}/`;
+    const loc = item.path ? `${cleanBase}/${item.path.replace(/^\/+/, '')}` : `${cleanBase}/`;
     xml += `  <!-- ${item.label} -->\n`;
     xml += `  <url>\n`;
     xml += `    <loc>${loc}</loc>\n`;
@@ -39,7 +35,7 @@ export function generateSitemapXml(options: GenerateSitemapOptions): string {
     xml += `  </url>\n`;
   }
 
-  // Any custom or project urls
+  // Any custom or external project pages
   if (options.customUrls && options.customUrls.length > 0) {
     for (const custom of options.customUrls) {
       xml += `  <url>\n`;
