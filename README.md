@@ -100,63 +100,13 @@ procopio-_-dev/
 
 ---
 
-## 💻 Como Rodar o Projeto Localmente
-
-### Pré-requisitos
-- [Node.js](https://nodejs.org/) versão 18 ou superior instalada.
-- Gerenciador de pacotes `npm` ou `bun`.
-
-### Passo a Passo
-
-1. **Clone o repositório:**
-   ```bash
-   git clone https://github.com/procopiooo/Portfolio.git
-   cd Portfolio
-   ```
-
-2. **Instale as dependências:**
-   ```bash
-   npm install
-   ```
-
-3. **Configure as variáveis de ambiente:**
-   Crie um arquivo `.env` na raiz do projeto baseado no `.env.example`:
-   ```bash
-   cp .env.example .env
-   ```
-   Preencha as chaves do seu projeto Supabase:
-   ```env
-   VITE_SUPABASE_URL=https://seu-projeto.supabase.co
-   VITE_SUPABASE_PUBLISHABLE_KEY=sua-chave-publica-anon
-   ```
-   > *Nota: Caso não configure o Supabase imediatamente, a aplicação carrega automaticamente dados estáticos de fallback para navegação sem falhas.*
-
-4. **Inicie o servidor de desenvolvimento:**
-   ```bash
-   npm run dev
-   ```
-   Acesse a aplicação no navegador em: `http://localhost:3000`
-
----
-
-## 📜 Scripts Disponíveis
-
-| Comando | Descrição |
-| :--- | :--- |
-| `npm run dev` | Inicia o servidor de desenvolvimento na porta 3000 com suporte à rede local (`--host=0.0.0.0`). |
-| `npm run build` | Compila e otimiza o código para produção gerando os arquivos na pasta `dist/`. |
-| `npm run preview` | Executa localmente o build de produção para testes prévios de deploy. |
-| `npm run lint` | Executa o validador do TypeScript (`tsc --noEmit`) para checagem estática de tipos. |
-
----
-
 ## 📬 Contato
- 
- - **Website Oficial:** [https://mateusprocopio.com.br](https://mateusprocopio.com.br)
- - **Desenvolvedor:** Mateus Procópio Rodrigues da Silva
- - **GitHub:** [@procopiooo](https://github.com/procopiooo)
- - **LinkedIn:** [linkedin.com/in/mateus-procopio](https://linkedin.com/in/mateus-procopio)
- - **E-mail:** [mateus22rodrigues@gmail.com](mailto:mateus22rodrigues@gmail.com)
+
+- **Website Oficial:** [https://mateusprocopio.com.br](https://mateusprocopio.com.br)
+- **Desenvolvedor:** Mateus Procópio Rodrigues da Silva
+- **GitHub:** [@procopiooo](https://github.com/procopiooo)
+- **LinkedIn:** [linkedin.com/in/mateus-procopio](https://linkedin.com/in/mateus-procopio)
+- **E-mail:** [mateus22rodrigues@gmail.com](mailto:mateus22rodrigues@gmail.com)
 
 ---
 
