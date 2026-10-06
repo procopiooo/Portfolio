@@ -25,7 +25,9 @@ import {
   Menu,
   X,
   Copy,
-  Check
+  Check,
+  FileText,
+  Download
 } from "lucide-react";
 
 const Section = ({ children, id, className = "", noAnimation = false }: { children: ReactNode, id?: string, className?: string, noAnimation?: boolean }) => {
@@ -313,11 +315,24 @@ export default function App() {
                     ))}
                     
                     <motion.a
+                      href="/curriculo-mateus-procopio.pdf"
+                      download="Curriculo-Mateus-Procopio.pdf"
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      aria-label="Baixar Currículo em PDF"
+                      className="hidden lg:flex shrink-0 px-3.5 py-1.5 text-xs font-semibold text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-full items-center gap-1.5 transition-all"
+                    >
+                      <Download size={13} className="text-cyan-400" />
+                      <span>CV</span>
+                    </motion.a>
+
+                    <motion.a
                       href={WHATSAPP_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
+                      aria-label="Agendar conversa no WhatsApp"
                       className="ml-2 hidden md:flex shrink-0 px-4 py-1.5 text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-cyan-600 rounded-full items-center gap-2 hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all"
                     >
                       AGENDAR CONVERSA
@@ -442,9 +457,19 @@ export default function App() {
 
                 <div className="pt-2 mt-1 border-t border-white/10 flex flex-col gap-2">
                   <a
+                    href="/curriculo-mateus-procopio.pdf"
+                    download="Curriculo-Mateus-Procopio.pdf"
+                    aria-label="Baixar Currículo em formato PDF"
+                    className="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 hover:text-white font-medium text-xs flex items-center justify-center gap-2 transition-all"
+                  >
+                    <Download size={14} className="text-cyan-400" />
+                    <span>Baixar Currículo (PDF)</span>
+                  </a>
+                  <a
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Agendar conversa no WhatsApp"
                     className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:brightness-110 transition-all uppercase tracking-wider"
                   >
                     <span>Agendar Conversa</span>
@@ -516,9 +541,21 @@ export default function App() {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
-              className="group flex-1 sm:flex-none justify-center px-5 sm:px-10 py-3.5 sm:py-4 md:py-5 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-xl md:rounded-2xl font-bold flex items-center gap-2 transition-all shadow-[0_0_30px_rgba(6,182,212,0.3)] md:shadow-[0_0_40px_rgba(6,182,212,0.2)] hover:shadow-[0_0_60px_rgba(6,182,212,0.4)] text-xs sm:text-sm md:text-base uppercase tracking-wider text-center break-words shrink-0"
+              aria-label="Falar no WhatsApp com Mateus Procópio"
+              className="group flex-1 sm:flex-none justify-center px-4 sm:px-8 py-3.5 sm:py-4 md:py-5 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-xl md:rounded-2xl font-bold flex items-center gap-2 transition-all shadow-[0_0_30px_rgba(6,182,212,0.3)] md:shadow-[0_0_40px_rgba(6,182,212,0.2)] hover:shadow-[0_0_60px_rgba(6,182,212,0.4)] text-xs sm:text-sm md:text-base uppercase tracking-wider text-center break-words shrink-0"
             >
               Falar no WhatsApp <ArrowRight size={18} className="group-hover:translate-x-1.5 transition-transform shrink-0" />
+            </motion.a>
+            <motion.a 
+              href="/curriculo-mateus-procopio.pdf" 
+              download="Curriculo-Mateus-Procopio.pdf"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.97 }}
+              aria-label="Baixar Currículo de Mateus Procópio em PDF"
+              className="group flex-1 sm:flex-none justify-center px-4 sm:px-6 py-3.5 sm:py-4 md:py-5 bg-zinc-900/90 hover:bg-zinc-800/90 border border-cyan-500/30 hover:border-cyan-400 text-zinc-100 rounded-xl md:rounded-2xl font-bold flex items-center gap-2 transition-all shadow-[0_0_20px_rgba(0,0,0,0.4)] text-xs sm:text-sm md:text-base uppercase tracking-wider text-center shrink-0 cursor-pointer"
+            >
+              <FileText size={18} className="text-cyan-400 shrink-0 group-hover:scale-110 transition-transform" />
+              <span>Baixar CV</span>
             </motion.a>
             <motion.a 
               whileHover={{ y: -2, scale: 1.05 }} 
@@ -527,7 +564,7 @@ export default function App() {
               target="_blank" 
               rel="noopener noreferrer" 
               className="shrink-0 flex justify-center items-center p-3.5 sm:p-4 md:p-5 bg-zinc-900/80 md:bg-zinc-900/50 border border-white/10 md:border-white/5 rounded-xl md:rounded-2xl hover:border-cyan-500/50 hover:text-cyan-400 transition-all backdrop-blur-md md:backdrop-blur-sm hover:brightness-110" 
-              aria-label="LinkedIn"
+              aria-label="Perfil do LinkedIn"
             >
               <Linkedin size={22} />
             </motion.a>
@@ -803,6 +840,7 @@ export default function App() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Entrar em contato via WhatsApp com Mateus Procópio"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.97 }}
               className="group relative w-full sm:w-auto px-6 sm:px-12 py-4 sm:py-5 md:py-6 bg-white text-black rounded-xl sm:rounded-2xl md:rounded-[2rem] font-black text-xs sm:text-sm md:text-xl flex items-center justify-center gap-3 md:gap-4 overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_40px_rgba(6,182,212,0.3)] transition-shadow text-center break-words"
@@ -822,6 +860,7 @@ export default function App() {
                 }} 
                 className="flex items-center gap-2 text-zinc-400 hover:text-white transition-all font-mono text-[10px] sm:text-xs md:text-sm tracking-widest uppercase hover:brightness-125 break-words group cursor-pointer"
                 title="Copiar e-mail"
+                aria-label="Copiar endereço de e-mail de Mateus Procópio"
               >
                 {copiedEmail ? (
                   <>
@@ -836,8 +875,27 @@ export default function App() {
                   </>
                 )}
               </button>
-              <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} href={content?.contacts?.linkedin || "https://www.linkedin.com/in/mateus-procopio-2562a82b3/"} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-zinc-400 hover:text-white transition-all font-mono text-[10px] sm:text-xs md:text-sm tracking-widest uppercase hover:brightness-125 break-words">
+              <motion.a 
+                whileHover={{ scale: 1.05 }} 
+                whileTap={{ scale: 0.95 }} 
+                href={content?.contacts?.linkedin || "https://www.linkedin.com/in/mateus-procopio-2562a82b3/"} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="Perfil do LinkedIn"
+                className="flex items-center gap-2 text-zinc-400 hover:text-white transition-all font-mono text-[10px] sm:text-xs md:text-sm tracking-widest uppercase hover:brightness-125 break-words"
+              >
                 <Linkedin size={16} className="text-cyan-500 shrink-0 md:w-[18px] md:h-[18px]" /> <span className="break-all sm:break-normal">LinkedIn</span>
+              </motion.a>
+              <motion.a 
+                whileHover={{ scale: 1.05 }} 
+                whileTap={{ scale: 0.95 }} 
+                href="/curriculo-mateus-procopio.pdf" 
+                download="Curriculo-Mateus-Procopio.pdf" 
+                aria-label="Baixar Currículo em formato PDF" 
+                className="flex items-center gap-2 text-zinc-400 hover:text-cyan-400 transition-all font-mono text-[10px] sm:text-xs md:text-sm tracking-widest uppercase hover:brightness-125 break-words"
+              >
+                <Download size={16} className="text-cyan-500 shrink-0 md:w-[18px] md:h-[18px]" /> 
+                <span className="break-all sm:break-normal">Currículo (PDF)</span>
               </motion.a>
             </div>
           </div>

@@ -383,6 +383,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                 <button
                   onClick={() => onOpenDetails(project, activeImageIdx)}
                   title="Expandir imagem"
+                  aria-label="Expandir imagem do projeto"
                   className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
                 >
                   <Maximize2 size={13} />
@@ -399,6 +400,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                   alt={project.title}
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/image:scale-105"
                   loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                 />
 
@@ -420,6 +422,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                       }}
                       className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-cyan-500 hover:text-black text-white flex items-center justify-center backdrop-blur-md transition-colors border border-white/10 z-20"
                       title="Imagem anterior"
+                      aria-label="Imagem anterior"
                     >
                       <ChevronLeft size={16} />
                     </button>
@@ -430,6 +433,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                       }}
                       className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-cyan-500 hover:text-black text-white flex items-center justify-center backdrop-blur-md transition-colors border border-white/10 z-20"
                       title="Próxima imagem"
+                      aria-label="Próxima imagem"
                     >
                       <ChevronRight size={16} />
                     </button>
@@ -579,6 +583,7 @@ export function ProjectCarousel() {
                     src={modalImages[modalImageIndex]} 
                     alt={`${selectedProject.title} - Imagem ${modalImageIndex + 1}`}
                     className="w-full h-full object-contain bg-black/50"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                   />
                 </AnimatePresence>

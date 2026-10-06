@@ -43,7 +43,9 @@ O portfólio inclui animações interativas em tempo real, integração com **Su
 - **🧭 Menu Retrátil Inteligente**: Navegação superior que desliza para a esquerda ao rolar a página, liberando espaço visual e fornecendo um botão flutuante rápido para reabertura.
 - **🔐 Painel Administrativo Integrado**: Área protegida para criar, editar ou desativar projetos cadastrados via banco de dados Supabase.
 - **📬 Contato Rápido & Acessível**: Botão de cópia rápida de e-mail com feedback visual e link direto para conversa no WhatsApp com mensagem personalizada.
+- **📄 Download de Currículo Integrado**: Acesso e download direto ao CV profissional em PDF atualizado.
 - **⚡ Performance & SEO Otimizados**: Chunk splitting configurado no Vite, preconnect de fontes, meta tags Open Graph/Twitter Cards e sitemap automático.
+- **☁️ Pronto para Vercel**: Arquivo `vercel.json` pré-configurado com regras de roteamento SPA e cabeçalhos de cache de alto desempenho.
 
 ---
 
