@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://mateusprocopio.com.br/sitemap.xml
+# LLM & AI Discovery File
+# https://mateusprocopio.com.br/llms.txt

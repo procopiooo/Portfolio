@@ -1,0 +1,32 @@
+# Mateus Procópio — Engenheiro Full-Stack & Especialista em Infraestrutura de TI
+
+> Website Oficial: https://mateusprocopio.com.br
+> GitHub: https://github.com/procopiooo
+> LinkedIn: https://linkedin.com/in/mateus-procopio
+> Contato: mateus22rodrigues@gmail.com
+
+## Sobre
+Mateus Procópio Rodrigues da Silva é um desenvolvedor de software e profissional de infraestrutura de TI baseado no Paraná, Brasil. Possui atuação híbrida de alta performance, unindo desenvolvimento de aplicações web modernas à engenharia de redes de missão crítica, telecomunicações e virtualização de servidores.
+
+## Áreas de Domínio & Stack Técnica
+
+### 1. Desenvolvimento Full-Stack & Web
+- **Frontend**: React 19, TypeScript, JavaScript moderno (ESNext), Tailwind CSS v4, Motion (Framer Motion), Vite, HTML5 Semântico, Arquitetura de Componentes.
+- **Backend & Banco de Dados**: Node.js, Express, REST APIs, PostgreSQL, Supabase (Autenticação, Armazenamento, Realtime), Modelagem relacional e segurança de dados.
+- **Boas Práticas**: Tipagem estática rigorosa, acessibilidade web (a11y/WCAG), Core Web Vitals, SEO Técnico e arquitetura modular.
+
+### 2. Infraestrutura, Servidores & Redes de Computadores
+- **Roteamento & Telecom**: MikroTik RouterOS avançado (BGP, OSPF, VLANs, PPPoE, CGNAT, QoS, balanceamento de carga e contingência de links de internet).
+- **Servidores & Linux**: Administração avançada de servidores Linux (Ubuntu Server, Debian), SSH Hardening, automação com scripts Bash, permissões e conformidade.
+- **Virtualização & Containers**: Proxmox VE (alta disponibilidade, backups automatizados, virtualização KVM/LXC) e Docker.
+- **Segurança & Redes**: Firewalls avançados, VPNs corporativas (WireGuard, IPsec, OpenVPN), segmentação física e lógica de redes corporativas.
+- **Observabilidade**: Zabbix Server, Grafana, SNMP e alertas automatizados de incidentes em tempo real.
+
+## Projetos em Produção
+- **HomeNet Sys**: Plataforma completa para monitoramento, contingência e gestão de redes e provedores.
+- **UniqueBase**: Sistema web com sincronização em tempo real, controle de acessos e interface reativa.
+- **Orçamento Seven**: Solução de gestão orçamentária e cálculo automatizado de propostas comerciais.
+
+## Currículo & Contato
+- Currículo em PDF disponível para download em: https://mateusprocopio.com.br/curriculo-mateus-procopio.pdf
+- WhatsApp & Propostas: Disponível através do portfólio oficial em https://mateusprocopio.com.br
