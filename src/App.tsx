@@ -283,13 +283,18 @@ export default function App() {
                     <motion.button 
                       onClick={(e) => handleNavClick(e, "hero")}
                       whileHover={{ scale: 1.05 }}
-                      className="font-display font-bold text-2xl text-cyan-500 tracking-widest uppercase hidden md:block"
+                      aria-label="Ir para o topo"
+                      className="flex items-center gap-2.5 group cursor-pointer"
                     >
-                      MP
+                      <img 
+                        src="/Logo.png" 
+                        alt="Mateus Procópio Logo" 
+                        className="w-7 h-7 md:w-8 md:h-8 rounded-lg object-cover border border-cyan-500/30 group-hover:border-cyan-400 transition-colors shadow-[0_0_12px_rgba(6,182,212,0.25)]" 
+                      />
+                      <span className="font-display font-bold text-base md:text-lg text-white tracking-wider uppercase hidden sm:inline-block">
+                        Mateus <span className="text-cyan-400">Procópio</span>
+                      </span>
                     </motion.button>
-                    <div className="hidden md:block">
-                      <PixelDevTag />
-                    </div>
                   </div>
                   <div className="flex flex-1 md:flex-none justify-between md:justify-end gap-1 sm:gap-2 md:gap-4 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                     {navItems.map((item) => (
@@ -370,9 +375,11 @@ export default function App() {
                     : "bg-[#080d16]/85 hover:bg-[#080d16]/95 border-cyan-500/30 hover:border-cyan-400/60 text-zinc-200 hover:text-white shadow-[0_8px_30px_rgba(0,0,0,0.7),0_0_20px_rgba(6,182,212,0.15)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.8),0_0_25px_rgba(6,182,212,0.3)]"
                 }`}
               >
-                <div className="w-6 h-6 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center font-display font-black text-cyan-400 text-xs tracking-wider group-hover:border-cyan-400 transition-colors">
-                  MP
-                </div>
+                <img 
+                  src="/Logo.png" 
+                  alt="MP" 
+                  className="w-6 h-6 rounded-md object-cover border border-cyan-500/30 group-hover:border-cyan-400 transition-colors shrink-0" 
+                />
                 <div className="flex items-center justify-center pr-1 text-cyan-400">
                   <AnimatePresence mode="wait" initial={false}>
                     {isMenuOpen ? (
@@ -905,8 +912,20 @@ export default function App() {
       {/* Footer */}
       <footer className="py-12 sm:py-20 border-t border-white/5 text-center relative w-full overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-6 sm:gap-8 w-full">
-          <div className="font-display font-bold text-2xl sm:text-3xl text-zinc-300 uppercase tracking-widest">
-            MP
+          <div className="flex items-center gap-3">
+            <img 
+              src="/Logo.png" 
+              alt="Mateus Procópio Logo" 
+              className="w-10 h-10 rounded-xl object-cover border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.2)] shrink-0" 
+            />
+            <div className="flex flex-col text-left">
+              <span className="font-display font-bold text-lg sm:text-xl text-white tracking-wider uppercase">
+                Mateus <span className="text-cyan-400">Procópio</span>
+              </span>
+              <span className="text-[10px] sm:text-xs font-mono text-zinc-400 uppercase tracking-widest">
+                Tecnologia que conecta
+              </span>
+            </div>
           </div>
           <p className="text-zinc-500 text-[10px] sm:text-xs md:text-sm font-light uppercase tracking-wider px-2 break-words">
             © 2026 MATEUS PROCOPIO. TODOS OS DIREITOS RESERVADOS

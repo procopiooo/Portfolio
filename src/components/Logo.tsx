@@ -15,51 +15,48 @@ export function Logo({
 }: LogoProps) {
   const sizeClasses = {
     sm: {
-      box: 'w-7 h-7 text-xs',
-      text: 'text-sm',
-      subtext: 'text-[9px]',
+      img: 'w-7 h-7 rounded-lg',
+      title: 'text-sm',
+      subtitle: 'text-[9px]',
       gap: 'gap-2'
     },
     md: {
-      box: 'w-9 h-9 text-sm',
-      text: 'text-base sm:text-lg',
-      subtext: 'text-[10px]',
+      img: 'w-9 h-9 rounded-xl',
+      title: 'text-base sm:text-lg',
+      subtitle: 'text-[10px]',
       gap: 'gap-2.5'
     },
     lg: {
-      box: 'w-12 h-12 text-base',
-      text: 'text-xl sm:text-2xl',
-      subtext: 'text-xs',
+      img: 'w-12 h-12 rounded-2xl',
+      title: 'text-xl sm:text-2xl',
+      subtitle: 'text-xs',
       gap: 'gap-3'
     }
   }[size];
 
   return (
     <div className={`inline-flex items-center ${sizeClasses.gap} select-none ${className}`}>
-      {/* Icon Badge */}
-      <div className="relative">
+      {/* Official Emblem Logo */}
+      <div className="relative shrink-0">
         {showGlow && (
           <div className="absolute inset-0 bg-cyan-500/30 blur-md rounded-xl pointer-events-none" />
         )}
-        <div className={`relative ${sizeClasses.box} rounded-xl bg-gradient-to-br from-zinc-900 to-zinc-950 border border-cyan-500/40 flex items-center justify-center font-display font-black text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.15)] group-hover:border-cyan-400 transition-colors`}>
-          <span>MP</span>
-          <div className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-        </div>
+        <img 
+          src="/Logo.png" 
+          alt="Mateus Procópio Logo" 
+          className={`${sizeClasses.img} object-cover border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.2)] group-hover:border-cyan-400 transition-colors`}
+        />
       </div>
 
       {/* Full Text Variant */}
       {variant === 'full' && (
         <div className="flex flex-col text-left leading-none">
-          <div className={`font-display font-bold ${sizeClasses.text} tracking-wider text-white uppercase`}>
-            Procópio<span className="text-cyan-400">.</span>dev
+          <div className={`font-display font-bold ${sizeClasses.title} tracking-wider text-white uppercase`}>
+            Mateus <span className="text-cyan-400">Procópio</span>
           </div>
-          <div className="flex items-center gap-1.5 mt-0.5">
-            <span className={`font-mono ${sizeClasses.subtext} font-semibold uppercase tracking-widest text-zinc-400`}>
-              Infra & Software
-            </span>
-            <span className="w-1 h-1 rounded-full bg-cyan-500/80" />
-            <span className={`font-mono ${sizeClasses.subtext} font-bold text-cyan-400 tracking-wider`}>
-              PRO
+          <div className="flex items-center gap-1.5 mt-1">
+            <span className={`font-mono ${sizeClasses.subtitle} font-medium uppercase tracking-widest text-zinc-400`}>
+              Tecnologia que conecta
             </span>
           </div>
         </div>

@@ -1,14 +1,21 @@
 <div align="center">
-  <img src="public/Procopiologo.png" alt="Mateus Procópio Portfolio Banner" width="100%" style="max-width: 900px; border-radius: 12px;" />
+  <img src="public/Logo.png" alt="Mateus Procópio Logo Oficial" width="160" style="border-radius: 24px; box-shadow: 0 10px 40px rgba(6,182,212,0.3);" />
 
   <br /><br />
 
-  <h1>Mateus Procópio — Portfólio Profissional</h1>
+  <h1>Mateus Procópio</h1>
+  <p><em>Tecnologia que Conecta</em></p>
 
   <p>
     <strong>Desenvolvedor Full-Stack & Especialista em Infraestrutura de TI</strong><br />
     Unindo alta performance de software, design moderno e engenharia de redes resiliente.
   </p>
+
+  <br />
+
+  <img src="public/Procopiologo.png" alt="Mateus Procópio Portfolio Banner" width="100%" style="max-width: 900px; border-radius: 12px;" />
+
+  <br /><br />
 
   <p>
     <a href="https://mateusprocopio.com.br"><img src="https://img.shields.io/badge/Site_Oficial-mateusprocopio.com.br-06b6d4?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Website Oficial" /></a>
