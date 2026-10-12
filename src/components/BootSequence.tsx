@@ -13,24 +13,39 @@ export function BootSequence({ onComplete }: { onComplete: () => void }) {
   const [isDone, setIsDone] = useState(false);
 
   useEffect(() => {
-    // Check prefers-reduced-motion to skip animation
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) {
+    // On mobile devices or when reduced motion is preferred, complete immediately
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    const reducedMotion = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+    if (isMobile || reducedMotion) {
       setIsDone(true);
       onComplete();
       return;
     }
 
+    // Safety timeout: never block the user for more than 1.4 seconds
+    const failsafe = setTimeout(() => {
+      setIsDone(true);
+      onComplete();
+    }, 1400);
+
     if (step < sequence.length) {
       const timer = setTimeout(() => {
         setStep(prev => prev + 1);
-      }, step === sequence.length - 1 ? 500 : 250); 
-      return () => clearTimeout(timer);
+      }, step === sequence.length - 1 ? 400 : 200); 
+      return () => {
+        clearTimeout(timer);
+        clearTimeout(failsafe);
+      };
     } else {
       const timer = setTimeout(() => {
         setIsDone(true);
-      }, 350);
-      return () => clearTimeout(timer);
+        onComplete();
+      }, 250);
+      return () => {
+        clearTimeout(timer);
+        clearTimeout(failsafe);
+      };
     }
   }, [step, onComplete]);
 

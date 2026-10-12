@@ -133,10 +133,13 @@ export default function App() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [content, setContent] = useState<PortfolioContent | null>(null);
   const [bootComplete, setBootComplete] = useState(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      return true;
+    }
     try {
       return sessionStorage.getItem('portfolio_booted') === 'true';
     } catch {
-      return false;
+      return true;
     }
   });
 
@@ -248,12 +251,7 @@ export default function App() {
           <AdminPanel onClose={() => setShowAdmin(false)} />
         </Suspense>
       )}
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, ease: "easeInOut" }}
-        className="w-full"
-      >
+      <div className="w-full">
         {/* Background Glows */}
         <div className="fixed inset-0 pointer-events-none overflow-hidden">
           <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-cyan-500/10 blur-[120px] rounded-full"></div>
@@ -265,25 +263,24 @@ export default function App() {
           {!scrolled && (
             <motion.div 
               key="main-centered-nav-wrapper"
-              initial={{ x: "-45vw", opacity: 0, scale: 0.88 }}
-              animate={{ x: 0, opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0, x: 0 }}
               exit={{ 
-                x: "-55vw", 
                 opacity: 0, 
-                scale: 0.82, 
-                transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } 
+                y: -12,
+                transition: { duration: 0.25, ease: "easeInOut" } 
               }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              style={{ transformOrigin: "left center" }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
               className="fixed top-4 md:top-6 left-0 right-0 z-50 flex justify-center pointer-events-none px-3 sm:px-4"
             >
               <nav className="pointer-events-auto w-full max-w-5xl">
-                <div className="rounded-2xl md:rounded-full px-2.5 sm:px-4 md:px-6 py-2 sm:py-3 flex items-center justify-between border bg-[#050505]/75 md:bg-black/45 backdrop-blur-xl border-white/10 md:border-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.4)] md:shadow-none transition-all duration-300">
-                  <div className="flex items-center gap-2 mx-auto md:mx-0">
+                <div className="rounded-2xl md:rounded-full px-3.5 sm:px-4 md:px-6 py-2 sm:py-3 flex items-center justify-between border bg-[#050505]/85 md:bg-black/45 backdrop-blur-xl border-white/10 md:border-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.5)] md:shadow-none transition-all duration-300">
+                  <div className="flex items-center gap-2 shrink-0">
                     <motion.button 
                       onClick={(e) => handleNavClick(e, "hero")}
                       whileHover={{ scale: 1.05 }}
-                      className="font-display font-bold text-2xl text-cyan-500 tracking-widest uppercase hidden md:block"
+                      aria-label="Ir para o início"
+                      className="font-display font-bold text-lg sm:text-xl md:text-2xl text-cyan-500 tracking-widest uppercase flex items-center gap-1"
                     >
                       MP
                     </motion.button>
@@ -291,7 +288,7 @@ export default function App() {
                       <PixelDevTag />
                     </div>
                   </div>
-                  <div className="flex flex-1 md:flex-none justify-between md:justify-end gap-1 sm:gap-2 md:gap-4 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                  <div className="flex flex-1 md:flex-none justify-end gap-1 sm:gap-2 md:gap-4 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                     {navItems.map((item) => (
                       <button 
                         key={item.id}
@@ -423,15 +420,7 @@ export default function App() {
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: -70, scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 350, damping: 28 }}
-                drag="x"
-                dragConstraints={{ left: -140, right: 0 }}
-                dragElastic={{ left: 0.15, right: 0.05 }}
-                onDragEnd={(_e, info) => {
-                  if (info.offset.x < -40 || info.velocity.x < -200) {
-                    setIsMenuOpen(false);
-                  }
-                }}
-                className="fixed left-4 sm:left-6 top-16 md:top-20 z-50 w-[240px] sm:w-64 p-3 rounded-2xl sm:rounded-3xl bg-[#080d16]/95 border border-cyan-500/30 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(6,182,212,0.25)] flex flex-col gap-2 cursor-grab active:cursor-grabbing"
+                className="fixed left-4 sm:left-6 top-16 md:top-20 z-50 w-[240px] sm:w-64 p-3 rounded-2xl sm:rounded-3xl bg-[#080d16]/95 border border-cyan-500/30 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(6,182,212,0.25)] flex flex-col gap-2"
               >
                 <div className="flex flex-col gap-1">
                   {navItems.map((item) => (
@@ -961,7 +950,7 @@ export default function App() {
           </motion.button>
         )}
       </AnimatePresence>
-      </motion.div>
+      </div>
     </div>
   );
 }
