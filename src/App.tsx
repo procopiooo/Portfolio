@@ -1,6 +1,5 @@
 import React, { ReactNode, useState, useEffect, lazy, Suspense } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { BootSequence } from "./components/BootSequence";
 import { NetworkBackground } from "./components/NetworkBackground";
 import { ProjectCarousel } from "./components/ProjectCarousel";
 import Markdown from "react-markdown";
@@ -9,8 +8,6 @@ const AdminPanel = lazy(() => import("./components/AdminPanel").then(m => ({ def
 import { 
   Linkedin, 
   Mail, 
-  ExternalLink, 
-  Code2, 
   Server, 
   GraduationCap, 
   ChevronRight,
@@ -20,8 +17,6 @@ import {
   Sparkles,
   Activity,
   Layers,
-  Instagram,
-  Github,
   Menu,
   X,
   Copy,
@@ -132,16 +127,6 @@ export default function App() {
   const [showAdmin, setShowAdmin] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [content, setContent] = useState<PortfolioContent | null>(null);
-  const [bootComplete, setBootComplete] = useState(() => {
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
-      return true;
-    }
-    try {
-      return sessionStorage.getItem('portfolio_booted') === 'true';
-    } catch {
-      return true;
-    }
-  });
 
   useEffect(() => {
     async function fetchContent() {
@@ -236,16 +221,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#050505] text-zinc-100 selection:bg-cyan-500/30 selection:text-cyan-200 font-sans antialiased overflow-x-clip w-full">
-      {!bootComplete && (
-        <BootSequence onComplete={() => {
-          setBootComplete(true);
-          try {
-            sessionStorage.setItem('portfolio_booted', 'true');
-          } catch {
-            // Ignore
-          }
-        }} />
-      )}
       {showAdmin && (
         <Suspense fallback={null}>
           <AdminPanel onClose={() => setShowAdmin(false)} />
@@ -693,6 +668,8 @@ export default function App() {
                     alt="Mateus Procopio" 
                     className="w-full h-full object-cover object-top transition-all duration-1000 group-hover:scale-105"
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-gradient-to-br from-zinc-900 via-zinc-950 to-[#080d16] text-center select-none">
