@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { User } from '@supabase/supabase-js';
 import { Logo } from './Logo';
-import { X, Plus, Edit2, Trash2, LogOut, Check, AlertCircle, Upload, Layout, User as UserIcon, BookOpen, MessageSquare, Briefcase } from 'lucide-react';
+import { X, Plus, Edit2, Trash2, LogOut, Check, AlertCircle, Upload, User as UserIcon, BookOpen, MessageSquare, Briefcase } from 'lucide-react';
 
 interface Project {
   id: string;

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   ExternalLink, 
@@ -9,8 +9,7 @@ import {
   Lock, 
   ArrowUpRight, 
   Eye, 
-  Images,
-  Layers
+  Images
 } from 'lucide-react';
 import Markdown from 'react-markdown';
 import { supabase } from '../lib/supabase';
@@ -513,7 +512,6 @@ function normalizeProjectText(project: Project): Project {
 
 export function ProjectCarousel() {
   const [projects, setProjects] = useState<Project[]>(DEFAULT_PROJECTS);
-  const [loading, setLoading] = useState(true);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [modalImageIndex, setModalImageIndex] = useState(0);
 
@@ -527,8 +525,6 @@ export function ProjectCarousel() {
         }
       } catch (error) {
         console.warn("Utilizando projetos padrão configurados:", error);
-      } finally {
-        setLoading(false);
       }
     }
     

@@ -13,7 +13,11 @@
   }
   
   body {
-    @apply bg-[#050505] text-zinc-100 font-sans antialiased;
+    background-color: #050505;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
   }
 
@@ -36,11 +40,22 @@
 }
 
 .glass {
-  @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  background-color: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .glass-card {
-  @apply bg-zinc-950/60 backdrop-blur-2xl border border-white/[0.08] hover:border-cyan-500/30 transition-colors duration-300;
+  background-color: rgba(9, 9, 11, 0.6);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 300ms ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(6, 182, 212, 0.3);
 }
 
 .glow-brand {
@@ -57,11 +72,17 @@
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-transparent;
+  background-color: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-zinc-800 rounded-full hover:bg-zinc-700 transition-colors;
+  background-color: #27272a;
+  border-radius: 9999px;
+  transition: background-color 150ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #3f3f46;
 }
 
 /* Accessibility: Respect user reduced motion preference */

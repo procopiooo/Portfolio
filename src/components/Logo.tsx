@@ -1,5 +1,3 @@
-import React from 'react';
-
 interface LogoProps {
   variant?: 'icon' | 'full';
   size?: 'sm' | 'md' | 'lg';
