@@ -19,9 +19,9 @@ export function NetworkBackground() {
 
     const colors = [
       'rgba(6, 182, 212, ',   // Cyan
-      'rgba(99, 102, 241, ',  // Indigo
-      'rgba(168, 85, 247, ',  // Purple
-      'rgba(236, 72, 153, ',  // Magenta
+      'rgba(56, 189, 248, ',  // Sky Blue
+      'rgba(59, 130, 246, ',  // Cobalt Blue
+      'rgba(16, 185, 129, ',  // Emerald Telemetry
     ];
 
     const resize = () => {

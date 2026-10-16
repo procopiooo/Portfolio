@@ -233,10 +233,10 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
         top: topStickyOffset,
         zIndex: 10 + index,
       }}
-      className="sticky w-full mb-36 sm:mb-52 md:mb-72 last:mb-12 transition-all duration-300"
+      className="sticky w-full mb-36 sm:mb-52 md:mb-72 last:mb-12"
     >
       <div 
-        className={`group relative w-full rounded-2xl sm:rounded-3xl lg:rounded-[2.5rem] ${theme.solidBg} bg-gradient-to-br ${theme.gradientBackground} border border-white/10 ${theme.borderAccent} ${theme.hoverBorderAccent} border-t-2 overflow-hidden transition-all duration-500 shadow-[0_-25px_50px_rgba(0,0,0,0.95),0_25px_60px_-10px_rgba(0,0,0,0.95)] hover:shadow-[0_-25px_60px_rgba(0,0,0,0.95),0_25px_70px_-10px_${theme.glowColor}]`}
+        className={`group relative w-full rounded-2xl sm:rounded-3xl lg:rounded-[2.5rem] ${theme.solidBg} bg-gradient-to-br ${theme.gradientBackground} border border-white/10 ${theme.borderAccent} ${theme.hoverBorderAccent} border-t-2 overflow-hidden transition-[border-color,box-shadow] duration-500 shadow-[0_-25px_50px_rgba(0,0,0,0.95),0_25px_60px_-10px_rgba(0,0,0,0.95)] hover:shadow-[0_-25px_60px_rgba(0,0,0,0.95),0_25px_70px_-10px_${theme.glowColor}]`}
       >
         {/* Subtle Ambient Light Glow inside the card */}
         <div 
@@ -249,12 +249,21 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
         */}
         <div 
           onClick={handleScrollToCard}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleScrollToCard();
+            }
+          }}
+          role="button"
+          tabIndex={0}
+          aria-label={`Destacar projeto ${project.title}`}
           title="Clique para destacar este card"
-          className={`h-14 sm:h-16 flex items-center justify-between gap-3 px-4 sm:px-8 ${theme.headerBg} border-b border-white/10 relative z-20 cursor-pointer select-none transition-colors hover:brightness-110`}
+          className={`h-14 sm:h-16 flex items-center justify-between gap-3 px-4 sm:px-8 ${theme.headerBg} border-b border-white/10 relative z-20 cursor-pointer select-none transition-[filter,background-color] hover:brightness-110`}
         >
-          <div className="flex items-center gap-2.5 sm:gap-4 truncate">
+          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
             {/* Number Pill */}
-            <span className={`inline-flex items-center justify-center font-mono text-[11px] sm:text-xs font-bold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border ${theme.badgeBg} ${theme.badgeBorder} ${theme.badgeText} shrink-0`}>
+            <span className={`inline-flex items-center justify-center font-mono tabular-nums text-[11px] sm:text-xs font-bold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border ${theme.badgeBg} ${theme.badgeBorder} ${theme.badgeText} shrink-0`}>
               CASE {formattedIndex}
             </span>
 
@@ -271,22 +280,22 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {images.length > 1 && (
-              <span className="inline-flex items-center gap-1.5 text-zinc-400 text-[10px] sm:text-xs font-mono bg-white/5 px-2.5 py-0.5 rounded-full border border-white/5">
-                <Images size={12} className={theme.badgeText} />
-                <span>{images.length} fotos</span>
+              <span className="inline-flex items-center gap-1.5 text-zinc-400 text-[10px] sm:text-xs font-mono tabular-nums bg-white/5 px-2.5 py-0.5 rounded-full border border-white/5">
+                <Images size={12} aria-hidden="true" className={theme.badgeText} />
+                <span>{images.length} telas</span>
               </span>
             )}
             {project.link ? (
               <span className="inline-flex items-center gap-1.5 text-emerald-400 text-[10px] sm:text-xs font-mono bg-emerald-500/10 px-2 sm:px-2.5 py-0.5 rounded-full border border-emerald-500/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                <span className="hidden sm:inline">Online</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="hidden sm:inline">Produção</span>
               </span>
             ) : (
-              <span className="hidden sm:inline-flex items-center gap-1 text-zinc-400 text-[10px] font-mono bg-white/5 px-2 py-0.5 rounded-full">
-                Case Study
+              <span className="hidden sm:inline-flex items-center gap-1 text-zinc-400 text-[10px] font-mono bg-white/5 px-2 py-0.5 rounded-full border border-white/5">
+                Arquitetura Interna
               </span>
             )}
-            <span className="text-zinc-500 font-mono text-[10px] hidden lg:inline">
+            <span className="text-zinc-500 font-mono tabular-nums text-[10px] hidden lg:inline">
               {formattedIndex}/{formattedTotal}
             </span>
           </div>
@@ -296,7 +305,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
         <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 p-5 sm:p-8 lg:p-10 relative z-10 items-center">
           
           {/* Left Column: Title, Description, Tech Stack & Action Buttons */}
-          <div className="lg:col-span-6 flex flex-col justify-between h-full order-2 lg:order-1">
+          <div className="lg:col-span-6 flex flex-col justify-between h-full order-2 lg:order-1 min-w-0">
             <div>
               <div className="flex items-center gap-2 mb-2 lg:hidden">
                 <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono border ${theme.badgeBg} ${theme.badgeBorder} ${theme.badgeText}`}>
@@ -304,15 +313,18 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                 </span>
               </div>
 
-              <h3 
-                onClick={() => onOpenDetails(project, activeImageIdx)}
-                className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight mb-4 group-hover:text-cyan-200 transition-colors cursor-pointer"
-              >
-                {project.title}
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight mb-4 text-balance">
+                <button
+                  type="button"
+                  onClick={() => onOpenDetails(project, activeImageIdx)}
+                  className="text-left hover:text-cyan-200 transition-colors cursor-pointer"
+                >
+                  {project.title}
+                </button>
               </h3>
 
               {/* Description preview */}
-              <div className="text-zinc-400 text-xs sm:text-sm lg:text-base font-light leading-relaxed mb-6 line-clamp-3 sm:line-clamp-4 prose prose-invert prose-p:my-1 max-w-none">
+              <div className="text-zinc-300 text-xs sm:text-sm lg:text-base font-normal leading-relaxed mb-6 line-clamp-3 sm:line-clamp-4 prose prose-invert prose-p:my-1 max-w-none text-pretty">
                 <Markdown>{project.description}</Markdown>
               </div>
 
@@ -323,7 +335,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                     key={idx}
                     className="text-[10px] sm:text-xs font-mono text-zinc-300 bg-white/[0.04] border border-white/10 px-2.5 sm:px-3 py-1 rounded-lg hover:border-white/20 transition-colors"
                   >
-                    #{tech}
+                    {tech}
                   </span>
                 ))}
               </div>
@@ -336,68 +348,82 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm ${theme.accentBtn} ${theme.accentBtnText} ${theme.accentBtnHover} transition-all duration-300`}
+                  className={`inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm ${theme.accentBtn} ${theme.accentBtnText} ${theme.accentBtnHover} transition-[box-shadow,transform,filter] duration-300`}
                 >
                   <span>Acessar Projeto</span>
-                  <ArrowUpRight size={16} />
+                  <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
               ) : (
                 <button
+                  type="button"
                   onClick={() => onOpenDetails(project, activeImageIdx)}
-                  className={`inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm ${theme.accentBtn} ${theme.accentBtnText} ${theme.accentBtnHover} transition-all duration-300`}
+                  className={`inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm ${theme.accentBtn} ${theme.accentBtnText} ${theme.accentBtnHover} transition-[box-shadow,transform,filter] duration-300 cursor-pointer`}
                 >
-                  <span>Ver Detalhes do Sistema</span>
-                  <Eye size={16} />
+                  <span>Inspecionar Arquitetura</span>
+                  <Eye size={16} aria-hidden="true" />
                 </button>
               )}
 
               <button
+                type="button"
                 onClick={() => onOpenDetails(project, activeImageIdx)}
-                className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-medium text-zinc-300 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all text-center"
+                className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-medium text-zinc-300 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-colors text-center cursor-pointer"
               >
-                <span>Case Completo & Galeria</span>
-                <Maximize2 size={14} className="text-zinc-400" />
+                <span>Especificações & Telas</span>
+                <Maximize2 size={14} aria-hidden="true" className="text-zinc-400" />
               </button>
             </div>
           </div>
 
           {/* Right Column: Browser Window Mockup Frame with Interactive Preview */}
-          <div className="lg:col-span-6 order-1 lg:order-2">
-            <div className="relative rounded-xl sm:rounded-2xl lg:rounded-3xl bg-[#07090e] border border-white/10 shadow-2xl overflow-hidden group/window transition-all duration-500 group-hover:border-white/20">
+          <div className="lg:col-span-6 order-1 lg:order-2 min-w-0">
+            <div className="relative rounded-xl sm:rounded-2xl lg:rounded-3xl bg-[#07090e] border border-white/10 shadow-2xl overflow-hidden group/window transition-colors duration-500 group-hover:border-white/20">
               
               {/* Window Controls Header */}
               <div className="flex items-center justify-between px-3 sm:px-4 py-2.5 bg-black/60 border-b border-white/5 select-none">
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
                 </div>
 
                 {/* Window Address Bar */}
-                <div className="flex items-center gap-1.5 px-3 py-1 bg-white/5 border border-white/5 rounded-md text-[10px] sm:text-xs font-mono text-zinc-400 max-w-[200px] sm:max-w-[280px] truncate">
-                  <Lock size={10} className="text-emerald-400 shrink-0" />
+                <div className="flex items-center gap-1.5 px-3 py-1 bg-white/5 border border-white/5 rounded-md text-[10px] sm:text-xs font-mono text-zinc-400 max-w-[200px] sm:max-w-[280px] min-w-0">
+                  <Lock size={10} aria-hidden="true" className="text-emerald-400 shrink-0" />
                   <span className="truncate">{displayUrl}</span>
                 </div>
 
                 {/* Zoom button */}
                 <button
+                  type="button"
                   onClick={() => onOpenDetails(project, activeImageIdx)}
                   title="Expandir imagem"
-                  aria-label="Expandir imagem do projeto"
-                  className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
+                  aria-label={`Expandir imagem do projeto ${project.title}`}
+                  className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 >
-                  <Maximize2 size={13} />
+                  <Maximize2 size={13} aria-hidden="true" />
                 </button>
               </div>
 
               {/* Main Screenshot Container */}
               <div 
                 onClick={() => onOpenDetails(project, activeImageIdx)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onOpenDetails(project, activeImageIdx);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                aria-label={`Ampliar captura de tela de ${project.title}`}
                 className="relative aspect-[16/10] bg-zinc-950 overflow-hidden cursor-pointer group/image"
               >
                 <img 
                   src={currentDisplayImage} 
                   alt={project.title}
+                  width={1280}
+                  height={800}
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/image:scale-105"
                   loading="lazy"
                   decoding="async"
@@ -407,8 +433,8 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                 {/* Hover overlay hint */}
                 <div className="absolute inset-0 bg-black/30 opacity-0 group-hover/image:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
                   <div className="px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-white font-mono text-xs flex items-center gap-2">
-                    <Maximize2 size={12} />
-                    <span>Clique para ampliar</span>
+                    <Maximize2 size={12} aria-hidden="true" />
+                    <span>Ampliar visualização</span>
                   </div>
                 </div>
 
@@ -416,39 +442,42 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                 {images.length > 1 && (
                   <>
                     <button
+                      type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         setActiveImageIdx((prev) => (prev - 1 + images.length) % images.length);
                       }}
-                      className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-cyan-500 hover:text-black text-white flex items-center justify-center backdrop-blur-md transition-colors border border-white/10 z-20"
+                      className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-cyan-500 hover:text-black text-white flex items-center justify-center backdrop-blur-md transition-colors border border-white/10 z-20 cursor-pointer"
                       title="Imagem anterior"
                       aria-label="Imagem anterior"
                     >
-                      <ChevronLeft size={16} />
+                      <ChevronLeft size={16} aria-hidden="true" />
                     </button>
                     <button
+                      type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         setActiveImageIdx((prev) => (prev + 1) % images.length);
                       }}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-cyan-500 hover:text-black text-white flex items-center justify-center backdrop-blur-md transition-colors border border-white/10 z-20"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-cyan-500 hover:text-black text-white flex items-center justify-center backdrop-blur-md transition-colors border border-white/10 z-20 cursor-pointer"
                       title="Próxima imagem"
                       aria-label="Próxima imagem"
                     >
-                      <ChevronRight size={16} />
+                      <ChevronRight size={16} aria-hidden="true" />
                     </button>
 
                     {/* Image indicator dots */}
                     <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 bg-black/60 backdrop-blur-md rounded-full border border-white/10 z-20">
                       {images.map((_, idx) => (
                         <button
+                          type="button"
                           key={idx}
                           onClick={(e) => {
                             e.stopPropagation();
                             setActiveImageIdx(idx);
                           }}
                           aria-label={`Ver imagem ${idx + 1} de ${images.length}`}
-                          className={`h-1.5 rounded-full transition-all ${
+                          className={`h-1.5 rounded-full transition-[width,background-color] cursor-pointer ${
                             idx === activeImageIdx ? 'w-4 bg-cyan-400' : 'w-1.5 bg-white/40 hover:bg-white/70'
                           }`}
                         />
@@ -591,36 +620,39 @@ export function ProjectCarousel() {
                 {modalImages.length > 1 && (
                   <>
                     <button 
+                      type="button"
                       onClick={(e) => { 
                         e.stopPropagation(); 
                         setModalImageIndex((prev) => (prev - 1 + modalImages.length) % modalImages.length); 
                       }}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 bg-black/60 hover:bg-cyan-500 hover:text-black text-white rounded-full transition-colors backdrop-blur-md border border-white/10"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 bg-black/60 hover:bg-cyan-500 hover:text-black text-white rounded-full transition-colors backdrop-blur-md border border-white/10 cursor-pointer"
                       aria-label="Imagem anterior"
                     >
-                      <ChevronLeft size={20} />
+                      <ChevronLeft size={20} aria-hidden="true" />
                     </button>
                     <button 
+                      type="button"
                       onClick={(e) => { 
                         e.stopPropagation(); 
                         setModalImageIndex((prev) => (prev + 1) % modalImages.length); 
                       }}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 bg-black/60 hover:bg-cyan-500 hover:text-black text-white rounded-full transition-colors backdrop-blur-md border border-white/10"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 bg-black/60 hover:bg-cyan-500 hover:text-black text-white rounded-full transition-colors backdrop-blur-md border border-white/10 cursor-pointer"
                       aria-label="Próxima imagem"
                     >
-                      <ChevronRight size={20} />
+                      <ChevronRight size={20} aria-hidden="true" />
                     </button>
 
                     <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1 bg-black/70 backdrop-blur-md rounded-full border border-white/10 z-20">
                       {modalImages.map((_, idx) => (
                         <button 
+                          type="button"
                           key={idx} 
                           onClick={(e) => { 
                             e.stopPropagation(); 
                             setModalImageIndex(idx); 
                           }}
                           aria-label={`Ver imagem ${idx + 1} de ${modalImages.length}`}
-                          className={`h-2 rounded-full transition-all ${
+                          className={`h-2 rounded-full transition-[width,background-color] cursor-pointer ${
                             idx === modalImageIndex ? 'bg-cyan-400 w-5' : 'bg-white/30 hover:bg-white/60 w-2'
                           }`}
                         />
@@ -638,28 +670,28 @@ export function ProjectCarousel() {
                   </span>
                   {selectedProject.link && (
                     <span className="text-emerald-400 font-mono text-xs flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                       Disponível em Produção
                     </span>
                   )}
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-6 leading-tight">
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-6 leading-tight text-balance">
                   {selectedProject.title}
                 </h3>
 
-                <div className="prose prose-invert prose-cyan max-w-none text-zinc-300 text-sm sm:text-base font-light leading-relaxed mb-8 flex-1">
+                <div className="prose prose-invert prose-cyan max-w-none text-zinc-300 text-sm sm:text-base font-normal leading-relaxed mb-8 flex-1 text-pretty">
                   <Markdown>{selectedProject.description}</Markdown>
                 </div>
 
                 <div className="mt-auto pt-6 border-t border-white/10">
-                  <span className="text-xs font-mono text-zinc-500 uppercase tracking-wider block mb-3">
-                    Tecnologias Utilizadas
+                  <span className="text-xs font-mono text-zinc-400 uppercase tracking-wider block mb-3">
+                    Stack & Tecnologias Aplicadas
                   </span>
                   <div className="flex flex-wrap gap-2 mb-8">
                     {selectedProject.technologies.map((tech, i) => (
                       <span key={i} className="text-xs font-mono text-zinc-300 bg-white/5 px-3 py-1 rounded-md border border-white/5">
-                        #{tech}
+                        {tech}
                       </span>
                     ))}
                   </div>
@@ -669,10 +701,10 @@ export function ProjectCarousel() {
                       href={selectedProject.link} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="w-full py-3.5 sm:py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-bold rounded-xl flex items-center justify-center gap-2 transition-all hover:shadow-[0_0_30px_rgba(6,182,212,0.4)]"
+                      className="w-full py-3.5 sm:py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-bold rounded-xl flex items-center justify-center gap-2 transition-[box-shadow,filter] hover:shadow-[0_0_30px_rgba(6,182,212,0.4)]"
                     >
                       <span>Acessar Aplicação Online</span>
-                      <ExternalLink size={18} />
+                      <ExternalLink size={18} aria-hidden="true" />
                     </a>
                   )}
                 </div>

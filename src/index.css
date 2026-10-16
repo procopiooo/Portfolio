@@ -17,6 +17,10 @@
     overflow-x: clip;
   }
 
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
   /* Accessibility: Focus visible outline for keyboard navigation */
   :focus-visible {
     outline: 2px solid #06b6d4;
@@ -24,20 +28,27 @@
   }
 }
 
+.technical-grid {
+  background-size: 36px 36px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
 .glass {
   @apply bg-white/5 backdrop-blur-xl border border-white/10;
 }
 
 .glass-card {
-  @apply bg-zinc-950/60 backdrop-blur-2xl border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300;
+  @apply bg-zinc-950/60 backdrop-blur-2xl border border-white/[0.08] hover:border-cyan-500/30 transition-colors duration-300;
 }
 
 .glow-brand {
-  box-shadow: 0 0 35px -5px rgba(6, 182, 212, 0.25), 0 0 25px -10px rgba(168, 85, 247, 0.2);
+  box-shadow: 0 0 35px -5px rgba(6, 182, 212, 0.25), 0 0 25px -10px rgba(59, 130, 246, 0.2);
 }
 
 .glow-brand-lg {
-  box-shadow: 0 0 60px -10px rgba(6, 182, 212, 0.35), 0 0 45px -15px rgba(168, 85, 247, 0.3);
+  box-shadow: 0 0 60px -10px rgba(6, 182, 212, 0.35), 0 0 45px -15px rgba(59, 130, 246, 0.3);
 }
 
 /* Custom scrollbar for a more modern look */
