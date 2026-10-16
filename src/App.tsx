@@ -21,7 +21,6 @@ import {
   X,
   Copy,
   Check,
-  FileText,
   Download,
   Network
 } from "lucide-react";
@@ -297,18 +296,6 @@ export default function App() {
                     ))}
                     
                     <motion.a
-                      href="/curriculo-mateus-procopio.pdf"
-                      download="Curriculo-Mateus-Procopio.pdf"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      aria-label="Baixar Currículo em PDF"
-                      className="hidden lg:flex shrink-0 px-3.5 py-1.5 text-xs font-semibold text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-full items-center gap-1.5 transition-colors"
-                    >
-                      <Download size={13} aria-hidden="true" className="text-cyan-400" />
-                      <span>CV</span>
-                    </motion.a>
-
-                    <motion.a
                       href={WHATSAPP_URL}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -433,15 +420,6 @@ export default function App() {
 
                 <div className="pt-2 mt-1 border-t border-white/10 flex flex-col gap-2">
                   <a
-                    href="/curriculo-mateus-procopio.pdf"
-                    download="Curriculo-Mateus-Procopio.pdf"
-                    aria-label="Baixar Currículo em formato PDF"
-                    className="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 hover:text-white font-medium text-xs flex items-center justify-center gap-2 transition-colors"
-                  >
-                    <Download size={14} aria-hidden="true" className="text-cyan-400" />
-                    <span>Baixar Currículo (PDF)</span>
-                  </a>
-                  <a
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -484,7 +462,7 @@ export default function App() {
               : "Desenvolvimento de aplicações web modernas em React, TypeScript e Node.js, aliado a uma base sólida em infraestrutura de TI e redes."}
           </p>
           
-          <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-2.5 sm:gap-4 px-2 sm:px-0 w-full sm:w-auto">
+          <div className="flex flex-row items-center justify-center gap-3 sm:gap-4 px-2 sm:px-0 w-full sm:w-auto">
             <motion.a 
               href={WHATSAPP_URL} 
               target="_blank" 
@@ -492,35 +470,22 @@ export default function App() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
               aria-label="Falar no WhatsApp com Mateus Procópio"
-              className="group w-full sm:w-auto justify-center px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-xl md:rounded-2xl font-bold flex items-center gap-2.5 transition-[box-shadow,transform] shadow-[0_0_30px_rgba(6,182,212,0.3)] hover:shadow-[0_0_50px_rgba(6,182,212,0.45)] text-xs sm:text-sm md:text-base uppercase tracking-wider whitespace-nowrap shrink-0"
+              className="group justify-center px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-xl md:rounded-2xl font-bold flex items-center gap-2.5 transition-[box-shadow,transform] shadow-[0_0_30px_rgba(6,182,212,0.3)] hover:shadow-[0_0_50px_rgba(6,182,212,0.45)] text-xs sm:text-sm md:text-base uppercase tracking-wider whitespace-nowrap shrink-0"
             >
               <span>Falar no WhatsApp</span>
               <ArrowRight size={18} aria-hidden="true" className="group-hover:translate-x-1 transition-transform shrink-0" />
             </motion.a>
-            <div className="flex items-center justify-center gap-2.5 sm:gap-4 w-full sm:w-auto">
-              <motion.a 
-                href="/curriculo-mateus-procopio.pdf" 
-                download="Curriculo-Mateus-Procopio.pdf"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                aria-label="Baixar Currículo de Mateus Procópio em PDF"
-                className="group flex-1 sm:flex-none justify-center px-5 sm:px-6 py-3.5 sm:py-4 bg-zinc-900/90 hover:bg-zinc-800/90 border border-cyan-500/30 hover:border-cyan-400 text-zinc-100 rounded-xl md:rounded-2xl font-bold flex items-center gap-2 transition-colors shadow-[0_0_20px_rgba(0,0,0,0.4)] text-xs sm:text-sm md:text-base uppercase tracking-wider whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <FileText size={18} aria-hidden="true" className="text-cyan-400 shrink-0 group-hover:scale-110 transition-transform" />
-                <span>Baixar CV</span>
-              </motion.a>
-              <motion.a 
-                whileHover={{ y: -2, scale: 1.05 }} 
-                whileTap={{ scale: 0.95 }} 
-                href={content?.contacts?.linkedin || "https://www.linkedin.com/in/mateus-procopio-2562a82b3/"} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="shrink-0 flex justify-center items-center p-3.5 sm:p-4 bg-zinc-900/80 border border-white/10 rounded-xl md:rounded-2xl hover:border-cyan-500/50 hover:text-cyan-400 transition-colors backdrop-blur-md" 
-                aria-label="Perfil do LinkedIn"
-              >
-                <Linkedin size={20} aria-hidden="true" />
-              </motion.a>
-            </div>
+            <motion.a 
+              whileHover={{ y: -2, scale: 1.05 }} 
+              whileTap={{ scale: 0.95 }} 
+              href={content?.contacts?.linkedin || "https://www.linkedin.com/in/mateus-procopio-2562a82b3/"} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="shrink-0 flex justify-center items-center p-3.5 sm:p-4 bg-zinc-900/80 border border-white/10 rounded-xl md:rounded-2xl hover:border-cyan-500/50 hover:text-cyan-400 transition-colors backdrop-blur-md" 
+              aria-label="Perfil do LinkedIn"
+            >
+              <Linkedin size={20} aria-hidden="true" />
+            </motion.a>
           </div>
         </div>
 

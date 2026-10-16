@@ -35,9 +35,10 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
    - Na coluna direita (`lg:col-span-5`) da seção `#sobre`, deve ficar **exclusivamente o card retrato (`aspect-[4/5]`) com a foto do Mateus** carregada do Supabase (`content?.profile_image`).
    - **Proibido** colocar painéis interativos, textos ou caixas flutuantes em cima da foto.
 
-2. **Menu Superior Centralizado → Botão Flutuante na Esquerda ao Rolar:**
-   - Quando a página está no topo (`!scrolled`), o menu fica centralizado em formato pill exibindo a sigla `MP` + tags `INFRA` `.DEV`, links das seções, botão `CV` e botão `AGENDAR CONVERSA`.
+2. **Menu Superior Centralizado → Botão Flutuante na Esquerda ao Rolar (e Posição do Currículo):**
+   - Quando a página está no topo (`!scrolled`), o menu fica centralizado em formato pill exibindo a sigla `MP` + tags `INFRA` `.DEV`, links das seções e botão `AGENDAR CONVERSA`.
    - Quando o usuário rola a página (`scrolled`, `window.scrollY > 80`), o menu superior sai suavemente e entra um **botão compacto flutuante no canto superior esquerdo** (`MP` + ícone hambúrguer/fechar) que abre o menu lateral (*flyout*) deslizando da esquerda.
+   - **Botão de Currículo (PDF):** O link para baixar `/curriculo-mateus-procopio.pdf` deve ficar **exclusivamente na seção de Contato (`#contato`)** — não colocar botão de baixar CV no menu superior, no menu lateral flutuante nem no Hero.
 
 3. **Identidade da Logo (Menu vs. Rodapé):**
    - **No Menu Superior e Botão Flutuante:** Manter a sigla tipográfica `MP` em ciano (`text-cyan-500 font-display font-bold`).
