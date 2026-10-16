@@ -6,8 +6,9 @@
 
 > 🚨 **REGRA DE POSICIONAMENTO PROFISSIONAL (TERMINOLOGIA OBRIGATÓRIA):**
 > 1. **NÃO USAR "Engenheiro" ou "Engenharia"**: Mateus Procópio Rodrigues da Silva cursa **Análise e Desenvolvimento de Sistemas (ADS)** e atua com **Desenvolvimento Full-Stack** e **Infraestrutura de TI & Redes**. Nunca utilize termos como *"Engenheiro Full-Stack"*, *"Engenharia de Software"* ou *"Engenharia de Redes"*.
-> 2. **NÃO USAR "No-Code"**: Mateus desenvolve código real (React, TypeScript, Node.js, PostgreSQL/Supabase) e opera infraestrutura real (MikroTik, Linux, Proxmox, Zabbix). Nunca rotule seu trabalho como *"No-Code"*.
-> 3. **TERMOS CORRETOS**: Use sempre **Análise e Desenvolvimento de Sistemas**, **Desenvolvedor Full-Stack** e **Conhecimento / Atuação em Infraestrutura de TI & Redes**.
+> 2. **NÃO USAR "No-Code"**: Mateus desenvolve código real (React, TypeScript, Node.js, PostgreSQL/Supabase) e estuda/opera infraestrutura real (MikroTik, Linux, Proxmox, Zabbix). Nunca rotule seu trabalho como *"No-Code"*.
+> 3. **TOM SOBRE INFRAESTRUTURA E REDES**: Na parte de Infraestrutura e Redes, **nunca** escrever como se o Mateus já soubesse 100% de tudo ou fosse um consultor sênior com domínio absoluto. Sempre posicionar de forma profissional e transparente: ele possui uma **base sólida e prática** (Linux, MikroTik, Proxmox, Zabbix), está em **constante evolução/estudo** e tem **total disposição para estudar demandas específicas e evoluir junto para fechar parcerias**.
+> 4. **TERMOS CORRETOS**: Use sempre **Análise e Desenvolvimento de Sistemas**, **Desenvolvedor Full-Stack** e **Base Técnica / Conhecimento em Infraestrutura de TI & Redes**.
 
 > 🚨 **CONSULTA DAS SKILLS INSTALADAS (`.agents/skills/`):**
 > Sempre que for editar ou criar interfaces neste projeto, siga as diretrizes das skills instaladas no repositório:
@@ -98,3 +99,4 @@ Sempre antes de subir qualquer alteração para produção:
 1. Rodar `npm run lint` (`tsc --noEmit`) para garantir zero erros de TypeScript.
 2. Rodar `npm run build` (`vite build`) para validar o bundle de produção.
 3. Fazer commit e `git push origin main` — a Vercel publica automaticamente em `https://www.mateusprocopio.com.br`.
+

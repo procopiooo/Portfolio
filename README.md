@@ -35,18 +35,17 @@
 
 > 🌐 **Acesse a aplicação em produção:** [https://mateusprocopio.com.br](https://mateusprocopio.com.br)
 
-Este repositório contém o código-fonte do portfólio oficial de **Mateus Procópio**. Desenvolvido com uma estética *cyberpunk/dark modern*, o projeto reflete uma atuação híbrida rara: desenvolvimento de aplicações web completas e domínio aprofundado de infraestrutura, roteamento e servidores físicos.
+Este repositório contém o código-fonte do portfólio oficial de **Mateus Procópio**. Desenvolvido com uma estética *dark modern*, o projeto reflete sua formação em **Análise e Desenvolvimento de Sistemas** aliada ao **Desenvolvimento Full-Stack** e a uma **base técnica sólida e em constante evolução em Infraestrutura de TI, Redes e Servidores**, aberta ao estudo aprofundado para novas parcerias.
 
-O portfólio inclui animações interativas em tempo real, integração com **Supabase** para gerenciamento dinâmico de projetos e mensagens, além de um painel administrativo protegido para manutenção simplificada sem necessidade de novos deploys a cada atualização.
+O portfólio inclui animações interativas em tempo real, integração com **Supabase** para gerenciamento dinâmico de projetos e conteúdos, além de um painel administrativo protegido para manutenção simplificada sem necessidade de novos deploys a cada atualização.
 
 ---
 
 ## ✨ Destaques e Funcionalidades
 
-- **🖥️ Boot Sequence Interativa**: Tela inicial simulando um boot terminal/cyberpunk com checagem de módulos e barra de carregamento fluida.
 - **🌐 Network Mesh em Tempo Real**: Canvas interativo no Hero renderizando nós de rede e conexões físicas que reagem ao cursor do mouse.
 - **🃏 Cards de Projetos com Sticky Stacking**: Efeito dinâmico onde os cards se empilham em camadas conforme a rolagem da página.
-- **📑 Abas de Competências Especializadas**: Divisão clara entre habilidades de **Desenvolvimento Full-Stack** e **Infraestrutura de TI**.
+- **📑 Pilares de Competências**: Divisão clara entre **Análise & Desenvolvimento de Sistemas (Full-Stack)** e **Base em Infraestrutura & Redes**.
 - **🧭 Menu Retrátil Inteligente**: Navegação superior que desliza para a esquerda ao rolar a página, liberando espaço visual e fornecendo um botão flutuante rápido para reabertura.
 - **🔐 Painel Administrativo Integrado**: Área protegida para criar, editar ou desativar projetos cadastrados via banco de dados Supabase.
 - **📬 Contato Rápido & Acessível**: Botão de cópia rápida de e-mail com feedback visual e link direto para conversa no WhatsApp com mensagem personalizada.
@@ -69,11 +68,11 @@ O portfólio inclui animações interativas em tempo real, integração com **Su
 ### Backend & Serviços
 - **[Supabase](https://supabase.com/)**: Autenticação segura, banco de dados PostgreSQL e API Realtime para sincronização de projetos.
 
-### Infraestrutura & Redes (Domínio de Especialidade)
-- **MikroTik RouterOS** (Roteamento BGP, OSPF, VLANs, QoS, VPN WireGuard/IPsec).
-- **Linux Server / Ubuntu / Debian** (Configuração, segurança, scripts Bash, SSH hardening).
-- **Proxmox VE & Docker** (Virtualização corporativa, containers e orquestração).
-- **Monitoramento & Observabilidade** (Zabbix, Grafana, SNMP).
+### Base Técnica & Estudos em Infraestrutura e Redes
+- **MikroTik RouterOS** (Fundamentos de roteamento, VLANs, regras de firewall e conectividade).
+- **Linux Server / Ubuntu / Debian** (Administração de base, linha de comando, SSH e serviços).
+- **Proxmox VE & Docker** (Virtualização de servidores, máquinas virtuais e containers).
+- **Monitoramento & Observabilidade** (Zabbix, Grafana e protocolo SNMP).
 
 ---
 

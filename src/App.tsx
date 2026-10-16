@@ -90,28 +90,28 @@ const DEFAULT_EDUCATION: EducationItem[] = [
     course: "Análise e Desenvolvimento de Sistemas",
     school: "Faculdade Descomplica",
     status: "Graduação • Em andamento",
-    description: "Foco em arquitetura de software, desenvolvimento full-stack ágil, bancos de dados relacionais e computação em nuvem."
+    description: "Foco em análise e projeto de sistemas, desenvolvimento web full-stack, modelagem de bancos de dados relacionais e boas práticas de software."
   },
   {
     id: "2",
-    course: "Analista de Redes & Telecom",
+    course: "Redes & Telecomunicações",
     school: "Forum Telecom",
-    status: "Especialização • Em andamento",
-    description: "Roteamento avançado com MikroTik RouterOS e Linux, voltado a infraestrutura crítica, segurança de borda e conectividade de alta escala."
+    status: "Capacitação • Em andamento",
+    description: "Base prática em fundamentos de redes, roteamento com MikroTik RouterOS e Linux, configuração de equipamentos e conectividade."
   },
   {
     id: "3",
     course: "Zabbix 7 + Grafana",
-    school: "Observabilidade & Monitoramento",
-    status: "Certificação • Em andamento",
-    description: "Implementação de monitoramento em tempo real via SNMP e agentes, dashboards operacionais proativos e alertas de incidentes."
+    school: "Monitoramento de Ativos",
+    status: "Curso Técnico • Em andamento",
+    description: "Estudo prático de monitoramento de redes e servidores via SNMP, acompanhamento de métricas e criação de dashboards no Grafana."
   },
   {
     id: "4",
-    course: "Servidores & Virtualização Proxmox",
-    school: "Virtualização & Alta Disponibilidade",
-    status: "Infraestrutura • Em andamento",
-    description: "Gestão de clusters e ambientes virtualizados com Proxmox VE, pfSense Firewall, Ubuntu Server, containers Docker/LXC e storage."
+    course: "Servidores Linux & Proxmox VE",
+    school: "Virtualização & Infraestrutura",
+    status: "Curso Técnico • Em andamento",
+    description: "Fundamentos práticos em virtualização com Proxmox VE, administração de ambientes Ubuntu Server, containers Docker e firewall pfSense."
   }
 ];
 
@@ -214,6 +214,18 @@ export default function App() {
   const educationItems = (content?.education && content.education.length > 0) 
     ? content.education 
     : DEFAULT_EDUCATION;
+
+  const hasCustomSubtitle = Boolean(
+    content?.hero_subtitle &&
+    content.hero_subtitle.trim() !== "" &&
+    content.hero_subtitle.trim() !== "Transformando ideias em soluções reais."
+  );
+
+  const hasCustomAbout = Boolean(
+    content?.about_text &&
+    content.about_text.trim() !== "" &&
+    content.about_text.trim() !== "Sou um desenvolvedor apaixonado por tecnologia..."
+  );
 
   return (
     <div className="min-h-screen bg-[#050505] technical-grid text-zinc-100 selection:bg-cyan-500/30 selection:text-cyan-200 font-sans antialiased overflow-x-clip w-full">
@@ -467,7 +479,9 @@ export default function App() {
           </h1>
           
           <p className="text-sm sm:text-lg md:text-xl text-zinc-300 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed font-normal text-pretty px-3 sm:px-4 w-full">
-            {content?.hero_subtitle || "Do roteamento de borda e virtualização Linux ao desenvolvimento de aplicações web em React, TypeScript e Node.js."}
+            {hasCustomSubtitle
+              ? content?.hero_subtitle
+              : "Desenvolvimento de aplicações web modernas em React, TypeScript e Node.js, aliado a uma base sólida em infraestrutura de TI e redes."}
           </p>
           
           <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-2.5 sm:gap-4 px-2 sm:px-0 w-full sm:w-auto">
@@ -532,26 +546,26 @@ export default function App() {
               </span>
             </div>
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold mb-5 md:mb-6 leading-tight text-white text-balance">
-              Sistemas bem desenvolvidos sobre infraestrutura que não para.
+              Desenvolvimento de sistemas aliado a uma base sólida em infraestrutura.
             </h2>
             <div className="text-zinc-300 text-sm sm:text-base md:text-lg leading-relaxed mb-5 font-normal text-pretty max-w-[65ch]">
-              {content?.about_text ? (
+              {hasCustomAbout ? (
                 <div className="prose prose-invert prose-cyan max-w-none prose-p:text-zinc-300 prose-p:font-normal w-full overflow-hidden">
-                  <Markdown>{content.about_text}</Markdown>
+                  <Markdown>{content?.about_text}</Markdown>
                 </div>
               ) : (
                 <p>
-                  Sou <strong className="text-white font-semibold">Mateus Procópio Rodrigues da Silva</strong>, estudante de <strong className="text-cyan-300 font-medium">Análise e Desenvolvimento de Sistemas</strong> com atuação prática em <strong className="text-cyan-300 font-medium">Desenvolvimento Full-Stack</strong> e <strong className="text-cyan-300 font-medium">Infraestrutura de Redes &amp; Servidores</strong>.
+                  Sou <strong className="text-white font-semibold">Mateus Procópio Rodrigues da Silva</strong>, estudante de <strong className="text-cyan-300 font-medium">Análise e Desenvolvimento de Sistemas</strong> com foco em <strong className="text-cyan-300 font-medium">Desenvolvimento Full-Stack</strong> e conhecimentos fundamentais em <strong className="text-cyan-300 font-medium">Infraestrutura de TI &amp; Redes</strong>.
                 </p>
               )}
             </div>
-            {!content?.about_text && (
+            {!hasCustomAbout && (
               <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mb-8 font-normal text-pretty max-w-[65ch]">
-                Trabalho na interseção entre o código e a operação física: desde a configuração de roteadores MikroTik, firewalls pfSense, clusters Proxmox VE e monitoramento com Zabbix e Grafana, até o desenvolvimento de sistemas web modernos em React, TypeScript, Node.js e PostgreSQL.
+                No desenvolvimento, construo aplicações web modernas com React, TypeScript, Node.js e PostgreSQL. Na área de infraestrutura e redes (Linux, MikroTik, Proxmox e Zabbix), conto com uma base prática em constante aprimoramento — e total disposição para estudar demandas específicas e evoluir em conjunto em novas parcerias.
               </p>
             )}
             
-            {/* Two Core Pillars: Análise e Desenvolvimento de Sistemas + Infraestrutura & Redes */}
+            {/* Two Core Pillars: Análise e Desenvolvimento de Sistemas + Base em Infraestrutura & Redes */}
             <div className="grid sm:grid-cols-2 gap-4 mt-6 w-full">
               <div className="p-5 rounded-2xl bg-[#080d16]/80 border border-white/10 hover:border-cyan-500/30 transition-colors min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-3.5">
@@ -569,50 +583,21 @@ export default function App() {
                   <Server className="text-blue-400" size={19} aria-hidden="true" />
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-white mb-1.5">
-                  Infraestrutura &amp; Redes
+                  Base em Infraestrutura &amp; Redes
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed text-pretty">
-                  Administração de redes MikroTik RouterOS, servidores Linux, virtualização em Proxmox VE e monitoramento ativo com Zabbix 7 e Grafana.
+                  Conhecimento fundamental e prático em Linux, MikroTik, Proxmox e Zabbix. Se o projeto exigir, aprofundo os estudos necessários para construirmos uma parceria sólida.
                 </p>
               </div>
             </div>
 
             {/* Structured Technical Stacks */}
             <div className="mt-4 space-y-3 w-full">
-              {/* Domain 1: Infra & Networks */}
+              {/* Domain 1: Análise e Desenvolvimento de Sistemas */}
               <div className="p-4 sm:p-5 rounded-2xl bg-zinc-900/40 border border-cyan-500/20 hover:border-cyan-500/40 transition-colors">
                 <div className="flex items-center gap-2 mb-3">
-                  <Network size={15} aria-hidden="true" className="text-cyan-400" />
+                  <Terminal size={15} aria-hidden="true" className="text-cyan-400" />
                   <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-cyan-300">
-                    Infraestrutura, Redes &amp; Servidores
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                  {[
-                    "MikroTik RouterOS",
-                    "Linux (Ubuntu/Debian)",
-                    "Proxmox VE",
-                    "Zabbix 7",
-                    "Grafana",
-                    "Docker",
-                    "pfSense Firewall",
-                    "VLANs & Roteamento"
-                  ].map((tech) => (
-                    <span 
-                      key={tech} 
-                      className="px-2.5 sm:px-3 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-200 text-[11px] sm:text-xs font-mono"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Domain 2: Análise e Desenvolvimento de Sistemas */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-zinc-900/40 border border-blue-500/20 hover:border-blue-500/40 transition-colors">
-                <div className="flex items-center gap-2 mb-3">
-                  <Terminal size={15} aria-hidden="true" className="text-blue-400" />
-                  <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-blue-300">
                     Análise e Desenvolvimento de Sistemas (Full-Stack)
                   </span>
                 </div>
@@ -626,6 +611,35 @@ export default function App() {
                     "REST APIs",
                     "Telegram Bot API",
                     "Git & GitHub"
+                  ].map((tech) => (
+                    <span 
+                      key={tech} 
+                      className="px-2.5 sm:px-3 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-200 text-[11px] sm:text-xs font-mono"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Domain 2: Base Técnica em Infra & Networks */}
+              <div className="p-4 sm:p-5 rounded-2xl bg-zinc-900/40 border border-blue-500/20 hover:border-blue-500/40 transition-colors">
+                <div className="flex items-center gap-2 mb-3">
+                  <Network size={15} aria-hidden="true" className="text-blue-400" />
+                  <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-blue-300">
+                    Base Técnica &amp; Estudos: Infraestrutura, Redes e Servidores
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                  {[
+                    "MikroTik RouterOS",
+                    "Linux (Ubuntu/Debian)",
+                    "Proxmox VE",
+                    "Zabbix 7",
+                    "Grafana",
+                    "Docker",
+                    "pfSense Firewall",
+                    "VLANs & Roteamento"
                   ].map((tech) => (
                     <span 
                       key={tech} 
@@ -684,15 +698,15 @@ export default function App() {
             <div className="flex items-center gap-3 mb-3">
               <span className="w-8 h-px bg-cyan-500" aria-hidden="true"></span>
               <span className="text-cyan-400 font-mono text-xs sm:text-sm tracking-widest uppercase">
-                Qualificação Técnica
+                Qualificação &amp; Estudos
               </span>
             </div>
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white text-balance">
-              Formação &amp; Especializações
+              Formação &amp; Capacitações
             </h2>
           </div>
           <p className="text-zinc-400 text-xs sm:text-sm max-w-md font-normal leading-relaxed text-pretty">
-            Formação acadêmica em Análise e Desenvolvimento de Sistemas combinada a certificações práticas em redes, virtualização e monitoramento.
+            Graduação em Análise e Desenvolvimento de Sistemas aliada a estudos práticos contínuos em redes, virtualização e monitoramento.
           </p>
         </div>
         
@@ -805,7 +819,7 @@ export default function App() {
             Vamos conversar sobre o seu próximo projeto?
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto mb-8 sm:mb-10 text-pretty">
-            Disponível para desenvolvimento de sistemas web sob medida, consultoria em infraestrutura de redes e oportunidades técnicas.
+            Disponível para desenvolvimento de sistemas web sob medida, aprendizado conjunto em demandas de infraestrutura e parcerias técnicas.
           </p>
           
           <div className="flex flex-col items-center gap-5 sm:gap-6 md:gap-8 w-full max-w-sm mx-auto md:max-w-none">
