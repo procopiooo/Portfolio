@@ -494,6 +494,23 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
   );
 }
 
+function normalizeProjectText(project: Project): Project {
+  let description = project.description || "";
+  description = description
+    .replace(/parte grafica do pdf como cabeçalho e logo feito no canva/gi, "parte gráfica do PDF (cabeçalho e logo feitos no Canva)")
+    .replace(/\nPartilha Direta do Arquivo PDF\nIntegração de Identidade Visual Oficial/g, "\n\n• **Partilha Direta do Arquivo PDF**\n• **Integração de Identidade Visual Oficial**");
+
+  const technologies = Array.isArray(project.technologies)
+    ? project.technologies.map((tech) => (tech === "SupaBase" ? "Supabase" : tech))
+    : [];
+
+  return {
+    ...project,
+    description,
+    technologies,
+  };
+}
+
 export function ProjectCarousel() {
   const [projects, setProjects] = useState<Project[]>(DEFAULT_PROJECTS);
   const [loading, setLoading] = useState(true);
@@ -506,7 +523,7 @@ export function ProjectCarousel() {
         const { data, error } = await supabase.from('projects').select('*').order('created_at', { ascending: false });
         if (error && error.code !== 'PGRST205') throw error;
         if (data && data.length > 0) {
-          setProjects(data as unknown as Project[]);
+          setProjects((data as unknown as Project[]).map(normalizeProjectText));
         }
       } catch (error) {
         console.warn("Utilizando projetos padrão configurados:", error);

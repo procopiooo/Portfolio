@@ -51,12 +51,12 @@ const Section = ({ children, id, className = "", noAnimation = false }: { childr
 const PixelDevTag = () => (
   <div className="flex items-center ml-1 gap-1.5">
     <div className="px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/30 flex items-center">
-      <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-tight">INFRA</span>
-    </div>
-    <div className="px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/30 flex items-center">
       <span className="text-[9px] font-bold text-cyan-400 tracking-widest uppercase">
         .DEV
       </span>
+    </div>
+    <div className="px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/30 flex items-center">
+      <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-tight">ADS</span>
     </div>
   </div>
 );
@@ -452,14 +452,14 @@ export default function App() {
               Mateus Procopio Rodrigues da Silva
             </span>
             <span className="block text-lg sm:text-3xl md:text-5xl mt-2.5 md:mt-4 text-cyan-400">
-              Full-Stack &amp; Infraestrutura de TI
+              Desenvolvedor Full-Stack &amp; Sistemas Web
             </span>
           </h1>
           
           <p className="text-sm sm:text-lg md:text-xl text-zinc-300 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed font-normal text-pretty px-3 sm:px-4 w-full">
             {hasCustomSubtitle
               ? content?.hero_subtitle
-              : "Desenvolvimento de aplicações web modernas em React, TypeScript e Node.js, aliado a uma base sólida em infraestrutura de TI e redes."}
+              : "Estudante de Análise e Desenvolvimento de Sistemas focado na criação de aplicações web modernas, com base sólida em infraestrutura de TI e redes."}
           </p>
           
           <div className="flex flex-row items-center justify-center gap-3 sm:gap-4 px-2 sm:px-0 w-full sm:w-auto">
@@ -540,7 +540,7 @@ export default function App() {
                   Análise &amp; Desenvolvimento de Sistemas
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed text-pretty">
-                  Criação de aplicações web em React, TypeScript e Node.js com PostgreSQL/Supabase, geração local-first de PDFs e bots integrados ao Telegram.
+                  Desenvolvimento de sites institucionais de alta conversão, plataformas com área de membros e pagamentos, sistemas de gestão interna e automações integradas ao Telegram.
                 </p>
               </div>
               <div className="p-5 rounded-2xl bg-[#080d16]/80 border border-white/10 hover:border-blue-500/30 transition-colors min-w-0">
