@@ -1,0 +1,100 @@
+# Cérebro do Projeto — Portfólio Oficial Mateus Procópio (`mateusprocopio.com.br`)
+
+> 🚨 **REGRA DE OURO #1 — PRIORIDADE MÁXIMA:**
+> **LEIA ESTE ARQUIVO (`cerebro.md`) OBRIGATORIAMENTE NO INÍCIO DE CADA SESSÃO ANTES DE QUALQUER OUTRA AÇÃO.**
+> Ele contém todo o contexto consolidado, regras de posicionamento pessoal, preferências visuais intocáveis e arquitetura do projeto para que qualquer IA compreenda o estado atual sem retrabalho e sem quebrar o que já foi homologado.
+
+> 🚨 **REGRA DE POSICIONAMENTO PROFISSIONAL (TERMINOLOGIA OBRIGATÓRIA):**
+> 1. **NÃO USAR "Engenheiro" ou "Engenharia"**: Mateus Procópio Rodrigues da Silva cursa **Análise e Desenvolvimento de Sistemas (ADS)** e atua com **Desenvolvimento Full-Stack** e **Infraestrutura de TI & Redes**. Nunca utilize termos como *"Engenheiro Full-Stack"*, *"Engenharia de Software"* ou *"Engenharia de Redes"*.
+> 2. **NÃO USAR "No-Code"**: Mateus desenvolve código real (React, TypeScript, Node.js, PostgreSQL/Supabase) e opera infraestrutura real (MikroTik, Linux, Proxmox, Zabbix). Nunca rotule seu trabalho como *"No-Code"*.
+> 3. **TERMOS CORRETOS**: Use sempre **Análise e Desenvolvimento de Sistemas**, **Desenvolvedor Full-Stack** e **Conhecimento / Atuação em Infraestrutura de TI & Redes**.
+
+> 🚨 **CONSULTA DAS SKILLS INSTALADAS (`.agents/skills/`):**
+> Sempre que for editar ou criar interfaces neste projeto, siga as diretrizes das skills instaladas no repositório:
+> - [`frontend-design`](.agents/skills/frontend-design/SKILL.md) (Anthropic): estética limpa e autêntica, sem vícios de templates gerados por IA (evitar ícones de estrelinha `Sparkles`, palavras isoladas coloridas no meio de títulos ou frases clichês flutuando sobre fotos).
+> - [`web-design-guidelines`](.agents/skills/web-design-guidelines/SKILL.md) (Vercel): nunca usar `transition-all` (especificar `transition-colors`, `transition-transform`, etc.), garantir `width`/`height` explícitos em `<img>` (zero CLS), acessibilidade completa via teclado (`tabIndex`, `onKeyDown`, `aria-label`), `tabular-nums` em contadores, `text-balance` em títulos e respeito a `prefers-reduced-motion`.
+> - [`agent-browser`](.agents/skills/agent-browser/SKILL.md) (Vercel): automação e verificação visual em navegador real / headless.
+
+---
+
+## 1. Visão Geral do Projeto
+
+- **Proprietário:** Mateus Procópio Rodrigues da Silva (Paraná, Brasil)
+- **URL de Produção:** `https://www.mateusprocopio.com.br/` (também responde por `https://mateusprocopio.com.br/`)
+- **Repositório GitHub:** `https://github.com/procopiooo/Portfolio.git` (branch `main` com deploy contínuo na Vercel)
+- **Stack Principal:** React 19 + TypeScript + Vite 6 + Tailwind CSS v4 + Motion (`motion/react`) + Lucide Icons + Supabase (BaaS / PostgreSQL / Storage)
+
+---
+
+## 2. Regras e Mecânicas Visuais Intocáveis (Preferências do Mateus)
+
+Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes comportamentos já aprovados pelo Mateus:
+
+1. **Foto de Perfil Limpa na Seção Sobre (`#sobre`):**
+   - Na coluna direita (`lg:col-span-5`) da seção `#sobre`, deve ficar **exclusivamente o card retrato (`aspect-[4/5]`) com a foto do Mateus** carregada do Supabase (`content?.profile_image`).
+   - **Proibido** colocar painéis interativos, textos ou caixas flutuantes em cima da foto.
+
+2. **Menu Superior Centralizado → Botão Flutuante na Esquerda ao Rolar:**
+   - Quando a página está no topo (`!scrolled`), o menu fica centralizado em formato pill exibindo a sigla `MP` + tags `INFRA` `.DEV`, links das seções, botão `CV` e botão `AGENDAR CONVERSA`.
+   - Quando o usuário rola a página (`scrolled`, `window.scrollY > 80`), o menu superior sai suavemente e entra um **botão compacto flutuante no canto superior esquerdo** (`MP` + ícone hambúrguer/fechar) que abre o menu lateral (*flyout*) deslizando da esquerda.
+
+3. **Identidade da Logo (Menu vs. Rodapé):**
+   - **No Menu Superior e Botão Flutuante:** Manter a sigla tipográfica `MP` em ciano (`text-cyan-500 font-display font-bold`).
+   - **No Rodapé (`footer`):** Manter a logo oficial completa e sem fundo (`/Logo-sem-fundo.png`) em tamanho grande (`h-16 sm:h-20 md:h-24`), com leve brilho ciano no hover.
+
+4. **Projetos com Efeito de Empilhamento no Scroll (`Sticky Stacking Cards`):**
+   - Em `src/components/ProjectCarousel.tsx`, os cards de projetos utilizam `position: sticky` com offset incremental (`calc(var(--stack-top) + index * var(--stack-step))`).
+   - Conforme o usuário desce a página, um projeto empilha por cima do anterior deixando visível **apenas um pedacinho da parte de cima** (a aba de cabeçalho `CASE 01`, `CASE 02` de `h-14 sm:h-16`). Clicar nessa aba rola suavemente de volta para destacar aquele projeto.
+
+5. **Carregamento Instantâneo (Sem Tela de Boot):**
+   - O antigo componente `BootSequence` foi desativado/removido propositalmente porque causava lentidão e tela preta travada em navegadores mobile.
+   - O site deve abrir **instantaneamente** (0ms de bloqueio artificial), e as fontes do Google no `index.html` devem permanecer não-bloqueantes (`media="print" onload="this.media='all'"`).
+
+6. **Preview de Compartilhamento no WhatsApp / Redes Sociais (Open Graph):**
+   - Quando o link `https://mateusprocopio.com.br` é compartilhado no WhatsApp, LinkedIn ou Telegram, ele exibe a logo oficial do Mateus e a descrição de suas áreas.
+   - **Regras técnicas do WhatsApp que não podem ser alteradas no `index.html`:**
+     - A tag `og:image` aponta para `https://www.mateusprocopio.com.br/og-image.jpg` (com `www` para evitar redirect HTTP `308` da Vercel, que o robô do WhatsApp bloqueia).
+     - O arquivo `public/og-image.jpg` possui `600x600px` e `~26 KB` (bem abaixo do limite rígido de `300 KB` do WhatsApp).
+     - Para Twitter/LinkedIn em formato paisagem, `twitter:image` aponta para `https://www.mateusprocopio.com.br/og-share.jpg` (`1200x630px`, `~28 KB`).
+
+7. **Acesso Oculto ao Painel Administrativo (`AdminPanel`):**
+   - No texto de copyright do rodapé (`© 2026 MATEUS PROCOPIO. TODOS OS DIREITOS RESERVADOS.`), o ponto final `.` é o gatilho secreto que abre o `AdminPanel` (carregado via `React.lazy` apenas em telas Desktop `>= 1024px`).
+
+---
+
+## 3. Arquitetura de Arquivos
+
+| Arquivo / Pasta | Função no Projeto |
+| :--- | :--- |
+| `index.html` | HTML raiz com SEO técnico, Schema.org (`Person`, `ProfilePage`, `WebSite`, `ProfessionalService`), Open Graph (`og-image.jpg`), Twitter Cards e Google Fonts não-bloqueantes. |
+| `src/App.tsx` | Componente principal contendo Navbar responsiva, Hero, Sobre Mim (com os 2 pilares: *Análise & Desenvolvimento de Sistemas* e *Infraestrutura & Redes* + foto limpa), Formação & Especializações (em formato de Grid Técnico numerado), seção de Projetos, Contato e Footer. |
+| `src/components/ProjectCarousel.tsx` | Cards de projetos empilhados (*sticky stack*) sincronizados com a tabela `projects` do Supabase (com fallback para `DEFAULT_PROJECTS`) e modal de galeria em tela cheia. |
+| `src/components/NetworkBackground.tsx` | Canvas interativo no Hero com nós de rede nas cores Ciano, Azul e Esmeralda (desativado automaticamente em telas `< 768px` e em `prefers-reduced-motion` para máxima performance mobile). |
+| `src/components/AdminPanel.tsx` | Painel administrativo autenticado via Supabase para editar textos do portfólio, foto de perfil, formação e projetos sem precisar mexer no código. |
+| `src/index.css` | Configuração do Tailwind CSS v4 (`@theme`), fontes (`Inter`, `JetBrains Mono`, `Chakra Petch`), `.technical-grid` e regras de acessibilidade (`:focus-visible`, `scroll-margin-top`). |
+| `public/llms.txt` | Manifesto estruturado em Markdown para leitura por IAs e mecanismos de busca generativos (GEO / AI SEO). |
+| `public/sitemap.xml` & `public/robots.txt` | Arquivos de indexação para o Google Search Console (`googlef2cbb93f9c0fee3e.html`). |
+| `public/curriculo-mateus-procopio.pdf` | Currículo oficial em PDF disponível para download direto nos botões do site. |
+| `README.md` | Documentação pública do repositório no GitHub (não incluir instruções de como rodar localmente por preferência do Mateus). |
+
+---
+
+## 4. Paleta de Cores e Tipografia
+
+- **Fundo Principal:** `#050505` com textura `.technical-grid` sutil.
+- **Superfícies e Cards:** `#080d16` / `zinc-900/40` com bordas `border-white/10` e `border-cyan-500/25`.
+- **Destaques Primários:** Ciano (`#06b6d4` / `cyan-400`) e Azul (`#3b82f6` / `blue-400`).
+- **Indicador de Status Online:** Verde Esmeralda (`#10b981` / `emerald-400`).
+- **Fontes:**
+  - `--font-display`: `"Chakra Petch"` (Títulos principais, marca `MP`)
+  - `--font-sans`: `"Inter"` (Textos corridos, leitura limpa)
+  - `--font-mono`: `"JetBrains Mono"` (Tags técnicas, contadores `CASE 01`, metadados)
+
+---
+
+## 5. Fluxo de Validação e Deploy
+
+Sempre antes de subir qualquer alteração para produção:
+1. Rodar `npm run lint` (`tsc --noEmit`) para garantir zero erros de TypeScript.
+2. Rodar `npm run build` (`vite build`) para validar o bundle de produção.
+3. Fazer commit e `git push origin main` — a Vercel publica automaticamente em `https://www.mateusprocopio.com.br`.

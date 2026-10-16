@@ -23,8 +23,7 @@ import {
   Check,
   FileText,
   Download,
-  Network,
-  ShieldCheck
+  Network
 } from "lucide-react";
 
 const Section = ({ children, id, className = "", noAnimation = false }: { children: ReactNode, id?: string, className?: string, noAnimation?: boolean }) => {
@@ -62,216 +61,6 @@ const PixelDevTag = () => (
     </div>
   </div>
 );
-
-interface ArchitectureLayer {
-  id: string;
-  code: string;
-  title: string;
-  subtitle: string;
-  summary: string;
-  specs: string[];
-  telemetryLabel: string;
-  telemetryValue: string;
-  accent: "cyan" | "blue" | "emerald";
-  icon: typeof Network;
-}
-
-const ARCHITECTURE_LAYERS: ArchitectureLayer[] = [
-  {
-    id: "edge",
-    code: "L1 · EDGE",
-    title: "Borda, Roteamento & Segurança",
-    subtitle: "MikroTik RouterOS · pfSense · VLANs",
-    summary: "Engenharia de conectividade física e lógica, segmentação de tráfego corporativo por VLANs, túneis VPN seguros e failover automático de links.",
-    specs: ["MikroTik RouterOS", "pfSense Firewall", "VLANs & Roteamento", "VPN WireGuard/IPsec", "QoS & Contingência"],
-    telemetryLabel: "TOPOLOGIA",
-    telemetryValue: "Borda Redundante · Baixa Latência",
-    accent: "cyan",
-    icon: Network
-  },
-  {
-    id: "infra",
-    code: "L2 · INFRA",
-    title: "Virtualização & Servidores Linux",
-    subtitle: "Proxmox VE · Ubuntu/Debian · Docker",
-    summary: "Consolidação de infraestrutura em clusters Proxmox VE (KVM/LXC), isolamento de serviços em containers Docker, hardening de acesso e rotinas de snapshot.",
-    specs: ["Proxmox VE", "Linux (Ubuntu/Debian)", "Docker Containers", "KVM & LXC", "Backups & Storage"],
-    telemetryLabel: "RUNTIME",
-    telemetryValue: "Isolamento KVM/LXC · Alta Disponibilidade",
-    accent: "blue",
-    icon: Server
-  },
-  {
-    id: "app",
-    code: "L3 · APP",
-    title: "Engenharia de Software Full-Stack",
-    subtitle: "React · TypeScript · Node.js · PostgreSQL",
-    summary: "Desenvolvimento de sistemas web de gestão, emissão local-first de orçamentos em PDF, modelagem relacional no Supabase e integrações via REST e Telegram API.",
-    specs: ["React 19", "TypeScript", "Node.js", "Supabase & PostgreSQL", "Tailwind CSS", "Telegram Bot API"],
-    telemetryLabel: "APLICAÇÃO",
-    telemetryValue: "Tipagem Estrita · Sincronização Realtime",
-    accent: "cyan",
-    icon: Terminal
-  },
-  {
-    id: "obs",
-    code: "L4 · OBS",
-    title: "Observabilidade & Telemetria",
-    subtitle: "Zabbix 7 · Grafana · Monitoramento Ativo",
-    summary: "Monitoramento proativo 24/7 de ativos de rede, servidores e enlaces rurais via SNMP e agentes, com dashboards de operação e alertas imediatos.",
-    specs: ["Zabbix 7", "Grafana Dashboards", "SNMP v2/v3", "Alertas Automatizados", "Métricas de Uptime"],
-    telemetryLabel: "MONITORAMENTO",
-    telemetryValue: "Telemetria Ativa · Visibilidade Total",
-    accent: "emerald",
-    icon: Activity
-  }
-];
-
-function ArchitectureConsole({ profileImage }: { profileImage?: string }) {
-  const [activeLayerId, setActiveLayerId] = useState<string>("edge");
-  const activeLayer = ARCHITECTURE_LAYERS.find((l) => l.id === activeLayerId) || ARCHITECTURE_LAYERS[0];
-
-  return (
-    <div className="w-full rounded-2xl sm:rounded-3xl bg-[#080d16]/90 border border-white/10 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
-      {/* Console Top Header Bar */}
-      <div className="px-4 sm:px-5 py-3 bg-[#05080f] border-b border-white/10 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-          <span className="font-mono text-[10px] sm:text-[11px] font-semibold text-zinc-300 tracking-wider uppercase truncate">
-            ARQUITETURA PONTA A PONTA // INFRA ↔ DEV
-          </span>
-        </div>
-        <span className="font-mono tabular-nums text-[10px] text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 rounded shrink-0">
-          4 CAMADAS
-        </span>
-      </div>
-
-      {/* Profile Portrait Header when photo is configured in Supabase */}
-      {profileImage ? (
-        <div className="relative h-64 sm:h-72 w-full border-b border-white/10 bg-zinc-950 overflow-hidden group">
-          <img
-            src={profileImage}
-            alt="Mateus Procópio"
-            width={480}
-            height={360}
-            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-            referrerPolicy="no-referrer"
-            loading="lazy"
-            decoding="async"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#060a11] via-[#060a11]/30 to-transparent pointer-events-none" />
-          <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3">
-            <div className="min-w-0">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-black/70 backdrop-blur-md border border-cyan-500/30 text-cyan-400 font-mono text-[10px] uppercase tracking-wider mb-1">
-                Full-Stack &amp; Infra TI
-              </div>
-              <h3 className="font-display font-bold text-lg sm:text-xl text-white truncate drop-shadow">
-                Mateus Procópio
-              </h3>
-            </div>
-            <span className="px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/10 font-mono text-[10px] text-emerald-400 flex items-center gap-1.5 shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Online
-            </span>
-          </div>
-        </div>
-      ) : null}
-
-      {/* Interactive Layer Selector Stack */}
-      <div className="p-3 sm:p-4 bg-[#060a11] border-b border-white/10">
-        <div className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider mb-2.5 px-1 flex items-center justify-between">
-          <span>Selecione uma camada para inspecionar:</span>
-          <span className="text-cyan-400 font-semibold">Interativo</span>
-        </div>
-        <div className="grid grid-cols-1 gap-1.5" role="tablist" aria-label="Camadas de Arquitetura">
-          {ARCHITECTURE_LAYERS.map((layer) => {
-            const Icon = layer.icon;
-            const isSelected = layer.id === activeLayer.id;
-            return (
-              <button
-                key={layer.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveLayerId(layer.id)}
-                className={`w-full text-left px-3 sm:px-3.5 py-2.5 rounded-xl border transition-colors flex items-center justify-between gap-3 cursor-pointer ${
-                  isSelected
-                    ? "bg-cyan-500/15 border-cyan-400/50 text-white"
-                    : "bg-zinc-900/40 border-white/5 hover:border-white/15 hover:bg-zinc-900/80 text-zinc-400"
-                }`}
-              >
-                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                  <div
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                      isSelected
-                        ? "bg-cyan-400 text-zinc-950"
-                        : "bg-white/5 text-zinc-400"
-                    }`}
-                  >
-                    <Icon size={16} aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono tabular-nums text-[10px] font-bold text-cyan-400">
-                        {layer.code}
-                      </span>
-                      <span className="font-semibold text-xs sm:text-sm text-zinc-100 truncate">
-                        {layer.title}
-                      </span>
-                    </div>
-                    <p className="text-[11px] font-mono text-zinc-400 truncate">
-                      {layer.subtitle}
-                    </p>
-                  </div>
-                </div>
-                <ChevronRight
-                  size={15}
-                  aria-hidden="true"
-                  className={`shrink-0 transition-transform ${
-                    isSelected ? "text-cyan-400 rotate-90" : "text-zinc-600"
-                  }`}
-                />
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Active Layer Detail Inspection Panel */}
-      <div className="p-4 sm:p-5 bg-[#080d16]" role="tabpanel">
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-cyan-400 font-semibold">
-            ESPECIFICAÇÃO DA CAMADA // {activeLayer.code}
-          </span>
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-emerald-400">
-            <ShieldCheck size={12} aria-hidden="true" />
-            Operacional
-          </span>
-        </div>
-
-        <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-4 text-pretty">
-          {activeLayer.summary}
-        </p>
-
-        <div className="flex flex-wrap gap-1.5 mb-4">
-          {activeLayer.specs.map((spec) => (
-            <span
-              key={spec}
-              className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-zinc-200 font-mono text-[10px] sm:text-[11px]"
-            >
-              {spec}
-            </span>
-          ))}
-        </div>
-
-        <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-[11px] font-mono">
-          <span className="text-zinc-500">{activeLayer.telemetryLabel}:</span>
-          <span className="text-cyan-300 font-medium text-right">{activeLayer.telemetryValue}</span>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 interface EducationItem {
   id: string;
@@ -734,7 +523,7 @@ export default function App() {
 
       {/* About Section */}
       <Section id="sobre" className="relative">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start w-full">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center w-full">
           <div className="lg:col-span-7 w-full min-w-0">
             <div className="flex items-center gap-3 mb-4 md:mb-6">
               <div className="h-px w-8 md:w-12 bg-cyan-500/60" aria-hidden="true"></div>
@@ -743,7 +532,7 @@ export default function App() {
               </span>
             </div>
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold mb-5 md:mb-6 leading-tight text-white text-balance">
-              Software bem arquitetado sobre infraestrutura que não para.
+              Sistemas bem desenvolvidos sobre infraestrutura que não para.
             </h2>
             <div className="text-zinc-300 text-sm sm:text-base md:text-lg leading-relaxed mb-5 font-normal text-pretty max-w-[65ch]">
               {content?.about_text ? (
@@ -752,7 +541,7 @@ export default function App() {
                 </div>
               ) : (
                 <p>
-                  Sou <strong className="text-white font-semibold">Mateus Procópio Rodrigues da Silva</strong>, profissional com atuação híbrida em <strong className="text-cyan-300 font-medium">Engenharia de Software Full-Stack</strong> e <strong className="text-cyan-300 font-medium">Infraestrutura de Redes &amp; Servidores</strong>.
+                  Sou <strong className="text-white font-semibold">Mateus Procópio Rodrigues da Silva</strong>, estudante de <strong className="text-cyan-300 font-medium">Análise e Desenvolvimento de Sistemas</strong> com atuação prática em <strong className="text-cyan-300 font-medium">Desenvolvimento Full-Stack</strong> e <strong className="text-cyan-300 font-medium">Infraestrutura de Redes &amp; Servidores</strong>.
                 </p>
               )}
             </div>
@@ -762,17 +551,17 @@ export default function App() {
               </p>
             )}
             
-            {/* Two Core Engineering Pillars (Replaces the generic No-Code card) */}
+            {/* Two Core Pillars: Análise e Desenvolvimento de Sistemas + Infraestrutura & Redes */}
             <div className="grid sm:grid-cols-2 gap-4 mt-6 w-full">
               <div className="p-5 rounded-2xl bg-[#080d16]/80 border border-white/10 hover:border-cyan-500/30 transition-colors min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-3.5">
                   <Terminal className="text-cyan-400" size={19} aria-hidden="true" />
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-white mb-1.5">
-                  Engenharia Full-Stack
+                  Análise &amp; Desenvolvimento de Sistemas
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed text-pretty">
-                  Aplicações web em React, TypeScript e Node.js com PostgreSQL/Supabase, geração local-first de PDFs e bots integrados ao Telegram.
+                  Criação de aplicações web em React, TypeScript e Node.js com PostgreSQL/Supabase, geração local-first de PDFs e bots integrados ao Telegram.
                 </p>
               </div>
               <div className="p-5 rounded-2xl bg-[#080d16]/80 border border-white/10 hover:border-blue-500/30 transition-colors min-w-0">
@@ -783,7 +572,7 @@ export default function App() {
                   Infraestrutura &amp; Redes
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed text-pretty">
-                  Administração de redes MikroTik RouterOS, servidores Linux, virtualização em Proxmox VE e observabilidade ativa 24/7 com Zabbix 7 e Grafana.
+                  Administração de redes MikroTik RouterOS, servidores Linux, virtualização em Proxmox VE e monitoramento ativo com Zabbix 7 e Grafana.
                 </p>
               </div>
             </div>
@@ -795,7 +584,7 @@ export default function App() {
                 <div className="flex items-center gap-2 mb-3">
                   <Network size={15} aria-hidden="true" className="text-cyan-400" />
                   <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-cyan-300">
-                    Infraestrutura, Redes &amp; Observabilidade
+                    Infraestrutura, Redes &amp; Servidores
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-1.5 sm:gap-2">
@@ -819,12 +608,12 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Domain 2: Full-Stack Engineering */}
+              {/* Domain 2: Análise e Desenvolvimento de Sistemas */}
               <div className="p-4 sm:p-5 rounded-2xl bg-zinc-900/40 border border-blue-500/20 hover:border-blue-500/40 transition-colors">
                 <div className="flex items-center gap-2 mb-3">
                   <Terminal size={15} aria-hidden="true" className="text-blue-400" />
                   <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-blue-300">
-                    Desenvolvimento Full-Stack &amp; Dados
+                    Análise e Desenvolvimento de Sistemas (Full-Stack)
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-1.5 sm:gap-2">
@@ -850,9 +639,40 @@ export default function App() {
             </div>
           </div>
           
-          {/* Right Column: Interactive End-to-End Architecture Console */}
-          <div className="lg:col-span-5 relative w-full min-w-0 mt-4 lg:mt-0">
-            <ArchitectureConsole profileImage={content?.profile_image} />
+          {/* Right Column: Clean Unobstructed Portrait Photo Card */}
+          <div className="lg:col-span-5 relative w-full min-w-0 mt-8 lg:mt-0 px-2 sm:px-0">
+            <div className="relative z-10 mx-auto max-w-sm lg:max-w-none">
+              <div className="aspect-[4/5] rounded-3xl sm:rounded-[3rem] overflow-hidden border border-white/10 bg-zinc-900 group relative flex items-center justify-center shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+                {content?.profile_image ? (
+                  <img 
+                    src={content.profile_image} 
+                    alt="Mateus Procópio" 
+                    width={480}
+                    height={600}
+                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-gradient-to-br from-zinc-900 via-zinc-950 to-[#080d16] text-center select-none">
+                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mb-6 text-cyan-400 font-display font-black text-3xl sm:text-4xl shadow-[0_0_35px_rgba(6,182,212,0.2)]">
+                      MP
+                    </div>
+                    <div className="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 font-mono text-[10px] tracking-widest uppercase mb-2">
+                      Full-Stack &amp; Infra TI
+                    </div>
+                    <h3 className="font-display font-bold text-xl sm:text-2xl text-white tracking-wide uppercase">
+                      Mateus Procópio
+                    </h3>
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity pointer-events-none" aria-hidden="true"></div>
+              </div>
+            </div>
+            
+            {/* Decorative ambient glow behind portrait */}
+            <div className="absolute -top-12 -right-12 w-48 sm:w-64 h-48 sm:h-64 bg-cyan-500/5 blur-[80px] rounded-full -z-10 pointer-events-none" aria-hidden="true"></div>
           </div>
         </div>
       </Section>
@@ -872,7 +692,7 @@ export default function App() {
             </h2>
           </div>
           <p className="text-zinc-400 text-xs sm:text-sm max-w-md font-normal leading-relaxed text-pretty">
-            Base acadêmica em engenharia de software combinada a certificações práticas em redes, virtualização e monitoramento.
+            Formação acadêmica em Análise e Desenvolvimento de Sistemas combinada a certificações práticas em redes, virtualização e monitoramento.
           </p>
         </div>
         

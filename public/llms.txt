@@ -1,4 +1,4 @@
-# Mateus Procópio — Engenheiro Full-Stack & Especialista em Infraestrutura de TI
+# Mateus Procópio — Análise e Desenvolvimento de Sistemas & Infraestrutura de TI
 
 > Website Oficial: https://mateusprocopio.com.br
 > GitHub: https://github.com/procopiooo
@@ -6,20 +6,20 @@
 > Contato: mateus22rodrigues@gmail.com
 
 ## Sobre
-Mateus Procópio Rodrigues da Silva é um desenvolvedor de software e profissional de infraestrutura de TI baseado no Paraná, Brasil. Possui atuação híbrida de alta performance, unindo desenvolvimento de aplicações web modernas à engenharia de redes de missão crítica, telecomunicações e virtualização de servidores.
+Mateus Procópio Rodrigues da Silva é estudante de Análise e Desenvolvimento de Sistemas, desenvolvedor Full-Stack e profissional com atuação em infraestrutura de TI baseado no Paraná, Brasil. Une o desenvolvimento de aplicações web modernas à administração de redes, telecomunicações e virtualização de servidores.
 
 ## Áreas de Domínio & Stack Técnica
 
-### 1. Desenvolvimento Full-Stack & Web
+### 1. Análise e Desenvolvimento de Sistemas (Full-Stack & Web)
 - **Frontend**: React 19, TypeScript, JavaScript moderno (ESNext), Tailwind CSS v4, Motion (Framer Motion), Vite, HTML5 Semântico, Arquitetura de Componentes.
 - **Backend & Banco de Dados**: Node.js, Express, REST APIs, PostgreSQL, Supabase (Autenticação, Armazenamento, Realtime), Modelagem relacional e segurança de dados.
 - **Boas Práticas**: Tipagem estática rigorosa, acessibilidade web (a11y/WCAG), Core Web Vitals, SEO Técnico e arquitetura modular.
 
 ### 2. Infraestrutura, Servidores & Redes de Computadores
-- **Roteamento & Telecom**: MikroTik RouterOS avançado (BGP, OSPF, VLANs, PPPoE, CGNAT, QoS, balanceamento de carga e contingência de links de internet).
-- **Servidores & Linux**: Administração avançada de servidores Linux (Ubuntu Server, Debian), SSH Hardening, automação com scripts Bash, permissões e conformidade.
+- **Roteamento & Telecom**: MikroTik RouterOS (BGP, OSPF, VLANs, PPPoE, CGNAT, QoS, balanceamento de carga e contingência de links de internet).
+- **Servidores & Linux**: Administração de servidores Linux (Ubuntu Server, Debian), SSH Hardening, automação com scripts Bash, permissões e conformidade.
 - **Virtualização & Containers**: Proxmox VE (alta disponibilidade, backups automatizados, virtualização KVM/LXC) e Docker.
-- **Segurança & Redes**: Firewalls avançados, VPNs corporativas (WireGuard, IPsec, OpenVPN), segmentação física e lógica de redes corporativas.
+- **Segurança & Redes**: Firewalls pfSense, VPNs corporativas (WireGuard, IPsec, OpenVPN), segmentação física e lógica de redes corporativas.
 - **Observabilidade**: Zabbix Server, Grafana, SNMP e alertas automatizados de incidentes em tempo real.
 
 ## Projetos em Produção

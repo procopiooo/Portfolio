@@ -7,8 +7,8 @@
   <p><em>Tecnologia que Conecta</em></p>
 
   <p>
-    <strong>Desenvolvedor Full-Stack & Especialista em Infraestrutura de TI</strong><br />
-    Unindo alta performance de software, design moderno e engenharia de redes resiliente.
+    <strong>Análise e Desenvolvimento de Sistemas | Full-Stack &amp; Infraestrutura de TI</strong><br />
+    Unindo desenvolvimento de sistemas web modernos, design funcional e infraestrutura de redes resiliente.
   </p>
 
   <br />
