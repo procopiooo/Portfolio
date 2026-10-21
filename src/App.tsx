@@ -27,7 +27,8 @@ import {
 
 const Section = ({ children, id, className = "", noAnimation = false }: { children: ReactNode, id?: string, className?: string, noAnimation?: boolean }) => {
   const prefersReducedMotion = useReducedMotion();
-  if (noAnimation || prefersReducedMotion) {
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+  if (noAnimation || prefersReducedMotion || isMobile) {
     return (
       <section id={id} className={`py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto w-full box-border overflow-hidden ${className}`}>
         {children}
@@ -241,11 +242,11 @@ export default function App() {
         </div>
 
         {/* Full Centered Navigation (Visible only when at the top of the page) */}
-        <AnimatePresence>
+        <AnimatePresence initial={false}>
           {!scrolled && (
             <motion.div 
               key="main-centered-nav-wrapper"
-              initial={{ opacity: 0, y: -12 }}
+              initial={typeof window !== "undefined" && window.innerWidth < 768 ? false : { opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0, x: 0 }}
               exit={{ 
                 opacity: 0, 
@@ -447,7 +448,7 @@ export default function App() {
             </span>
           </div>
           
-          <h1 className="text-2xl sm:text-4xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight mb-6 md:mb-8 bg-gradient-to-b from-white to-zinc-300 bg-clip-text text-transparent leading-tight md:leading-[1.08] uppercase max-w-5xl mx-auto text-balance px-2 w-full">
+          <h1 className="text-2xl sm:text-4xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight mb-6 md:mb-8 text-white md:bg-gradient-to-b md:from-white md:to-zinc-300 md:bg-clip-text md:text-transparent leading-tight md:leading-[1.08] uppercase max-w-5xl mx-auto text-balance px-2 w-full">
             <span className="block">
               Mateus Procopio Rodrigues da Silva
             </span>

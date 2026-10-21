@@ -9,8 +9,9 @@ const sequence = [
 ];
 
 export function BootSequence({ onComplete }: { onComplete: () => void }) {
+  const isMobileDevice = typeof window !== 'undefined' && window.innerWidth < 768;
   const [step, setStep] = useState(0);
-  const [isDone, setIsDone] = useState(false);
+  const [isDone, setIsDone] = useState(isMobileDevice);
 
   useEffect(() => {
     // On mobile devices or when reduced motion is preferred, complete immediately
@@ -48,6 +49,10 @@ export function BootSequence({ onComplete }: { onComplete: () => void }) {
       };
     }
   }, [step, onComplete]);
+
+  if (isMobileDevice) {
+    return null;
+  }
 
   return (
     <AnimatePresence onExitComplete={onComplete}>

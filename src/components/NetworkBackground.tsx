@@ -6,6 +6,7 @@ export function NetworkBackground() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    if (window.innerWidth < 768) return;
     
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) return;
@@ -142,7 +143,7 @@ export function NetworkBackground() {
   return (
     <canvas 
       ref={canvasRef} 
-      className="absolute top-0 left-0 w-full h-[100vh] z-0 pointer-events-none opacity-40 mix-blend-screen" 
+      className="hidden md:block absolute top-0 left-0 w-full h-[100vh] z-0 pointer-events-none opacity-40 mix-blend-screen" 
     />
   );
 }

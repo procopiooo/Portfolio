@@ -91,3 +91,11 @@
     scroll-behavior: auto;
   }
 }
+
+/* Mobile: Ensure sections open directly without fade-in opacity delay */
+@media (max-width: 767px) {
+  section[id] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
