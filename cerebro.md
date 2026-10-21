@@ -40,9 +40,10 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
    - Quando o usuário rola a página (`scrolled`, `window.scrollY > 80`), o menu superior sai suavemente e entra um **botão compacto flutuante no canto superior esquerdo** (`MP` + ícone hambúrguer/fechar) que abre o menu lateral (*flyout*) deslizando da esquerda.
    - **Botão de Currículo (PDF):** O link para baixar `/curriculo-mateus-procopio.pdf` deve ficar **exclusivamente na seção de Contato (`#contato`)** — não colocar botão de baixar CV no menu superior, no menu lateral flutuante nem no Hero.
 
-3. **Identidade da Logo (Menu vs. Rodapé):**
-   - **No Menu Superior e Botão Flutuante:** Manter a sigla tipográfica `MP` em ciano (`text-cyan-500 font-display font-bold`).
-   - **No Rodapé (`footer`):** Manter a logo oficial completa e sem fundo (`/Logo-sem-fundo.png`) em tamanho grande (`h-16 sm:h-20 md:h-24`), com leve brilho ciano no hover.
+3. **Identidade Visual Oficial Baseada na Logo (`public/Logo.png`):**
+   - **No Menu Superior e Botão Flutuante:** Exibir o monograma vetorial `MP` (`BrandMonogram`) fiel à logo oficial (`M` em Prata Metálico conectado ao `P` em Verde-Petróleo/Teal `#52c4b6` → `#2ca596` → `#156d62`).
+   - **No Hero:** Tipografia bicolor seguindo a logo (`MATEUS` em Branco Platina + `PROCÓPIO` em Verde-Petróleo/Teal `#2ca596`) acompanhada da assinatura divisória `─── TECNOLOGIA QUE CONECTA ───`.
+   - **No Rodapé (`footer`):** Exibir a logo oficial (`/Logo.png`) integrada ao fundo Carbono Matte (`#0b0d0d`).
 
 4. **Projetos com Efeito de Empilhamento no Scroll (`Sticky Stacking Cards`):**
    - Em `src/components/ProjectCarousel.tsx`, os cards de projetos utilizam `position: sticky` com offset incremental (`calc(var(--stack-top) + index * var(--stack-step))`).
@@ -81,15 +82,15 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
 
 ---
 
-## 4. Paleta de Cores e Tipografia
+## 4. Paleta de Cores e Tipografia (Extraída de `public/Logo.png`)
 
-- **Fundo Principal:** `#050505` com textura `.technical-grid` sutil.
-- **Superfícies e Cards:** `#080d16` / `zinc-900/40` com bordas `border-white/10` e `border-cyan-500/25`.
-- **Destaques Primários:** Ciano (`#06b6d4` / `cyan-400`) e Azul (`#3b82f6` / `blue-400`).
-- **Indicador de Status Online:** Verde Esmeralda (`#10b981` / `emerald-400`).
+- **Fundo Principal (Carbono Matte):** `#0b0d0d` com textura `.technical-grid` sutil em Verde-Petróleo e Prata.
+- **Superfícies e Cards:** `#111515` / `#0e1111` com bordas `border-white/10` e `border-[#2ca596]/30`.
+- **Destaques Primários (Teal / Verde-Petróleo da letra `P` e `PROCÓPIO`):** `#52c4b6` (Teal Claro), `#2ca596` (Teal Principal) e `#156d62` (Teal Profundo).
+- **Destaques Secundários (Prata Metálico / Branco Platina da letra `M` e `MATEUS`):** `#f4f7f6` (Branco Platina) e `#c9d1d0` (Prata Escovado).
 - **Fontes:**
-  - `--font-display`: `"Chakra Petch"` (Títulos principais, marca `MP`)
-  - `--font-sans`: `"Inter"` (Textos corridos, leitura limpa)
+  - `--font-display`: `"Chakra Petch"` (Títulos principais e cabeçalhos)
+  - `--font-sans`: `"Inter"` (Textos corridos, leitura limpa e assinatura `"TECNOLOGIA QUE CONECTA"`)
   - `--font-mono`: `"JetBrains Mono"` (Tags técnicas, contadores `CASE 01`, metadados)
 
 ---

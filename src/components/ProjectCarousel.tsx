@@ -89,94 +89,94 @@ function getProjectTheme(project: Project, index: number): ThemeConfig {
 
   if (title.includes('unique') || category.includes('empresarial')) {
     return {
-      badgeBg: 'bg-cyan-500/10',
-      badgeBorder: 'border-cyan-500/30',
-      badgeText: 'text-cyan-300',
-      glowColor: 'rgba(6, 182, 212, 0.25)',
-      borderAccent: 'border-cyan-500/30',
-      hoverBorderAccent: 'hover:border-cyan-400/60',
-      headerBg: 'bg-[#09151e]',
-      solidBg: 'bg-[#080d14]',
-      gradientBackground: 'from-cyan-950/40 via-[#080d14] to-[#05080c]',
-      accentBtn: 'bg-gradient-to-r from-cyan-500 to-emerald-400',
-      accentBtnHover: 'hover:shadow-[0_0_30px_rgba(6,182,212,0.4)]',
+      badgeBg: 'bg-[#2ca596]/15',
+      badgeBorder: 'border-[#2ca596]/35',
+      badgeText: 'text-[#52c4b6]',
+      glowColor: 'rgba(44, 165, 150, 0.25)',
+      borderAccent: 'border-[#2ca596]/35',
+      hoverBorderAccent: 'hover:border-[#52c4b6]/60',
+      headerBg: 'bg-[#0e1716]',
+      solidBg: 'bg-[#0c1211]',
+      gradientBackground: 'from-[#156d62]/30 via-[#0c1211] to-[#080b0b]',
+      accentBtn: 'bg-gradient-to-r from-[#177a6e] via-[#2ca596] to-[#52c4b6]',
+      accentBtnHover: 'hover:shadow-[0_0_30px_rgba(44,165,150,0.4)]',
       accentBtnText: 'text-zinc-950 font-bold',
-      dotColor: 'bg-cyan-400',
-      lightGlow: 'bg-cyan-500/10'
+      dotColor: 'bg-[#52c4b6]',
+      lightGlow: 'bg-[#2ca596]/10'
     };
   }
 
   if (title.includes('gestão') || title.includes('gestao') || category.includes('gestão') || category.includes('gestao')) {
     return {
-      badgeBg: 'bg-indigo-500/10',
-      badgeBorder: 'border-indigo-500/30',
-      badgeText: 'text-indigo-300',
-      glowColor: 'rgba(99, 102, 241, 0.25)',
-      borderAccent: 'border-indigo-500/30',
-      hoverBorderAccent: 'hover:border-indigo-400/60',
-      headerBg: 'bg-[#0e1224]',
-      solidBg: 'bg-[#090b16]',
-      gradientBackground: 'from-indigo-950/40 via-[#090b16] to-[#05060d]',
-      accentBtn: 'bg-gradient-to-r from-indigo-500 to-blue-500',
-      accentBtnHover: 'hover:shadow-[0_0_30px_rgba(99,102,241,0.4)]',
-      accentBtnText: 'text-white font-bold',
-      dotColor: 'bg-indigo-400',
-      lightGlow: 'bg-indigo-500/10'
+      badgeBg: 'bg-zinc-200/10',
+      badgeBorder: 'border-zinc-300/30',
+      badgeText: 'text-zinc-200',
+      glowColor: 'rgba(201, 209, 208, 0.2)',
+      borderAccent: 'border-zinc-300/25',
+      hoverBorderAccent: 'hover:border-[#52c4b6]/50',
+      headerBg: 'bg-[#131717]',
+      solidBg: 'bg-[#0e1111]',
+      gradientBackground: 'from-zinc-800/35 via-[#0e1111] to-[#080a0a]',
+      accentBtn: 'bg-gradient-to-r from-zinc-200 via-zinc-100 to-[#52c4b6]',
+      accentBtnHover: 'hover:shadow-[0_0_30px_rgba(201,209,208,0.3)]',
+      accentBtnText: 'text-zinc-950 font-bold',
+      dotColor: 'bg-zinc-200',
+      lightGlow: 'bg-zinc-300/10'
     };
   }
 
   if (title.includes('orçamento') || title.includes('orcamento') || category.includes('web')) {
     return {
-      badgeBg: 'bg-amber-500/10',
-      badgeBorder: 'border-amber-500/30',
-      badgeText: 'text-amber-300',
-      glowColor: 'rgba(245, 158, 11, 0.25)',
-      borderAccent: 'border-amber-500/30',
-      hoverBorderAccent: 'hover:border-amber-400/60',
-      headerBg: 'bg-[#1b150a]',
-      solidBg: 'bg-[#120e06]',
-      gradientBackground: 'from-amber-950/40 via-[#120e06] to-[#080603]',
-      accentBtn: 'bg-gradient-to-r from-amber-500 to-yellow-400',
-      accentBtnHover: 'hover:shadow-[0_0_30px_rgba(245,158,11,0.4)]',
+      badgeBg: 'bg-[#2ca596]/15',
+      badgeBorder: 'border-[#2ca596]/35',
+      badgeText: 'text-[#52c4b6]',
+      glowColor: 'rgba(44, 165, 150, 0.25)',
+      borderAccent: 'border-[#2ca596]/30',
+      hoverBorderAccent: 'hover:border-[#52c4b6]/60',
+      headerBg: 'bg-[#101918]',
+      solidBg: 'bg-[#0b1110]',
+      gradientBackground: 'from-teal-950/40 via-[#0b1110] to-[#070a0a]',
+      accentBtn: 'bg-gradient-to-r from-[#2ca596] to-[#52c4b6]',
+      accentBtnHover: 'hover:shadow-[0_0_30px_rgba(44,165,150,0.4)]',
       accentBtnText: 'text-zinc-950 font-bold',
-      dotColor: 'bg-amber-400',
-      lightGlow: 'bg-amber-500/10'
+      dotColor: 'bg-[#2ca596]',
+      lightGlow: 'bg-[#2ca596]/10'
     };
   }
 
   // Cyclic fallback
   const themes = [
     {
-      badgeBg: 'bg-cyan-500/10',
-      badgeBorder: 'border-cyan-500/30',
-      badgeText: 'text-cyan-300',
-      glowColor: 'rgba(6, 182, 212, 0.25)',
-      borderAccent: 'border-cyan-500/30',
-      hoverBorderAccent: 'hover:border-cyan-400/60',
-      headerBg: 'bg-[#09151e]',
-      solidBg: 'bg-[#080d14]',
-      gradientBackground: 'from-cyan-950/40 via-[#080d14] to-[#05080c]',
-      accentBtn: 'bg-gradient-to-r from-cyan-500 to-blue-500',
-      accentBtnHover: 'hover:shadow-[0_0_30px_rgba(6,182,212,0.4)]',
+      badgeBg: 'bg-[#2ca596]/15',
+      badgeBorder: 'border-[#2ca596]/35',
+      badgeText: 'text-[#52c4b6]',
+      glowColor: 'rgba(44, 165, 150, 0.25)',
+      borderAccent: 'border-[#2ca596]/35',
+      hoverBorderAccent: 'hover:border-[#52c4b6]/60',
+      headerBg: 'bg-[#0e1716]',
+      solidBg: 'bg-[#0c1211]',
+      gradientBackground: 'from-[#156d62]/30 via-[#0c1211] to-[#080b0b]',
+      accentBtn: 'bg-gradient-to-r from-[#177a6e] via-[#2ca596] to-[#52c4b6]',
+      accentBtnHover: 'hover:shadow-[0_0_30px_rgba(44,165,150,0.4)]',
       accentBtnText: 'text-zinc-950 font-bold',
-      dotColor: 'bg-cyan-400',
-      lightGlow: 'bg-cyan-500/10'
+      dotColor: 'bg-[#52c4b6]',
+      lightGlow: 'bg-[#2ca596]/10'
     },
     {
-      badgeBg: 'bg-purple-500/10',
-      badgeBorder: 'border-purple-500/30',
-      badgeText: 'text-purple-300',
-      glowColor: 'rgba(168, 85, 247, 0.25)',
-      borderAccent: 'border-purple-500/30',
-      hoverBorderAccent: 'hover:border-purple-400/60',
-      headerBg: 'bg-[#180e22]',
-      solidBg: 'bg-[#11091a]',
-      gradientBackground: 'from-purple-950/40 via-[#11091a] to-[#08040d]',
-      accentBtn: 'bg-gradient-to-r from-purple-500 to-pink-500',
-      accentBtnHover: 'hover:shadow-[0_0_30px_rgba(168,85,247,0.4)]',
-      accentBtnText: 'text-white font-bold',
-      dotColor: 'bg-purple-400',
-      lightGlow: 'bg-purple-500/10'
+      badgeBg: 'bg-zinc-200/10',
+      badgeBorder: 'border-zinc-300/30',
+      badgeText: 'text-zinc-200',
+      glowColor: 'rgba(201, 209, 208, 0.2)',
+      borderAccent: 'border-zinc-300/25',
+      hoverBorderAccent: 'hover:border-[#52c4b6]/50',
+      headerBg: 'bg-[#131717]',
+      solidBg: 'bg-[#0e1111]',
+      gradientBackground: 'from-zinc-800/35 via-[#0e1111] to-[#080a0a]',
+      accentBtn: 'bg-gradient-to-r from-zinc-200 via-zinc-100 to-[#52c4b6]',
+      accentBtnHover: 'hover:shadow-[0_0_30px_rgba(201,209,208,0.3)]',
+      accentBtnText: 'text-zinc-950 font-bold',
+      dotColor: 'bg-zinc-200',
+      lightGlow: 'bg-zinc-300/10'
     }
   ];
 
@@ -678,12 +678,12 @@ export function ProjectCarousel() {
               {/* Modal Body: Description & Details */}
               <div className="w-full p-6 sm:p-10 flex flex-col overflow-y-auto">
                 <div className="flex items-center justify-between gap-3 mb-4">
-                  <span className="inline-block px-3 py-1 bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono font-bold uppercase tracking-widest rounded-full">
+                  <span className="inline-block px-3 py-1 bg-[#2ca596]/15 border border-[#2ca596]/30 text-[#52c4b6] text-xs font-mono font-bold uppercase tracking-widest rounded-full">
                     {selectedProject.category}
                   </span>
                   {selectedProject.link && (
-                    <span className="text-emerald-400 font-mono text-xs flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="text-[#52c4b6] font-mono text-xs flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-[#2ca596] animate-pulse" />
                       Disponível em Produção
                     </span>
                   )}
@@ -693,7 +693,7 @@ export function ProjectCarousel() {
                   {selectedProject.title}
                 </h3>
 
-                <div className="prose prose-invert prose-cyan max-w-none text-zinc-300 text-sm sm:text-base font-normal leading-relaxed mb-8 flex-1 text-pretty">
+                <div className="prose prose-invert max-w-none text-zinc-300 text-sm sm:text-base font-normal leading-relaxed mb-8 flex-1 text-pretty">
                   <Markdown>{selectedProject.description}</Markdown>
                 </div>
 
@@ -714,7 +714,7 @@ export function ProjectCarousel() {
                       href={selectedProject.link} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="w-full py-3.5 sm:py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-bold rounded-xl flex items-center justify-center gap-2 transition-[box-shadow,filter] hover:shadow-[0_0_30px_rgba(6,182,212,0.4)]"
+                      className="w-full py-3.5 sm:py-4 bg-gradient-to-r from-[#177a6e] via-[#2ca596] to-[#52c4b6] text-zinc-950 font-bold rounded-xl flex items-center justify-center gap-2 transition-[box-shadow,filter] hover:shadow-[0_0_30px_rgba(44,165,150,0.4)]"
                     >
                       <span>Acessar Aplicação Online</span>
                       <ExternalLink size={18} aria-hidden="true" />

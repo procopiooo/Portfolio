@@ -19,10 +19,10 @@ export function NetworkBackground() {
     let mouse = { x: -1000, y: -1000 };
 
     const colors = [
-      'rgba(6, 182, 212, ',   // Cyan
-      'rgba(56, 189, 248, ',  // Sky Blue
-      'rgba(59, 130, 246, ',  // Cobalt Blue
-      'rgba(16, 185, 129, ',  // Emerald Telemetry
+      'rgba(44, 165, 150, ',  // Brand Teal (#2ca596)
+      'rgba(82, 196, 182, ',  // Light Mint-Teal (#52c4b6)
+      'rgba(21, 109, 98, ',   // Deep Petrol Teal (#156d62)
+      'rgba(212, 220, 219, ', // Metallic Silver (#d4dcdb)
     ];
 
     const resize = () => {

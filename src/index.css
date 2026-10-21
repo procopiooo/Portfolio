@@ -6,6 +6,18 @@
   --font-display: "Chakra Petch", sans-serif;
 }
 
+:root {
+  --brand-bg: #0b0d0d;
+  --brand-surface: #111515;
+  --brand-surface-elevated: #161b1b;
+  --brand-silver-bright: #f4f7f6;
+  --brand-silver: #c9d1d0;
+  --brand-silver-muted: #8e9896;
+  --brand-teal-light: #52c4b6;
+  --brand-teal: #2ca596;
+  --brand-teal-deep: #156d62;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -13,8 +25,8 @@
   }
   
   body {
-    background-color: #050505;
-    color: #f4f4f5;
+    background-color: var(--brand-bg);
+    color: var(--brand-silver-bright);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -25,9 +37,9 @@
     scroll-margin-top: 5.5rem;
   }
 
-  /* Accessibility: Focus visible outline for keyboard navigation */
+  /* Accessibility: Focus visible outline matching Logo Teal (#2ca596) */
   :focus-visible {
-    outline: 2px solid #06b6d4;
+    outline: 2px solid #2ca596;
     outline-offset: 3px;
   }
 }
@@ -35,54 +47,79 @@
 .technical-grid {
   background-size: 36px 36px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    linear-gradient(to right, rgba(44, 165, 150, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 209, 208, 0.02) 1px, transparent 1px);
+}
+
+/* Signature horizontal rule from Logo.png ("— TECNOLOGIA QUE CONECTA —") */
+.brand-hairline-left {
+  background: linear-gradient(90deg, transparent 0%, rgba(44, 165, 150, 0.35) 40%, #2ca596 100%);
+}
+
+.brand-hairline-right {
+  background: linear-gradient(90deg, #2ca596 0%, rgba(44, 165, 150, 0.35) 60%, transparent 100%);
+}
+
+/* Metallic Silver text effect ("MATEUS" / "M" in Logo.png) */
+.text-brand-silver {
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8e7 55%, #b5bfbe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Teal-Emerald metallic text effect ("PROCÓPIO" / "P" in Logo.png) */
+.text-brand-teal {
+  background: linear-gradient(135deg, #52c4b6 0%, #2ca596 55%, #1b8578 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .glass {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(17, 21, 21, 0.72);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(201, 209, 208, 0.1);
 }
 
 .glass-card {
-  background-color: rgba(9, 9, 11, 0.6);
+  background-color: rgba(17, 21, 21, 0.75);
   backdrop-filter: blur(40px);
   -webkit-backdrop-filter: blur(40px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(201, 209, 208, 0.08);
   transition: border-color 300ms ease;
 }
 
 .glass-card:hover {
-  border-color: rgba(6, 182, 212, 0.3);
+  border-color: rgba(44, 165, 150, 0.38);
 }
 
 .glow-brand {
-  box-shadow: 0 0 35px -5px rgba(6, 182, 212, 0.25), 0 0 25px -10px rgba(59, 130, 246, 0.2);
+  box-shadow: 0 0 35px -5px rgba(44, 165, 150, 0.3), 0 0 25px -10px rgba(21, 109, 98, 0.25);
 }
 
 .glow-brand-lg {
-  box-shadow: 0 0 60px -10px rgba(6, 182, 212, 0.35), 0 0 45px -15px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 0 60px -10px rgba(44, 165, 150, 0.4), 0 0 45px -15px rgba(21, 109, 98, 0.35);
 }
 
-/* Custom scrollbar for a more modern look */
+/* Custom scrollbar aligned with Matte Carbon + Teal */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background-color: transparent;
+  background-color: #0b0d0d;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #27272a;
+  background-color: #1f2928;
   border-radius: 9999px;
   transition: background-color 150ms ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #3f3f46;
+  background-color: #2ca596;
 }
 
 /* Accessibility: Respect user reduced motion preference */
