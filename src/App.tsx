@@ -49,53 +49,8 @@ const Section = ({ children, id, className = "", noAnimation = false }: { childr
   );
 };
 
-/* Vector recreation of the official MP Monogram from public/Logo.png (Metallic Silver M -> Teal-Emerald P) */
-const BrandMonogram = ({ className = "w-8 h-6" }: { className?: string }) => (
-  <svg
-    viewBox="0 0 120 76"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-hidden="true"
-  >
-    <defs>
-      <linearGradient id="mpSilverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#FFFFFF" />
-        <stop offset="55%" stopColor="#DDE3E2" />
-        <stop offset="100%" stopColor="#AEB8B6" />
-      </linearGradient>
-      <linearGradient id="mpBridgeGrad" x1="15%" y1="85%" x2="95%" y2="15%">
-        <stop offset="0%" stopColor="#D4DCDB" />
-        <stop offset="45%" stopColor="#52C4B6" />
-        <stop offset="100%" stopColor="#2CA596" />
-      </linearGradient>
-      <linearGradient id="mpTealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#52C4B6" />
-        <stop offset="50%" stopColor="#2CA596" />
-        <stop offset="100%" stopColor="#156D62" />
-      </linearGradient>
-    </defs>
-    {/* Left stem and descending stroke of M (Metallic Silver) */}
-    <path
-      d="M 8 68 L 8 8 L 54 54 L 46 62 L 19 35 L 19 68 Z"
-      fill="url(#mpSilverGrad)"
-    />
-    {/* Ascending diagonal of M into horizontal bar of P (Silver-to-Teal transition) */}
-    <path
-      d="M 49 47 L 72 22 L 96 22 C 107 22 114 29 114 38 C 114 47 107 54 96 54 L 71 54 L 71 68 L 60 68 L 60 47 L 64 43 L 95 43 C 100 43 103 41 103 38 C 103 35 100 33 95 33 L 76 33 L 57 54 Z"
-      fill="url(#mpBridgeGrad)"
-    />
-    {/* P loop & vertical stem overlay (Teal-Emerald) */}
-    <path
-      d="M 72 22 L 96 22 C 107 22 114 29 114 38 C 114 47 107 54 96 54 L 71 54 L 71 68 L 60 68 L 60 47 L 64 43 L 95 43 C 100 43 103 41 103 38 C 103 35 100 33 95 33 L 76 33 Z"
-      fill="url(#mpTealGrad)"
-      opacity="0.9"
-    />
-  </svg>
-);
-
 const PixelDevTag = () => (
-  <div className="flex items-center ml-1 gap-1.5">
+  <div className="flex items-center gap-1.5">
     <div className="px-2 py-0.5 rounded-md bg-[#2ca596]/15 border border-[#2ca596]/35 flex items-center">
       <span className="text-[9px] font-bold text-[#52c4b6] tracking-widest uppercase">
         .DEV
@@ -303,21 +258,10 @@ export default function App() {
             >
               <nav className="pointer-events-auto w-full max-w-5xl" aria-label="Navegação principal">
                 <div className="rounded-2xl md:rounded-full px-3.5 sm:px-4 md:px-6 py-2 sm:py-3 flex items-center justify-between border bg-[#0e1111]/90 md:bg-[#0e1111]/75 backdrop-blur-xl border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.6)] md:shadow-none transition-colors duration-300">
-                  <div className="flex items-center gap-2 shrink-0">
-                    <motion.button 
-                      type="button"
-                      onClick={(e) => handleNavClick(e, "hero")}
-                      whileHover={{ scale: 1.05 }}
-                      aria-label="Ir para o início"
-                      className="flex items-center gap-1.5 cursor-pointer py-0.5"
-                    >
-                      <BrandMonogram className="w-8 h-5 sm:w-9 sm:h-6" />
-                    </motion.button>
-                    <div className="hidden md:block">
-                      <PixelDevTag />
-                    </div>
+                  <div className="hidden md:flex items-center shrink-0">
+                    <PixelDevTag />
                   </div>
-                  <div className="flex flex-1 md:flex-none justify-end gap-1 sm:gap-2 md:gap-4 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                  <div className="flex flex-1 md:flex-none justify-between md:justify-end gap-1 sm:gap-2 md:gap-4 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                     {navItems.map((item) => (
                       <button 
                         type="button"
@@ -359,7 +303,7 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* Floating Left Menu Button (Appears smoothly when scrolling down) */}
+        {/* Floating Left Menu Button (Mobile only when scrolling down) */}
         <AnimatePresence>
           {scrolled && (
             <motion.div
@@ -373,23 +317,20 @@ export default function App() {
                 damping: 26,
                 delay: 0.05
               }}
-              className="fixed left-4 sm:left-6 top-4 md:top-6 z-50 flex items-center"
+              className="fixed left-4 sm:left-6 top-4 z-50 flex md:hidden items-center"
             >
               <button
                 type="button"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
                 aria-expanded={isMenuOpen}
-                className={`group flex items-center gap-2 p-2 sm:p-2.5 rounded-2xl border transition-[background-color,border-color,color,box-shadow] duration-300 backdrop-blur-2xl select-none cursor-pointer ${
+                className={`group flex items-center justify-center p-2.5 rounded-2xl border transition-[background-color,border-color,color,box-shadow] duration-300 backdrop-blur-2xl select-none cursor-pointer ${
                   isMenuOpen
                     ? "bg-[#111918]/95 border-[#52c4b6] text-[#52c4b6] shadow-[0_0_25px_rgba(44,165,150,0.4)]"
                     : "bg-[#111515]/90 hover:bg-[#141a1a]/95 border-[#2ca596]/35 hover:border-[#52c4b6]/60 text-zinc-200 hover:text-white shadow-[0_8px_30px_rgba(0,0,0,0.75),0_0_20px_rgba(44,165,150,0.15)]"
                 }`}
               >
-                <div className="px-1.5 py-1 rounded-lg bg-[#2ca596]/10 border border-[#2ca596]/30 flex items-center justify-center group-hover:border-[#52c4b6] transition-colors">
-                  <BrandMonogram className="w-6 h-4" />
-                </div>
-                <div className="flex items-center justify-center pr-1 text-[#52c4b6]">
+                <div className="flex items-center justify-center text-[#52c4b6]">
                   <AnimatePresence mode="wait" initial={false}>
                     {isMenuOpen ? (
                       <motion.div
@@ -420,7 +361,7 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* Floating Flyout Navigation Menu */}
+        {/* Floating Flyout Navigation Menu (Mobile only) */}
         <AnimatePresence>
           {scrolled && isMenuOpen && (
             <>
@@ -431,7 +372,7 @@ export default function App() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
                 onClick={() => setIsMenuOpen(false)}
-                className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
+                className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden"
               />
 
               <motion.div
@@ -439,7 +380,7 @@ export default function App() {
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: -70, scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 350, damping: 28 }}
-                className="fixed left-4 sm:left-6 top-16 md:top-20 z-50 w-[240px] sm:w-64 p-3 rounded-2xl sm:rounded-3xl bg-[#111515]/95 border border-[#2ca596]/35 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(44,165,150,0.22)] flex flex-col gap-2"
+                className="fixed left-4 sm:left-6 top-16 z-50 w-[240px] sm:w-64 p-3 rounded-2xl sm:rounded-3xl bg-[#111515]/95 border border-[#2ca596]/35 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(44,165,150,0.22)] flex md:hidden flex-col gap-2"
               >
                 <div className="flex flex-col gap-1">
                   {navItems.map((item) => (
@@ -696,8 +637,8 @@ export default function App() {
                   />
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-gradient-to-br from-[#141919] via-[#0e1111] to-[#0b0d0d] text-center select-none">
-                    <div className="w-28 h-24 rounded-3xl bg-[#2ca596]/10 border border-[#2ca596]/30 flex items-center justify-center mb-6 shadow-[0_0_35px_rgba(44,165,150,0.2)]">
-                      <BrandMonogram className="w-16 h-11" />
+                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-[#2ca596]/10 border border-[#2ca596]/30 flex items-center justify-center mb-6 text-[#52c4b6] font-display font-black text-3xl sm:text-4xl shadow-[0_0_35px_rgba(44,165,150,0.2)]">
+                      MP
                     </div>
                     <div className="px-3 py-1 rounded-full bg-[#2ca596]/15 border border-[#2ca596]/30 text-[#52c4b6] font-mono text-[10px] tracking-widest uppercase mb-2">
                       .DEV &amp; ADS
@@ -928,13 +869,13 @@ export default function App() {
             aria-label="Mateus Procópio - Início"
           >
             <img 
-              src="/Logo.png" 
+              src="/Logo-sem-fundo.png" 
               alt="Mateus Procópio - Tecnologia que Conecta" 
               width={240}
               height={96}
               loading="lazy"
               decoding="async"
-              className="h-20 sm:h-24 md:h-28 w-auto object-contain rounded-2xl select-none drop-shadow-[0_0_25px_rgba(44,165,150,0.22)] group-hover:drop-shadow-[0_0_35px_rgba(82,196,182,0.45)] transition-[filter] duration-300" 
+              className="h-16 sm:h-20 md:h-24 w-auto object-contain select-none drop-shadow-[0_0_20px_rgba(44,165,150,0.25)] group-hover:drop-shadow-[0_0_30px_rgba(82,196,182,0.5)] transition-[filter] duration-300" 
             />
           </motion.a>
           <p className="text-zinc-500 text-[10px] sm:text-xs md:text-sm font-light uppercase tracking-wider px-2 break-words">

@@ -35,15 +35,15 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
    - Na coluna direita (`lg:col-span-5`) da seção `#sobre`, deve ficar **exclusivamente o card retrato (`aspect-[4/5]`) com a foto do Mateus** carregada do Supabase (`content?.profile_image`).
    - **Proibido** colocar painéis interativos, textos ou caixas flutuantes em cima da foto.
 
-2. **Menu Superior Centralizado → Botão Flutuante na Esquerda ao Rolar (e Posição do Currículo):**
-   - Quando a página está no topo (`!scrolled`), o menu fica centralizado em formato pill exibindo a sigla `MP` + tags `.DEV` `ADS`, links das seções e botão `AGENDAR CONVERSA`.
-   - Quando o usuário rola a página (`scrolled`, `window.scrollY > 80`), o menu superior sai suavemente e entra um **botão compacto flutuante no canto superior esquerdo** (`MP` + ícone hambúrguer/fechar) que abre o menu lateral (*flyout*) deslizando da esquerda.
+2. **Menu Superior Centralizado (Sem Logo no Menu e Sem Menu Flutuante no Desktop ao Rolar):**
+   - Quando a página está no topo (`!scrolled`), o menu fica centralizado em formato pill exibindo apenas as tags `.DEV` `ADS` (sem logo no menu), links das seções e botão `AGENDAR CONVERSA`.
+   - No computador (`>= 768px`), ao rolar a página para baixo (`scrolled`), o menu sai da tela e **não aparece menu flutuante lateral** (`md:hidden`). O botão flutuante de menu ao rolar fica disponível apenas no celular.
    - **Botão de Currículo (PDF):** O link para baixar `/curriculo-mateus-procopio.pdf` deve ficar **exclusivamente na seção de Contato (`#contato`)** — não colocar botão de baixar CV no menu superior, no menu lateral flutuante nem no Hero.
 
-3. **Identidade Visual Oficial Baseada na Logo (`public/Logo.png`):**
-   - **No Menu Superior e Botão Flutuante:** Exibir o monograma vetorial `MP` (`BrandMonogram`) fiel à logo oficial (`M` em Prata Metálico conectado ao `P` em Verde-Petróleo/Teal `#52c4b6` → `#2ca596` → `#156d62`).
+3. **Identidade Visual Oficial Baseada na Logo (`public/Logo.png` e `public/Logo-sem-fundo.png`):**
+   - **No Menu:** Sem logo (apenas as tags `.DEV` `ADS` e links).
    - **No Hero:** Tipografia bicolor seguindo a logo (`MATEUS` em Branco Platina + `PROCÓPIO` em Verde-Petróleo/Teal `#2ca596`) acompanhada da assinatura divisória `─── TECNOLOGIA QUE CONECTA ───`.
-   - **No Rodapé (`footer`):** Exibir a logo oficial (`/Logo.png`) integrada ao fundo Carbono Matte (`#0b0d0d`).
+   - **No Rodapé (`footer`):** Exibir a logo sem o fundo preto (`/Logo-sem-fundo.png`) em destaque (`h-16 sm:h-20 md:h-24`).
 
 4. **Projetos com Efeito de Empilhamento no Scroll (`Sticky Stacking Cards`):**
    - Em `src/components/ProjectCarousel.tsx`, os cards de projetos utilizam `position: sticky` com offset incremental (`calc(var(--stack-top) + index * var(--stack-step))`).
