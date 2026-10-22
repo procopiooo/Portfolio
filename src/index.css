@@ -7,9 +7,9 @@
 }
 
 :root {
-  --brand-bg: #0b0d0d;
-  --brand-surface: #111515;
-  --brand-surface-elevated: #161b1b;
+  --brand-bg: #080b11;
+  --brand-surface: #0d1118;
+  --brand-surface-elevated: #121822;
   --brand-silver-bright: #f4f7f6;
   --brand-silver: #c9d1d0;
   --brand-silver-muted: #8e9896;
@@ -44,76 +44,17 @@
   }
 }
 
-.technical-grid {
-  background-size: 36px 36px;
-  background-image: 
-    linear-gradient(to right, rgba(44, 165, 150, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(201, 209, 208, 0.02) 1px, transparent 1px);
-}
-
-/* Signature horizontal rule from Logo.png ("— TECNOLOGIA QUE CONECTA —") */
-.brand-hairline-left {
-  background: linear-gradient(90deg, transparent 0%, rgba(44, 165, 150, 0.35) 40%, #2ca596 100%);
-}
-
-.brand-hairline-right {
-  background: linear-gradient(90deg, #2ca596 0%, rgba(44, 165, 150, 0.35) 60%, transparent 100%);
-}
-
-/* Metallic Silver text effect ("MATEUS" / "M" in Logo.png) */
-.text-brand-silver {
-  background: linear-gradient(180deg, #ffffff 0%, #e2e8e7 55%, #b5bfbe 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Teal-Emerald metallic text effect ("PROCÓPIO" / "P" in Logo.png) */
-.text-brand-teal {
-  background: linear-gradient(135deg, #52c4b6 0%, #2ca596 55%, #1b8578 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.glass {
-  background-color: rgba(17, 21, 21, 0.72);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(201, 209, 208, 0.1);
-}
-
-.glass-card {
-  background-color: rgba(17, 21, 21, 0.75);
-  backdrop-filter: blur(40px);
-  -webkit-backdrop-filter: blur(40px);
-  border: 1px solid rgba(201, 209, 208, 0.08);
-  transition: border-color 300ms ease;
-}
-
-.glass-card:hover {
-  border-color: rgba(44, 165, 150, 0.38);
-}
-
-.glow-brand {
-  box-shadow: 0 0 35px -5px rgba(44, 165, 150, 0.3), 0 0 25px -10px rgba(21, 109, 98, 0.25);
-}
-
-.glow-brand-lg {
-  box-shadow: 0 0 60px -10px rgba(44, 165, 150, 0.4), 0 0 45px -15px rgba(21, 109, 98, 0.35);
-}
-
-/* Custom scrollbar aligned with Matte Carbon + Teal */
+/* Custom scrollbar aligned with Slate-Carbon + Brand Teal */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background-color: #0b0d0d;
+  background-color: #080b11;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #1f2928;
+  background-color: #1a222d;
   border-radius: 9999px;
   transition: background-color 150ms ease;
 }
@@ -126,13 +67,5 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-}
-
-/* Mobile: Ensure sections open directly without fade-in opacity delay */
-@media (max-width: 767px) {
-  section[id] {
-    opacity: 1 !important;
-    transform: none !important;
   }
 }

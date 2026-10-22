@@ -35,14 +35,16 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
    - Na coluna direita (`lg:col-span-5`) da seção `#sobre`, deve ficar **exclusivamente o card retrato (`aspect-[4/5]`) com a foto do Mateus** carregada do Supabase (`content?.profile_image`).
    - **Proibido** colocar painéis interativos, textos ou caixas flutuantes em cima da foto.
 
-2. **Menu Superior Centralizado (Sem Logo no Menu e Sem Menu Flutuante no Desktop ao Rolar):**
-   - Quando a página está no topo (`!scrolled`), o menu fica centralizado em formato pill exibindo apenas as tags `.DEV` `ADS` (sem logo no menu), links das seções e botão `AGENDAR CONVERSA`.
-   - No computador (`>= 768px`), ao rolar a página para baixo (`scrolled`), o menu sai da tela e **não aparece menu flutuante lateral** (`md:hidden`). O botão flutuante de menu ao rolar fica disponível apenas no celular.
-   - **Botão de Currículo (PDF):** O link para baixar `/curriculo-mateus-procopio.pdf` deve ficar **exclusivamente na seção de Contato (`#contato`)** — não colocar botão de baixar CV no menu superior, no menu lateral flutuante nem no Hero.
+2. **Cabeçalho Fixo e Hero Minimalista de Alto Contraste:**
+   - No topo à esquerda, o nome `"Mateus Procópio"` permanece fixo durante o scroll e possui animação 3D ao passar o mouse (`rotateX(360deg)` em `300ms`).
+   - No topo ao centro (Desktop), os links das seções (`Sobre`, `Formação`, `Projetos`, `Contato`) desaparecem suavemente ao rolar para baixo (`scrolled`).
+   - No topo à direita, o botão pílula `"Meu WhatsApp"` permanece fixo durante o scroll com indicador verde-petróleo (`#2ca596`).
+   - No centro do Hero: tag `"Olá, eu sou Mateus Procópio"` (sem emoji), H1 em duas linhas (`desenvolvedor full-stack` preenchido em branco platina + `& sistemas web` vazado com stroke), subtítulo curto, botão CTA sólido `"Veja meus trabalhos"`, foto P&B enquadrada no canto inferior direito e rodapé discreto `"Tecnologia que Conecta • Goioerê, PR"`.
+   - **Botão de Currículo (PDF):** O link para baixar `/curriculo-mateus-procopio.pdf` deve ficar **exclusivamente na seção de Contato (`#contato`)**.
 
-3. **Identidade Visual Oficial Baseada na Logo (`public/Logo.png` e `public/Logo-sem-fundo.png`):**
-   - **No Menu:** Sem logo (apenas as tags `.DEV` `ADS` e links).
-   - **No Hero:** Tipografia bicolor seguindo a logo (`MATEUS` em Branco Platina + `PROCÓPIO` em Verde-Petróleo/Teal `#2ca596`) acompanhada da assinatura divisória `─── TECNOLOGIA QUE CONECTA ───`.
+3. **Identidade Visual Editorial (Sem Vícios de IA — `frontend-design` + `Logo.png`):**
+   - Paleta unificada em Grafite/Azul-Marinho Profundo (`#080b11`), superfícies arquitetônicas (`#0b0f18` / `#0c1018`), Branco Platina (`#f4f7f6`) e Verde-Petróleo da marca (`#2ca596` / `#52c4b6`) usado com precisão e sobriedade.
+   - **Zero clichês de template IA:** sem subtítulos ALL-CAPS com tracinho repetidos acima de cada seção, sem palavras isoladas coloridas no meio de parágrafos, sem caixinhas de ícone SaaS (`icon-in-a-box`), sem numeração falsa (`01–04`) na seção de Formação e sem botões falsos de janela macOS (`#ff5f56`, `#ffbd2e`, `#27c93f`) nos projetos.
    - **No Rodapé (`footer`):** Exibir a logo sem o fundo preto (`/Logo-sem-fundo.png`) em destaque (`h-16 sm:h-20 md:h-24`).
 
 4. **Projetos com Efeito de Empilhamento no Scroll (`Sticky Stacking Cards`):**

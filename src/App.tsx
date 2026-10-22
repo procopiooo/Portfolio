@@ -1,5 +1,5 @@
 import React, { ReactNode, useState, useEffect, lazy, Suspense } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { ProjectCarousel } from "./components/ProjectCarousel";
 import Markdown from "react-markdown";
 import { supabase } from "./lib/supabase";
@@ -8,42 +8,18 @@ const AdminPanel = lazy(() => import("./components/AdminPanel").then(m => ({ def
 import { 
   Linkedin, 
   Mail, 
-  Server, 
-  GraduationCap, 
-  Terminal,
-  Cpu,
   ArrowRight,
-  Activity,
-  Layers,
+  ArrowUpRight,
   Copy,
   Check,
-  Download,
-  Network
+  Download
 } from "lucide-react";
 
-const Section = ({ children, id, className = "", noAnimation = false }: { children: ReactNode, id?: string, className?: string, noAnimation?: boolean }) => {
-  const prefersReducedMotion = useReducedMotion();
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-  if (noAnimation || prefersReducedMotion || isMobile) {
-    return (
-      <section id={id} className={`py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto w-full box-border overflow-hidden ${className}`}>
-        {children}
-      </section>
-    );
-  }
-  return (
-    <motion.section 
-      id={id} 
-      className={`py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto w-full box-border overflow-hidden ${className}`}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-    >
-      {children}
-    </motion.section>
-  );
-};
+const Section = ({ children, id, className = "" }: { children: ReactNode, id?: string, className?: string }) => (
+  <section id={id} className={`py-16 sm:py-20 md:py-28 px-6 sm:px-10 md:px-16 lg:px-24 max-w-7xl mx-auto w-full box-border ${className}`}>
+    {children}
+  </section>
+);
 
 interface EducationItem {
   id: string;
@@ -162,26 +138,20 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#080b11] technical-grid text-zinc-100 selection:bg-white selection:text-[#080b11] font-sans antialiased overflow-x-clip w-full">
+    <div className="min-h-screen bg-[#080b11] text-[#f4f7f6] selection:bg-[#2ca596] selection:text-[#080b11] font-sans antialiased overflow-x-clip w-full">
       {showAdmin && (
         <Suspense fallback={null}>
           <AdminPanel onClose={() => setShowAdmin(false)} />
         </Suspense>
       )}
       <div className="w-full">
-        {/* Subtle Ambient Background Lighting */}
-        <div className="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-          <div className="absolute top-[-10%] left-[-10%] w-[42%] h-[42%] bg-slate-800/20 blur-[130px] rounded-full"></div>
-          <div className="absolute bottom-[-10%] right-[-10%] w-[42%] h-[42%] bg-[#156d62]/[0.07] blur-[130px] rounded-full"></div>
-        </div>
-
         {/* Fixed Top Header: Name on the left and "Meu WhatsApp" button on the right stay visible on scroll */}
         <header className="fixed top-0 left-0 right-0 z-50 px-6 sm:px-10 md:px-16 lg:px-24 py-5 sm:py-7 pointer-events-none">
           <div className="flex items-center justify-between w-full max-w-7xl mx-auto">
             <a
               href="#hero"
               onClick={(e) => handleNavClick(e, "hero")}
-              className="pointer-events-auto group inline-block [perspective:600px] font-sans text-sm sm:text-base font-semibold tracking-tight text-white hover:text-zinc-200 transition-colors drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="pointer-events-auto group inline-block [perspective:600px] font-sans text-sm sm:text-base font-semibold tracking-tight text-[#f4f7f6] hover:text-[#52c4b6] transition-colors drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2ca596]"
             >
               <span className="inline-block origin-center transition-transform duration-300 ease-in-out [transform-style:preserve-3d] group-hover:[transform:rotateX(360deg)]">
                 Mateus Procópio
@@ -190,7 +160,7 @@ export default function App() {
 
             <nav
               aria-label="Navegação principal"
-              className={`hidden md:flex items-center gap-7 transition-[opacity,transform] duration-300 ${
+              className={`hidden md:flex items-center gap-8 transition-[opacity,transform] duration-300 ${
                 scrolled ? "opacity-0 -translate-y-2 pointer-events-none" : "opacity-100 translate-y-0 pointer-events-auto"
               }`}
             >
@@ -199,7 +169,7 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={(e) => handleNavClick(e, item.id)}
-                  className="text-xs lg:text-sm font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                  className="text-xs lg:text-sm font-medium text-zinc-400 hover:text-[#f4f7f6] transition-colors cursor-pointer"
                 >
                   {item.label}
                 </button>
@@ -211,9 +181,9 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Entrar em contato via WhatsApp"
-              className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#080b11]/75 px-4 sm:px-5 py-2 text-xs sm:text-sm font-medium text-zinc-200 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.5)] transition-[border-color,background-color,color,transform] duration-200 hover:border-white/50 hover:bg-white/[0.08] hover:text-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="pointer-events-auto inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#080b11]/80 px-4 sm:px-5 py-2 text-xs sm:text-sm font-medium text-[#f4f7f6] backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.55)] transition-[border-color,background-color,color,transform] duration-200 hover:border-[#2ca596]/60 hover:bg-[#2ca596]/[0.08] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2ca596]"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#2ca596]" aria-hidden="true" />
               <span>Meu WhatsApp</span>
             </a>
           </div>
@@ -223,30 +193,30 @@ export default function App() {
       <section
         id="hero"
         aria-label="Apresentação principal"
-        className="relative min-h-screen w-full overflow-hidden bg-[#080b11] text-zinc-100 flex flex-col justify-between px-6 sm:px-10 md:px-16 lg:px-24 py-7 sm:py-9"
+        className="relative min-h-screen w-full overflow-hidden bg-[#080b11] text-[#f4f7f6] flex flex-col justify-between px-6 sm:px-10 md:px-16 lg:px-24 py-7 sm:py-9"
       >
-        {/* Subtle ambient lighting in deep graphite / midnight navy */}
+        {/* Subtle ambient lighting grounded in dark slate and restrained brand petrol-teal */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(30,41,59,0.38)_0%,rgba(8,11,17,0)_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(30,41,59,0.34)_0%,rgba(44,165,150,0.04)_38%,rgba(8,11,17,0)_72%)]"
         />
 
         {/* Top spacer for fixed header alignment */}
         <div className="h-9 sm:h-10" aria-hidden="true" />
 
-        {/* 2. Center of the Screen: Greeting tag, 2-line H1 (Solid + Outlined), Short Subtitle, Solid CTA */}
+        {/* Center of the Screen: Greeting tag, 2-line H1 (Solid + Outlined), Short Subtitle, Solid CTA */}
         <div className="relative z-20 my-auto flex flex-col items-center text-center max-w-5xl mx-auto py-16 sm:py-20">
           {/* Subtle top greeting tag */}
-          <p className="mb-5 sm:mb-6 inline-flex items-center rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs sm:text-sm font-normal text-zinc-300 tracking-wide">
+          <p className="mb-5 sm:mb-6 inline-flex items-center rounded-full border border-white/12 bg-white/[0.02] px-4 py-1.5 text-xs sm:text-sm font-normal text-zinc-300 tracking-wide">
             <span>Olá, eu sou Mateus Procópio</span>
           </p>
 
           {/* Grandiose 2-line H1: "desenvolvedor full-stack" (solid white) + "& sistemas web" (hollow stroke) */}
           <h1 className="font-display font-extrabold tracking-tight leading-[0.98] select-none text-balance">
-            <span className="block text-[clamp(1.85rem,5.4vw,5.25rem)] text-white lowercase">
+            <span className="block text-[clamp(1.85rem,5.4vw,5.25rem)] text-[#f4f7f6] lowercase">
               desenvolvedor full-stack
             </span>
-            <span className="block text-[clamp(2rem,6vw,5.75rem)] text-transparent lowercase mt-1.5 sm:mt-2 [-webkit-text-stroke:1.25px_rgba(255,255,255,0.82)] sm:[-webkit-text-stroke:1.75px_rgba(255,255,255,0.85)] md:[-webkit-text-stroke:2px_rgba(255,255,255,0.88)]">
+            <span className="block text-[clamp(2rem,6vw,5.75rem)] text-transparent lowercase mt-1.5 sm:mt-2 [-webkit-text-stroke:1.25px_rgba(244,247,246,0.82)] sm:[-webkit-text-stroke:1.75px_rgba(244,247,246,0.85)] md:[-webkit-text-stroke:2px_rgba(244,247,246,0.88)]">
               &amp; sistemas web
             </span>
           </h1>
@@ -261,14 +231,14 @@ export default function App() {
             <a
               href="#projetos"
               onClick={(e) => handleNavClick(e, "projetos")}
-              className="inline-flex items-center justify-center rounded-full bg-white px-7 sm:px-9 py-3.5 sm:py-4 text-xs sm:text-sm font-semibold tracking-wide text-[#080b11] shadow-[0_10px_35px_rgba(255,255,255,0.14)] transition-[background-color,transform,box-shadow] duration-200 hover:bg-zinc-200 hover:shadow-[0_14px_40px_rgba(255,255,255,0.22)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="inline-flex items-center justify-center rounded-full bg-[#f4f7f6] px-7 sm:px-9 py-3.5 sm:py-4 text-xs sm:text-sm font-semibold tracking-wide text-[#080b11] shadow-[0_10px_30px_rgba(0,0,0,0.4)] transition-[background-color,transform] duration-200 hover:bg-[#52c4b6] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2ca596]"
             >
               Veja meus trabalhos
             </a>
           </div>
         </div>
 
-        {/* 3. Bottom-Right Corner: B&W Photo framed to the right with fluid fade */}
+        {/* Bottom-Right Corner: B&W Photo framed to the right with fluid fade */}
         <div
           aria-hidden="true"
           className="pointer-events-none select-none absolute bottom-0 -right-8 sm:-right-4 md:-right-2 lg:right-0 z-10 w-[220px] sm:w-[270px] md:w-[330px] lg:w-[390px] xl:w-[430px] flex justify-end opacity-35 sm:opacity-65 md:opacity-90"
@@ -285,256 +255,133 @@ export default function App() {
           />
         </div>
 
-        {/* 4. Hero Footer: Discreet location line */}
-        <div className="relative z-20 flex items-center justify-center sm:justify-start w-full max-w-7xl mx-auto pt-4 border-t border-white/[0.06]">
-          <p className="font-mono text-[11px] sm:text-xs tracking-widest uppercase text-zinc-500">
-            Tecnologia que Conecta &bull; Goioerê, PR
+        {/* Hero Footer: Discreet location line */}
+        <div className="relative z-20 flex items-center justify-center sm:justify-start w-full max-w-7xl mx-auto pt-4 border-t border-white/[0.07]">
+          <p className="font-mono text-[11px] sm:text-xs tracking-wider text-zinc-500 flex items-center gap-2">
+            <span>Tecnologia que Conecta</span>
+            <span className="text-[#2ca596]" aria-hidden="true">&bull;</span>
+            <span>Goioerê, PR</span>
           </p>
         </div>
       </section>
 
-      {/* About Section */}
-      <Section id="sobre" className="relative">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center w-full">
+      {/* About Section — Architectural Two-Column Layout */}
+      <Section id="sobre" className="border-t border-white/[0.07]">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start w-full">
           <div className="lg:col-span-7 w-full min-w-0">
-            <div className="flex items-center gap-3 mb-4 md:mb-6">
-              <div className="h-px w-8 md:w-12 bg-[#2ca596]" aria-hidden="true"></div>
-              <span className="text-[#52c4b6] font-mono text-xs sm:text-sm tracking-widest uppercase">
-                Sobre Mim &amp; Atuação
-              </span>
-            </div>
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold mb-5 md:mb-6 leading-tight text-white text-balance">
+            <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-bold mb-6 leading-[1.1] tracking-tight text-[#f4f7f6] text-balance">
               Desenvolvimento de sistemas aliado a uma base sólida em infraestrutura.
             </h2>
-            <div className="text-zinc-300 text-sm sm:text-base md:text-lg leading-relaxed mb-5 font-normal text-pretty max-w-[65ch]">
+
+            <div className="text-zinc-300 text-sm sm:text-base md:text-lg leading-relaxed mb-5 font-normal text-pretty max-w-[64ch]">
               {hasCustomAbout ? (
                 <div className="prose prose-invert max-w-none prose-p:text-zinc-300 prose-p:font-normal w-full overflow-hidden">
                   <Markdown>{content?.about_text}</Markdown>
                 </div>
               ) : (
                 <p>
-                  Sou <strong className="text-white font-semibold">Mateus Procópio Rodrigues da Silva</strong>, estudante de <strong className="text-[#52c4b6] font-medium">Análise e Desenvolvimento de Sistemas</strong> com foco em <strong className="text-[#52c4b6] font-medium">Desenvolvimento Full-Stack</strong> e conhecimentos fundamentais em <strong className="text-zinc-200 font-medium">Infraestrutura de TI &amp; Redes</strong>.
+                  Sou <strong className="text-[#f4f7f6] font-semibold">Mateus Procópio Rodrigues da Silva</strong>, estudante de Análise e Desenvolvimento de Sistemas com atuação focada em desenvolvimento web full-stack e conhecimentos fundamentais em infraestrutura de TI e redes.
                 </p>
               )}
             </div>
+
             {!hasCustomAbout && (
-              <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mb-8 font-normal text-pretty max-w-[65ch]">
-                No desenvolvimento, construo aplicações web modernas com React, TypeScript, Node.js e PostgreSQL. Na área de infraestrutura e redes (Linux, MikroTik, Proxmox e Zabbix), conto com uma base prática em constante aprimoramento — e total disposição para estudar demandas específicas e evoluir em conjunto em novas parcerias.
+              <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mb-10 font-normal text-pretty max-w-[64ch]">
+                No desenvolvimento, construo aplicações web sob medida com React, TypeScript, Node.js e PostgreSQL. Na área de infraestrutura e redes (Linux, MikroTik, Proxmox e Zabbix), conto com uma base prática em constante evolução — e total disposição para estudar demandas específicas e construir parcerias sólidas.
               </p>
             )}
-            
-            {/* Two Core Pillars: Teal-Emerald (ADS Primary) + Platinum Silver (Infra Secondary), mirroring Logo.png */}
-            <div className="grid sm:grid-cols-2 gap-4 mt-6 w-full">
-              <div className="p-5 rounded-2xl bg-[#111515]/90 border border-[#2ca596]/25 hover:border-[#52c4b6]/50 transition-colors min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-[#2ca596]/15 border border-[#2ca596]/30 flex items-center justify-center mb-3.5">
-                  <Terminal className="text-[#52c4b6]" size={19} aria-hidden="true" />
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-white mb-1.5">
-                  Análise &amp; Desenvolvimento de Sistemas
+
+            {/* Architectural Columns: Primary ADS (Brand Petrol-Teal Top Rule) + Secondary Infra (Platinum-Slate Top Rule) */}
+            <div className="grid sm:grid-cols-2 gap-8 sm:gap-10 pt-2 w-full">
+              <div className="border-t-2 border-[#2ca596] pt-5 min-w-0">
+                <h3 className="font-display text-base sm:text-lg font-bold text-[#f4f7f6] mb-2">
+                  Análise e Desenvolvimento de Sistemas
                 </h3>
-                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed text-pretty">
-                  Desenvolvimento de sites institucionais de alta conversão, plataformas com área de membros e pagamentos, sistemas de gestão interna e automações integradas ao Telegram.
+                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed text-pretty mb-4">
+                  Sites institucionais de alta conversão, plataformas web, sistemas de gestão interna e automações integradas via API.
+                </p>
+                <p className="font-mono text-[11px] sm:text-xs text-[#52c4b6] leading-relaxed">
+                  React.js &middot; TypeScript &middot; Node.js &middot; Tailwind CSS &middot; Supabase &amp; PostgreSQL &middot; REST APIs &middot; Telegram Bot API &middot; Git
                 </p>
               </div>
-              <div className="p-5 rounded-2xl bg-[#111515]/90 border border-white/10 hover:border-zinc-300/35 transition-colors min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-zinc-200/10 border border-zinc-300/20 flex items-center justify-center mb-3.5">
-                  <Server className="text-zinc-200" size={19} aria-hidden="true" />
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-white mb-1.5">
+
+              <div className="border-t-2 border-zinc-600 pt-5 min-w-0">
+                <h3 className="font-display text-base sm:text-lg font-bold text-[#f4f7f6] mb-2">
                   Base em Infraestrutura &amp; Redes
                 </h3>
-                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed text-pretty">
-                  Conhecimento fundamental e prático em Linux, MikroTik, Proxmox e Zabbix. Se o projeto exigir, aprofundo os estudos necessários para construirmos uma parceria sólida.
+                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed text-pretty mb-4">
+                  Conhecimento fundamental e prático em servidores, virtualização e monitoramento. Se o projeto exigir, aprofundo os estudos necessários para evoluirmos juntos.
                 </p>
-              </div>
-            </div>
-
-            {/* Structured Technical Stacks */}
-            <div className="mt-4 space-y-3 w-full">
-              {/* Domain 1: Análise e Desenvolvimento de Sistemas (Logo Teal-Emerald) */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#111515]/60 border border-[#2ca596]/25 hover:border-[#2ca596]/45 transition-colors">
-                <div className="flex items-center gap-2 mb-3">
-                  <Terminal size={15} aria-hidden="true" className="text-[#52c4b6]" />
-                  <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-[#52c4b6]">
-                    Análise e Desenvolvimento de Sistemas (Full-Stack)
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                  {[
-                    "React.js",
-                    "TypeScript",
-                    "Node.js",
-                    "Tailwind CSS",
-                    "Supabase & PostgreSQL",
-                    "REST APIs",
-                    "Telegram Bot API",
-                    "Git & GitHub"
-                  ].map((tech) => (
-                    <span 
-                      key={tech} 
-                      className="px-2.5 sm:px-3 py-1 rounded-lg bg-[#2ca596]/12 border border-[#2ca596]/30 text-[#a7ece3] text-[11px] sm:text-xs font-mono"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Domain 2: Base Técnica em Infra & Networks (Logo Platinum Silver) */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#111515]/60 border border-white/10 hover:border-zinc-300/30 transition-colors">
-                <div className="flex items-center gap-2 mb-3">
-                  <Network size={15} aria-hidden="true" className="text-zinc-300" />
-                  <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-zinc-300">
-                    Base Técnica &amp; Estudos: Infraestrutura, Redes e Servidores
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                  {[
-                    "MikroTik RouterOS",
-                    "Linux (Ubuntu/Debian)",
-                    "Proxmox VE",
-                    "Zabbix 7",
-                    "Grafana",
-                    "Docker",
-                    "pfSense Firewall",
-                    "VLANs & Roteamento"
-                  ].map((tech) => (
-                    <span 
-                      key={tech} 
-                      className="px-2.5 sm:px-3 py-1 rounded-lg bg-zinc-200/[0.07] border border-zinc-300/20 text-zinc-200 text-[11px] sm:text-xs font-mono"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                <p className="font-mono text-[11px] sm:text-xs text-zinc-400 leading-relaxed">
+                  MikroTik RouterOS &middot; Linux (Ubuntu/Debian) &middot; Proxmox VE &middot; Zabbix 7 &middot; Grafana &middot; Docker &middot; pfSense &middot; VLANs
+                </p>
               </div>
             </div>
           </div>
-          
-          {/* Right Column: Clean Unobstructed Portrait Photo Card */}
-          <div className="lg:col-span-5 relative w-full min-w-0 mt-8 lg:mt-0 px-2 sm:px-0">
-            <div className="relative z-10 mx-auto max-w-sm lg:max-w-none">
-              <div className="aspect-[4/5] rounded-3xl sm:rounded-[3rem] overflow-hidden border border-[#2ca596]/25 bg-[#111515] group relative flex items-center justify-center shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
-                {content?.profile_image ? (
-                  <img 
-                    src={content.profile_image} 
-                    alt="Mateus Procópio" 
-                    width={480}
-                    height={600}
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-gradient-to-br from-[#141919] via-[#0e1111] to-[#0b0d0d] text-center select-none">
-                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-[#2ca596]/10 border border-[#2ca596]/30 flex items-center justify-center mb-6 text-[#52c4b6] font-display font-black text-3xl sm:text-4xl shadow-[0_0_35px_rgba(44,165,150,0.2)]">
-                      MP
-                    </div>
-                    <div className="px-3 py-1 rounded-full bg-[#2ca596]/15 border border-[#2ca596]/30 text-[#52c4b6] font-mono text-[10px] tracking-widest uppercase mb-2">
-                      .DEV &amp; ADS
-                    </div>
-                    <h3 className="font-display font-bold text-xl sm:text-2xl text-white tracking-wide uppercase">
-                      Mateus Procópio
-                    </h3>
-                  </div>
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity pointer-events-none" aria-hidden="true"></div>
+
+          {/* Right Column: Clean Unobstructed Portrait Photo */}
+          <div className="lg:col-span-5 relative w-full min-w-0 mt-4 lg:mt-0">
+            <div className="mx-auto max-w-sm lg:max-w-none">
+              <div className="aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-[#0c1018] relative flex items-center justify-center shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
+                <img 
+                  src={content?.profile_image || "/profile.png"} 
+                  alt="Mateus Procópio" 
+                  width={480}
+                  height={600}
+                  className="w-full h-full object-cover object-top"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080b11]/55 via-transparent to-transparent pointer-events-none" aria-hidden="true" />
               </div>
             </div>
-            
-            {/* Decorative ambient glow behind portrait */}
-            <div className="absolute -top-12 -right-12 w-48 sm:w-64 h-48 sm:h-64 bg-[#2ca596]/10 blur-[80px] rounded-full -z-10 pointer-events-none" aria-hidden="true"></div>
           </div>
         </div>
       </Section>
 
-      {/* Education & Certifications Section (Technical Qualification Ledger) */}
-      <Section id="formacao" className="relative">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-14 px-2 sm:px-0">
-          <div>
-            <div className="flex items-center gap-3 mb-3">
-              <span className="w-8 h-px bg-[#2ca596]" aria-hidden="true"></span>
-              <span className="text-[#52c4b6] font-mono text-xs sm:text-sm tracking-widest uppercase">
-                Qualificação &amp; Estudos
-              </span>
-            </div>
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white text-balance">
-              Formação &amp; Capacitações
-            </h2>
-          </div>
+      {/* Education & Certifications Section — Editorial Qualification Ledger */}
+      <Section id="formacao" className="border-t border-white/[0.07]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 sm:mb-16">
+          <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#f4f7f6] text-balance">
+            Formação &amp; Capacitações
+          </h2>
           <p className="text-zinc-400 text-xs sm:text-sm max-w-md font-normal leading-relaxed text-pretty">
-            Graduação em Análise e Desenvolvimento de Sistemas aliada a estudos práticos contínuos em redes, virtualização e monitoramento.
+            Graduação em Análise e Desenvolvimento de Sistemas acompanhada de estudos práticos em redes, virtualização e monitoramento.
           </p>
         </div>
-        
-        <div className="grid md:grid-cols-2 gap-4 sm:gap-6 w-full">
+
+        <div className="border-t border-white/10 divide-y divide-white/10 w-full">
           {educationItems.map((item, index) => {
-            const isPrimaryTeal = index % 2 === 0;
-            const IconComponent = index % 4 === 0 
-              ? GraduationCap 
-              : index % 4 === 1 
-                ? Cpu 
-                : index % 4 === 2 
-                  ? Activity 
-                  : Layers;
-
-            const parts = item.status ? item.status.split('•').map(s => s.trim()) : ['Formação', 'Em andamento'];
-            const categoryLabel = parts[0] || 'Formação';
-            const progressLabel = parts[1] || item.status || 'Em andamento';
-            const formattedIdx = String(index + 1).padStart(2, '0');
-
+            const isPrimaryDegree = index === 0;
             return (
-              <div 
+              <div
                 key={item.id || index}
-                className={`group p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-[#111515]/90 border border-white/10 ${
-                  isPrimaryTeal ? 'hover:border-[#2ca596]/50' : 'hover:border-zinc-300/40'
-                } transition-colors relative flex flex-col justify-between min-w-0`}
+                className="py-6 sm:py-8 grid md:grid-cols-12 gap-3 md:gap-8 items-baseline"
               >
-                <div>
-                  {/* Top Metadata Ledger Row */}
-                  <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-white/10">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="font-mono tabular-nums text-xs font-bold text-zinc-500">
-                        {formattedIdx}
-                      </span>
-                      <span className={`px-2.5 py-0.5 rounded-md font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-wider border ${
-                        isPrimaryTeal
-                          ? 'bg-[#2ca596]/15 border-[#2ca596]/30 text-[#52c4b6]'
-                          : 'bg-zinc-200/10 border-zinc-300/25 text-zinc-200'
-                      }`}>
-                        {categoryLabel}
-                      </span>
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-300 bg-white/[0.04] border border-white/10 px-2.5 py-0.5 rounded-full shrink-0">
-                      <span className={`w-1.5 h-1.5 rounded-full ${isPrimaryTeal ? 'bg-[#52c4b6]' : 'bg-zinc-300'}`} />
-                      {progressLabel}
-                    </span>
-                  </div>
-
-                  {/* Course & Institution */}
-                  <div className="flex items-start gap-3.5 mb-3">
-                    <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 border transition-colors ${
-                      isPrimaryTeal
-                        ? 'bg-[#2ca596]/15 border-[#2ca596]/25 text-[#52c4b6] group-hover:bg-[#2ca596] group-hover:text-zinc-950'
-                        : 'bg-zinc-200/10 border-zinc-300/20 text-zinc-200 group-hover:bg-zinc-200 group-hover:text-zinc-950'
-                    }`}>
-                      <IconComponent size={20} aria-hidden="true" />
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="text-lg sm:text-xl font-bold text-white leading-snug text-balance">
-                        {item.course}
-                      </h3>
-                      <p className={`text-xs sm:text-sm font-medium mt-0.5 ${isPrimaryTeal ? 'text-[#52c4b6]' : 'text-zinc-300'}`}>
-                        {item.school}
-                      </p>
-                    </div>
-                  </div>
+                {/* Left Column: Institution & Status */}
+                <div className="md:col-span-4 flex flex-col gap-1">
+                  <span className={`font-sans text-sm sm:text-base font-semibold ${isPrimaryDegree ? "text-[#52c4b6]" : "text-zinc-200"}`}>
+                    {item.school}
+                  </span>
+                  <span className="font-mono text-xs text-zinc-500">
+                    {item.status}
+                  </span>
                 </div>
 
-                <p className="text-zinc-400 leading-relaxed font-normal text-xs sm:text-sm text-pretty pt-2">
-                  {item.description}
-                </p>
+                {/* Middle Column: Course Title */}
+                <div className="md:col-span-4">
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-[#f4f7f6] leading-snug text-balance">
+                    {item.course}
+                  </h3>
+                </div>
+
+                {/* Right Column: Description */}
+                <div className="md:col-span-4">
+                  <p className="text-zinc-400 leading-relaxed font-normal text-xs sm:text-sm text-pretty">
+                    {item.description}
+                  </p>
+                </div>
               </div>
             );
           })}
@@ -542,120 +389,103 @@ export default function App() {
       </Section>
 
       {/* Projects Section */}
-      <section id="projetos" className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto w-full box-border relative">
-        <div className="flex flex-col mb-8 sm:mb-14 px-2 sm:px-0">
-          <div className="flex items-center gap-3 mb-3 sm:mb-4">
-            <span className="w-8 h-px bg-[#2ca596]" aria-hidden="true"></span>
-            <span className="text-[#52c4b6] font-mono text-xs sm:text-sm tracking-widest uppercase block">
-              Portfólio &amp; Cases Reais
-            </span>
-          </div>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-white text-balance">
-              Projetos em Destaque
-            </h2>
-            <p className="text-zinc-400 text-xs sm:text-sm max-w-md font-normal leading-relaxed text-pretty">
-              Role para explorar cada sistema empilhado ou clique nas abas superiores para alternar entre os cases.
-            </p>
-          </div>
+      <section id="projetos" className="py-16 sm:py-20 md:py-28 px-6 sm:px-10 md:px-16 lg:px-24 max-w-7xl mx-auto w-full box-border border-t border-white/[0.07] relative">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-16">
+          <h2 className="font-display text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#f4f7f6] text-balance">
+            Projetos em Destaque
+          </h2>
+          <p className="text-zinc-400 text-xs sm:text-sm max-w-md font-normal leading-relaxed text-pretty">
+            Role para explorar cada sistema empilhado ou clique nas abas superiores para alternar entre os projetos.
+          </p>
         </div>
 
         <ProjectCarousel />
       </section>
 
-      {/* Contact Section */}
-      <Section id="contato" className="relative overflow-hidden rounded-3xl md:rounded-[3.5rem] bg-[#111515]/95 border border-[#2ca596]/25 my-8 sm:my-12 md:my-20 px-4 sm:px-8 md:px-12">
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-          <div className="absolute top-0 right-0 w-full h-full bg-[#2ca596]/[0.06] blur-[120px] rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
-        </div>
-        
-        <div className="relative z-10 max-w-3xl mx-auto text-center py-8 sm:py-10 md:py-12 px-2 sm:px-4 w-full">
-          <span className="inline-block font-mono text-xs text-[#52c4b6] uppercase tracking-widest mb-3">
-            Contato Direto
-          </span>
-          <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-4 sm:mb-6 tracking-tight leading-tight text-white text-balance">
-            Vamos conversar sobre o seu próximo projeto?
-          </h2>
-          <p className="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto mb-8 sm:mb-10 text-pretty">
-            Disponível para desenvolvimento de sistemas web sob medida, aprendizado conjunto em demandas de infraestrutura e parcerias técnicas.
-          </p>
-          
-          <div className="flex flex-col items-center gap-5 sm:gap-6 md:gap-8 w-full max-w-sm mx-auto md:max-w-none">
-            <motion.a 
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Entrar em contato via WhatsApp com Mateus Procópio"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="group relative w-full sm:w-auto px-8 sm:px-12 py-4 sm:py-5 bg-gradient-to-r from-[#156d62] via-[#2ca596] to-[#52c4b6] text-zinc-950 rounded-xl sm:rounded-2xl font-bold text-xs sm:text-sm md:text-lg flex items-center justify-center gap-3 shadow-[0_0_30px_rgba(44,165,150,0.35)] hover:shadow-[0_0_45px_rgba(82,196,182,0.5)] transition-shadow text-center uppercase tracking-wider"
-            >
-              <span>Chamar no WhatsApp</span>
-              <ArrowRight size={18} aria-hidden="true" className="group-hover:translate-x-1 transition-transform" />
-            </motion.a>
-            
-            <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-8 mt-2 w-full px-2">
-              <button 
+      {/* Contact Section — High-Contrast Architectural Closing */}
+      <Section id="contato" className="border-t border-white/[0.07]">
+        <div className="rounded-2xl sm:rounded-3xl bg-[#0c1018] border border-white/10 px-6 sm:px-12 md:px-16 py-12 sm:py-16 md:py-20">
+          <div className="max-w-3xl">
+            <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 tracking-tight leading-[1.08] text-[#f4f7f6] text-balance">
+              Vamos conversar sobre o seu próximo projeto?
+            </h2>
+            <p className="text-zinc-400 text-sm sm:text-base max-w-xl mb-8 sm:mb-10 leading-relaxed text-pretty">
+              Disponível para desenvolvimento de sistemas web sob medida, aprendizado conjunto em demandas de infraestrutura e parcerias técnicas.
+            </p>
+
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Entrar em contato via WhatsApp com Mateus Procópio"
+                className="inline-flex items-center justify-center gap-3 rounded-full bg-[#f4f7f6] px-7 sm:px-9 py-3.5 sm:py-4 text-xs sm:text-sm font-semibold tracking-wide text-[#080b11] transition-[background-color,transform] duration-200 hover:bg-[#52c4b6] active:scale-[0.98]"
+              >
+                <span className="h-2 w-2 rounded-full bg-[#156d62]" aria-hidden="true" />
+                <span>Chamar no WhatsApp</span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+
+              <a
+                href="/curriculo-mateus-procopio.pdf"
+                download="Curriculo-Mateus-Procopio.pdf"
+                aria-label="Baixar Currículo em formato PDF"
+                className="inline-flex items-center justify-center gap-2.5 rounded-full border border-white/15 bg-white/[0.03] px-6 sm:px-7 py-3.5 sm:py-4 text-xs sm:text-sm font-medium text-[#f4f7f6] transition-colors hover:border-[#2ca596]/60 hover:bg-[#2ca596]/[0.08]"
+              >
+                <Download size={15} aria-hidden="true" className="text-[#52c4b6]" />
+                <span>Currículo (PDF)</span>
+              </a>
+            </div>
+
+            <div className="mt-10 pt-8 border-t border-white/10 flex flex-wrap items-center gap-6 sm:gap-10">
+              <button
                 type="button"
                 onClick={() => {
                   navigator.clipboard.writeText(content?.contacts?.email || "mateus22rodrigues@gmail.com");
                   setCopiedEmail(true);
                   setTimeout(() => setCopiedEmail(false), 2500);
-                }} 
+                }}
                 aria-live="polite"
-                className="flex items-center gap-2 text-zinc-300 hover:text-white transition-colors font-mono text-[11px] sm:text-xs md:text-sm tracking-wider group cursor-pointer"
+                className="inline-flex items-center gap-2 text-zinc-300 hover:text-[#f4f7f6] transition-colors font-mono text-xs sm:text-sm group cursor-pointer"
                 title="Copiar e-mail"
                 aria-label="Copiar endereço de e-mail de Mateus Procópio"
               >
                 {copiedEmail ? (
                   <>
-                    <Check size={16} aria-hidden="true" className="text-[#52c4b6] shrink-0" />
-                    <span className="text-[#52c4b6] font-bold">E-mail copiado!</span>
+                    <Check size={15} aria-hidden="true" className="text-[#52c4b6] shrink-0" />
+                    <span className="text-[#52c4b6] font-medium">E-mail copiado</span>
                   </>
                 ) : (
                   <>
-                    <Mail size={16} aria-hidden="true" className="text-[#52c4b6] shrink-0" />
+                    <Mail size={15} aria-hidden="true" className="text-[#2ca596] shrink-0" />
                     <span>{content?.contacts?.email || "mateus22rodrigues@gmail.com"}</span>
                     <Copy size={13} aria-hidden="true" className="text-zinc-500 group-hover:text-[#52c4b6] transition-colors ml-0.5" />
                   </>
                 )}
               </button>
-              <motion.a 
-                whileHover={{ scale: 1.05 }} 
-                whileTap={{ scale: 0.95 }} 
-                href={content?.contacts?.linkedin || "https://www.linkedin.com/in/mateus-procopio-2562a82b3/"} 
-                target="_blank" 
-                rel="noopener noreferrer" 
+
+              <a
+                href={content?.contacts?.linkedin || "https://www.linkedin.com/in/mateus-procopio-2562a82b3/"}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Perfil do LinkedIn"
-                className="flex items-center gap-2 text-zinc-300 hover:text-white transition-colors font-mono text-[11px] sm:text-xs md:text-sm tracking-wider uppercase"
+                className="inline-flex items-center gap-2 text-zinc-300 hover:text-[#f4f7f6] transition-colors font-mono text-xs sm:text-sm"
               >
-                <Linkedin size={16} aria-hidden="true" className="text-[#52c4b6] shrink-0" />
+                <Linkedin size={15} aria-hidden="true" className="text-[#2ca596] shrink-0" />
                 <span>LinkedIn</span>
-              </motion.a>
-              <motion.a 
-                whileHover={{ scale: 1.05 }} 
-                whileTap={{ scale: 0.95 }} 
-                href="/curriculo-mateus-procopio.pdf" 
-                download="Curriculo-Mateus-Procopio.pdf" 
-                aria-label="Baixar Currículo em formato PDF" 
-                className="flex items-center gap-2 text-zinc-300 hover:text-[#52c4b6] transition-colors font-mono text-[11px] sm:text-xs md:text-sm tracking-wider uppercase"
-              >
-                <Download size={16} aria-hidden="true" className="text-[#52c4b6] shrink-0" /> 
-                <span>Currículo (PDF)</span>
-              </motion.a>
+                <ArrowUpRight size={13} aria-hidden="true" className="text-zinc-500" />
+              </a>
             </div>
           </div>
         </div>
       </Section>
 
       {/* Footer */}
-      <footer className="py-12 sm:py-20 border-t border-white/5 text-center relative w-full overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-6 sm:gap-8 w-full">
-          <motion.a 
+      <footer className="py-12 sm:py-16 border-t border-white/[0.07] text-center relative w-full overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 md:px-16 lg:px-24 flex flex-col md:flex-row justify-between items-center gap-6 sm:gap-8 w-full">
+          <a 
             href="#hero"
             onClick={(e) => handleNavClick(e, "hero")}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.98 }}
             className="flex items-center justify-center md:justify-start group cursor-pointer"
             aria-label="Mateus Procópio - Início"
           >
@@ -666,11 +496,11 @@ export default function App() {
               height={96}
               loading="lazy"
               decoding="async"
-              className="h-16 sm:h-20 md:h-24 w-auto object-contain select-none drop-shadow-[0_0_20px_rgba(44,165,150,0.25)] group-hover:drop-shadow-[0_0_30px_rgba(82,196,182,0.5)] transition-[filter] duration-300" 
+              className="h-16 sm:h-20 md:h-24 w-auto object-contain select-none transition-opacity duration-200 group-hover:opacity-85" 
             />
-          </motion.a>
-          <p className="text-zinc-500 text-[10px] sm:text-xs md:text-sm font-light uppercase tracking-wider px-2 break-words">
-            © 2026 MATEUS PROCOPIO. TODOS OS DIREITOS RESERVADOS
+          </a>
+          <p className="text-zinc-500 text-xs font-mono tracking-wide px-2 break-words">
+            © 2026 Mateus Procópio. Todos os direitos reservados
             <span 
               onClick={handleAdminTriggerClick} 
               onKeyDown={(e) => {
@@ -681,14 +511,14 @@ export default function App() {
               }}
               role="button"
               tabIndex={0}
-              className="cursor-pointer opacity-10 hover:opacity-100 focus:opacity-100 transition-opacity text-[#2ca596]"
+              className="cursor-pointer opacity-15 hover:opacity-100 focus:opacity-100 transition-opacity text-[#2ca596]"
               title="Acesso Admin"
               aria-label="Acesso ao Painel Administrativo"
             >.</span>
           </p>
-          <div className="flex gap-6">
-            <motion.a whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} href={`mailto:${content?.contacts?.email || "mateus22rodrigues@gmail.com"}`} className="text-zinc-500 hover:text-[#52c4b6] transition-colors" aria-label="Enviar e-mail"><Mail size={20} aria-hidden="true" /></motion.a>
-            <motion.a whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} href={content?.contacts?.linkedin || "https://www.linkedin.com/in/mateus-procopio-2562a82b3/"} target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-[#52c4b6] transition-colors" aria-label="Perfil no LinkedIn"><Linkedin size={20} aria-hidden="true" /></motion.a>
+          <div className="flex gap-5">
+            <a href={`mailto:${content?.contacts?.email || "mateus22rodrigues@gmail.com"}`} className="text-zinc-500 hover:text-[#f4f7f6] transition-colors" aria-label="Enviar e-mail"><Mail size={18} aria-hidden="true" /></a>
+            <a href={content?.contacts?.linkedin || "https://www.linkedin.com/in/mateus-procopio-2562a82b3/"} target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-[#f4f7f6] transition-colors" aria-label="Perfil no LinkedIn"><Linkedin size={18} aria-hidden="true" /></a>
           </div>
         </div>
       </footer>
@@ -699,16 +529,14 @@ export default function App() {
           <motion.button
             type="button"
             key="back-to-top"
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            whileHover={{ scale: 1.1, y: -2 }}
-            whileTap={{ scale: 0.95 }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Voltar ao topo"
-            className="fixed right-4 sm:right-6 bottom-5 sm:bottom-6 z-40 p-3 rounded-2xl bg-[#111515]/90 hover:bg-[#161c1c] border border-[#2ca596]/35 hover:border-[#52c4b6]/70 text-[#52c4b6] shadow-[0_8px_25px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-colors group cursor-pointer"
+            className="fixed right-5 sm:right-8 bottom-5 sm:bottom-8 z-40 p-3 rounded-full bg-[#0c1018]/90 hover:bg-[#131926] border border-white/15 hover:border-[#2ca596]/60 text-[#f4f7f6] shadow-[0_8px_25px_rgba(0,0,0,0.6)] backdrop-blur-md transition-colors group cursor-pointer"
           >
-            <ArrowRight size={18} aria-hidden="true" className="-rotate-90 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowRight size={17} aria-hidden="true" className="-rotate-90 group-hover:-translate-y-0.5 transition-transform" />
           </motion.button>
         )}
       </AnimatePresence>
