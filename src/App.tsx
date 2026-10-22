@@ -353,9 +353,11 @@ export default function App() {
           <a
             href="#hero"
             onClick={(e) => handleNavClick(e, "hero")}
-            className="font-sans text-sm sm:text-base font-semibold tracking-tight text-white hover:text-zinc-300 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="group inline-block [perspective:600px] font-sans text-sm sm:text-base font-semibold tracking-tight text-white hover:text-zinc-200 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
-            Mateus Procópio
+            <span className="inline-block origin-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] [transform-style:preserve-3d] group-hover:[transform:rotateX(360deg)]">
+              Mateus Procópio
+            </span>
           </a>
 
           <nav aria-label="Navegação principal" className="hidden md:flex items-center gap-7">
