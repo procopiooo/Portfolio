@@ -10,14 +10,11 @@ import {
   Mail, 
   Server, 
   GraduationCap, 
-  ChevronRight,
   Terminal,
   Cpu,
   ArrowRight,
   Activity,
   Layers,
-  Menu,
-  X,
   Copy,
   Check,
   Download,
@@ -102,9 +99,7 @@ const DEFAULT_EDUCATION: EducationItem[] = [
 ];
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState("hero");
   const [scrolled, setScrolled] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showAdmin, setShowAdmin] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [content, setContent] = useState<PortfolioContent | null>(null);
@@ -126,50 +121,10 @@ export default function App() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const isPast = window.scrollY > 80;
-      setScrolled(isPast);
-      if (!isPast) {
-        setIsMenuOpen(false);
-      }
+      setScrolled(window.scrollY > 80);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsMenuOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
-
-  // Intersection Observer to track active section
-  useEffect(() => {
-    const sections = ["hero", "sobre", "formacao", "projetos", "contato"];
-    const observerOptions = {
-      root: null,
-      rootMargin: "-20% 0px -70% 0px",
-      threshold: 0
-    };
-
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
-    sections.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
   }, []);
 
   const navItems = [
@@ -220,121 +175,49 @@ export default function App() {
           <div className="absolute bottom-[-10%] right-[-10%] w-[42%] h-[42%] bg-[#156d62]/[0.07] blur-[130px] rounded-full"></div>
         </div>
 
-        {/* Floating Left Menu Button (Mobile only when scrolling down) */}
-        <AnimatePresence>
-          {scrolled && (
-            <motion.div
-              key="left-menu-trigger-wrapper"
-              initial={{ x: -80, opacity: 0, scale: 0.75 }}
-              animate={{ x: 0, opacity: 1, scale: 1 }}
-              exit={{ x: -80, opacity: 0, scale: 0.75 }}
-              transition={{ 
-                type: "spring", 
-                stiffness: 380, 
-                damping: 26,
-                delay: 0.05
-              }}
-              className="fixed left-4 sm:left-6 top-4 z-50 flex md:hidden items-center"
+        {/* Fixed Top Header: Name on the left and "Meu WhatsApp" button on the right stay visible on scroll */}
+        <header className="fixed top-0 left-0 right-0 z-50 px-6 sm:px-10 md:px-16 lg:px-24 py-5 sm:py-7 pointer-events-none">
+          <div className="flex items-center justify-between w-full max-w-7xl mx-auto">
+            <a
+              href="#hero"
+              onClick={(e) => handleNavClick(e, "hero")}
+              className="pointer-events-auto group inline-block [perspective:600px] font-sans text-sm sm:text-base font-semibold tracking-tight text-white hover:text-zinc-200 transition-colors drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              <button
-                type="button"
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
-                aria-expanded={isMenuOpen}
-                className={`group flex items-center justify-center p-2.5 rounded-2xl border transition-[background-color,border-color,color,box-shadow] duration-300 backdrop-blur-2xl select-none cursor-pointer ${
-                  isMenuOpen
-                    ? "bg-[#111918]/95 border-[#52c4b6] text-[#52c4b6] shadow-[0_0_25px_rgba(44,165,150,0.4)]"
-                    : "bg-[#111515]/90 hover:bg-[#141a1a]/95 border-white/15 hover:border-white/40 text-zinc-200 hover:text-white shadow-[0_8px_30px_rgba(0,0,0,0.75)]"
-                }`}
-              >
-                <div className="flex items-center justify-center text-zinc-100">
-                  <AnimatePresence mode="wait" initial={false}>
-                    {isMenuOpen ? (
-                      <motion.div
-                        key="close-icon"
-                        initial={{ rotate: -90, opacity: 0 }}
-                        animate={{ rotate: 0, opacity: 1 }}
-                        exit={{ rotate: 90, opacity: 0 }}
-                        transition={{ duration: 0.15 }}
-                      >
-                        <X size={18} aria-hidden="true" />
-                      </motion.div>
-                    ) : (
-                      <motion.div
-                        key="menu-icon"
-                        initial={{ rotate: 90, opacity: 0 }}
-                        animate={{ rotate: 0, opacity: 1 }}
-                        exit={{ rotate: -90, opacity: 0 }}
-                        transition={{ duration: 0.15 }}
-                      >
-                        <Menu size={18} aria-hidden="true" />
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              <span className="inline-block origin-center transition-transform duration-300 ease-in-out [transform-style:preserve-3d] group-hover:[transform:rotateX(360deg)]">
+                Mateus Procópio
+              </span>
+            </a>
 
-        {/* Floating Flyout Navigation Menu (Mobile only) */}
-        <AnimatePresence>
-          {scrolled && isMenuOpen && (
-            <>
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                onClick={() => setIsMenuOpen(false)}
-                className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden"
-              />
+            <nav
+              aria-label="Navegação principal"
+              className={`hidden md:flex items-center gap-7 transition-[opacity,transform] duration-300 ${
+                scrolled ? "opacity-0 -translate-y-2 pointer-events-none" : "opacity-100 translate-y-0 pointer-events-auto"
+              }`}
+            >
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={(e) => handleNavClick(e, item.id)}
+                  className="text-xs lg:text-sm font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
 
-              <motion.div
-                initial={{ opacity: 0, x: -70, scale: 0.95 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: -70, scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 350, damping: 28 }}
-                className="fixed left-4 sm:left-6 top-16 z-50 w-[240px] sm:w-64 p-3 rounded-2xl sm:rounded-3xl bg-[#0d111a]/95 border border-white/15 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.9)] flex md:hidden flex-col gap-2"
-              >
-                <div className="flex flex-col gap-1">
-                  {navItems.map((item) => (
-                    <button
-                      type="button"
-                      key={item.id}
-                      onClick={(e) => {
-                        handleNavClick(e, item.id);
-                        setIsMenuOpen(false);
-                      }}
-                      className={`w-full px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-medium flex items-center justify-between transition-colors group cursor-pointer ${
-                        activeSection === item.id
-                          ? "bg-white/10 text-white border border-white/20"
-                          : "text-zinc-400 hover:text-white hover:bg-white/5"
-                      }`}
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <ChevronRight size={14} aria-hidden="true" className={activeSection === item.id ? "text-white" : "text-zinc-600 group-hover:text-zinc-400"} />
-                        {item.label}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-
-                <div className="pt-2 mt-1 border-t border-white/10 flex flex-col gap-2">
-                  <a
-                    href={WHATSAPP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Contato via WhatsApp"
-                    className="w-full py-2.5 px-3 rounded-xl bg-white text-[#080b11] font-bold text-xs flex items-center justify-center gap-2 hover:bg-zinc-200 transition-colors uppercase tracking-wider"
-                  >
-                    <span>Contato via WhatsApp</span>
-                  </a>
-                </div>
-              </motion.div>
-            </>
-          )}
-        </AnimatePresence>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Entrar em contato via WhatsApp"
+              className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#080b11]/75 px-4 sm:px-5 py-2 text-xs sm:text-sm font-medium text-zinc-200 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.5)] transition-[border-color,background-color,color,transform] duration-200 hover:border-white/50 hover:bg-white/[0.08] hover:text-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+              <span>Meu WhatsApp</span>
+            </a>
+          </div>
+        </header>
 
       {/* Hero Section — Minimalist High-Contrast Reference Layout */}
       <section
@@ -348,42 +231,8 @@ export default function App() {
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(30,41,59,0.38)_0%,rgba(8,11,17,0)_70%)]"
         />
 
-        {/* 1. Top Header: Name on the left, subtle nav in center (desktop), thin pill WhatsApp button on the right */}
-        <header className="relative z-20 flex items-center justify-between w-full max-w-7xl mx-auto">
-          <a
-            href="#hero"
-            onClick={(e) => handleNavClick(e, "hero")}
-            className="group inline-block [perspective:600px] font-sans text-sm sm:text-base font-semibold tracking-tight text-white hover:text-zinc-200 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >
-            <span className="inline-block origin-center transition-transform duration-300 ease-in-out [transform-style:preserve-3d] group-hover:[transform:rotateX(360deg)]">
-              Mateus Procópio
-            </span>
-          </a>
-
-          <nav aria-label="Navegação principal" className="hidden md:flex items-center gap-7">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={(e) => handleNavClick(e, item.id)}
-                className="text-xs lg:text-sm font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
-
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Entrar em contato via WhatsApp"
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.02] px-4 sm:px-5 py-2 text-xs sm:text-sm font-medium text-zinc-200 backdrop-blur-sm transition-[border-color,background-color,color,transform] duration-200 hover:border-white/50 hover:bg-white/[0.07] hover:text-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-            <span>Contato via WhatsApp</span>
-          </a>
-        </header>
+        {/* Top spacer for fixed header alignment */}
+        <div className="h-9 sm:h-10" aria-hidden="true" />
 
         {/* 2. Center of the Screen: Greeting tag, 2-line H1 (Solid + Outlined), Short Subtitle, Solid CTA */}
         <div className="relative z-20 my-auto flex flex-col items-center text-center max-w-5xl mx-auto py-16 sm:py-20">
