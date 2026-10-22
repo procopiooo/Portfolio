@@ -386,8 +386,7 @@ export default function App() {
         {/* 2. Center of the Screen: Greeting tag, 2-line H1 (Solid + Outlined), Short Subtitle, Solid CTA */}
         <div className="relative z-20 my-auto flex flex-col items-center text-center max-w-5xl mx-auto py-16 sm:py-20">
           {/* Subtle top greeting tag */}
-          <p className="mb-5 sm:mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs sm:text-sm font-normal text-zinc-300 tracking-wide">
-            <span aria-hidden="true">👋</span>
+          <p className="mb-5 sm:mb-6 inline-flex items-center rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs sm:text-sm font-normal text-zinc-300 tracking-wide">
             <span>Olá, eu sou Mateus Procópio</span>
           </p>
 
@@ -418,20 +417,20 @@ export default function App() {
           </div>
         </div>
 
-        {/* 3. Bottom-Right Corner: B&W Photo with fluid fade at the base and edges */}
+        {/* 3. Bottom-Right Corner: B&W Photo framed to the right with fluid fade */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute bottom-0 right-0 sm:right-4 md:right-10 lg:right-16 z-10 w-[220px] sm:w-[280px] md:w-[350px] lg:w-[420px] opacity-35 sm:opacity-65 md:opacity-90"
+          className="pointer-events-none select-none absolute bottom-0 -right-8 sm:-right-4 md:-right-2 lg:right-0 z-10 w-[220px] sm:w-[270px] md:w-[330px] lg:w-[390px] xl:w-[430px] flex justify-end opacity-35 sm:opacity-65 md:opacity-90"
         >
           <img
             src={content?.profile_image || "/profile.png"}
             alt="Mateus Procópio"
-            width={420}
-            height={525}
+            width={430}
+            height={535}
             loading="eager"
             decoding="async"
             referrerPolicy="no-referrer"
-            className="w-full h-auto object-cover object-top grayscale contrast-125 brightness-95 [mask-image:radial-gradient(ellipse_at_55%_45%,black_38%,transparent_75%)] [-webkit-mask-image:radial-gradient(ellipse_at_55%_45%,black_38%,transparent_75%)]"
+            className="w-full h-auto object-cover object-right-top translate-x-4 sm:translate-x-2 md:translate-x-0 grayscale contrast-125 brightness-95 [mask-image:radial-gradient(ellipse_at_62%_45%,black_40%,transparent_76%)] [-webkit-mask-image:radial-gradient(ellipse_at_62%_45%,black_40%,transparent_76%)]"
           />
         </div>
 
