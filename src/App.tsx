@@ -392,13 +392,13 @@ export default function App() {
             <span>Olá, eu sou Mateus Procópio</span>
           </p>
 
-          {/* Grandiose 2-line H1: "desenvolvedor" (solid white) + "& engenheiro web" (hollow stroke) */}
-          <h1 className="font-display font-extrabold tracking-tight leading-[0.94] select-none text-balance">
-            <span className="block text-[clamp(2.65rem,8.5vw,7.25rem)] text-white lowercase">
-              desenvolvedor
+          {/* Grandiose 2-line H1: "desenvolvedor full-stack" (solid white) + "& sistemas web" (hollow stroke) */}
+          <h1 className="font-display font-extrabold tracking-tight leading-[0.98] select-none text-balance">
+            <span className="block text-[clamp(1.85rem,5.4vw,5.25rem)] text-white lowercase">
+              desenvolvedor full-stack
             </span>
-            <span className="block text-[clamp(2.35rem,8vw,6.85rem)] text-transparent lowercase mt-1 sm:mt-2 [-webkit-text-stroke:1.25px_rgba(255,255,255,0.82)] sm:[-webkit-text-stroke:1.75px_rgba(255,255,255,0.85)] md:[-webkit-text-stroke:2px_rgba(255,255,255,0.88)]">
-              &amp; engenheiro web
+            <span className="block text-[clamp(2rem,6vw,5.75rem)] text-transparent lowercase mt-1.5 sm:mt-2 [-webkit-text-stroke:1.25px_rgba(255,255,255,0.82)] sm:[-webkit-text-stroke:1.75px_rgba(255,255,255,0.85)] md:[-webkit-text-stroke:2px_rgba(255,255,255,0.88)]">
+              &amp; sistemas web
             </span>
           </h1>
 
