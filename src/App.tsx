@@ -355,7 +355,7 @@ export default function App() {
             onClick={(e) => handleNavClick(e, "hero")}
             className="group inline-block [perspective:600px] font-sans text-sm sm:text-base font-semibold tracking-tight text-white hover:text-zinc-200 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
-            <span className="inline-block origin-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] [transform-style:preserve-3d] group-hover:[transform:rotateX(360deg)]">
+            <span className="inline-block origin-center transition-transform duration-300 ease-in-out [transform-style:preserve-3d] group-hover:[transform:rotateX(360deg)]">
               Mateus Procópio
             </span>
           </a>
