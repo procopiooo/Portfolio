@@ -1,6 +1,5 @@
 import React, { ReactNode, useState, useEffect, lazy, Suspense } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { NetworkBackground } from "./components/NetworkBackground";
 import { ProjectCarousel } from "./components/ProjectCarousel";
 import Markdown from "react-markdown";
 import { supabase } from "./lib/supabase";
@@ -48,19 +47,6 @@ const Section = ({ children, id, className = "", noAnimation = false }: { childr
     </motion.section>
   );
 };
-
-const PixelDevTag = () => (
-  <div className="flex items-center gap-1.5">
-    <div className="px-2 py-0.5 rounded-md bg-[#2ca596]/15 border border-[#2ca596]/35 flex items-center">
-      <span className="text-[9px] font-bold text-[#52c4b6] tracking-widest uppercase">
-        .DEV
-      </span>
-    </div>
-    <div className="px-2 py-0.5 rounded-md bg-zinc-200/10 border border-zinc-300/25 flex items-center">
-      <span className="text-[10px] font-bold text-zinc-200 uppercase tracking-tight">ADS</span>
-    </div>
-  </div>
-);
 
 interface EducationItem {
   id: string;
@@ -122,7 +108,6 @@ export default function App() {
   const [showAdmin, setShowAdmin] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [content, setContent] = useState<PortfolioContent | null>(null);
-  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     async function fetchContent() {
@@ -215,12 +200,6 @@ export default function App() {
     ? content.education 
     : DEFAULT_EDUCATION;
 
-  const hasCustomSubtitle = Boolean(
-    content?.hero_subtitle &&
-    content.hero_subtitle.trim() !== "" &&
-    content.hero_subtitle.trim() !== "Transformando ideias em soluções reais."
-  );
-
   const hasCustomAbout = Boolean(
     content?.about_text &&
     content.about_text.trim() !== "" &&
@@ -228,80 +207,18 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#0b0d0d] technical-grid text-zinc-100 selection:bg-[#2ca596]/30 selection:text-[#52c4b6] font-sans antialiased overflow-x-clip w-full">
+    <div className="min-h-screen bg-[#080b11] technical-grid text-zinc-100 selection:bg-white selection:text-[#080b11] font-sans antialiased overflow-x-clip w-full">
       {showAdmin && (
         <Suspense fallback={null}>
           <AdminPanel onClose={() => setShowAdmin(false)} />
         </Suspense>
       )}
       <div className="w-full">
-        {/* Subtle Ambient Background Lighting aligned with Logo Teal & Platinum Silver */}
+        {/* Subtle Ambient Background Lighting */}
         <div className="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-          <div className="absolute top-[-10%] left-[-10%] w-[42%] h-[42%] bg-[#2ca596]/[0.07] blur-[130px] rounded-full"></div>
-          <div className="absolute bottom-[-10%] right-[-10%] w-[42%] h-[42%] bg-[#156d62]/[0.08] blur-[130px] rounded-full"></div>
+          <div className="absolute top-[-10%] left-[-10%] w-[42%] h-[42%] bg-slate-800/20 blur-[130px] rounded-full"></div>
+          <div className="absolute bottom-[-10%] right-[-10%] w-[42%] h-[42%] bg-[#156d62]/[0.07] blur-[130px] rounded-full"></div>
         </div>
-
-        {/* Full Centered Navigation (Visible only when at the top of the page) */}
-        <AnimatePresence initial={false}>
-          {!scrolled && (
-            <motion.div 
-              key="main-centered-nav-wrapper"
-              initial={typeof window !== "undefined" && window.innerWidth < 768 ? false : { opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0, x: 0 }}
-              exit={{ 
-                opacity: 0, 
-                y: -12,
-                transition: { duration: 0.25, ease: "easeInOut" } 
-              }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
-              className="fixed top-4 md:top-6 left-0 right-0 z-50 flex justify-center pointer-events-none px-3 sm:px-4"
-            >
-              <nav className="pointer-events-auto w-full max-w-5xl" aria-label="Navegação principal">
-                <div className="rounded-2xl md:rounded-full px-3.5 sm:px-4 md:px-6 py-2 sm:py-3 flex items-center justify-between border bg-[#0e1111]/90 md:bg-[#0e1111]/75 backdrop-blur-xl border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.6)] md:shadow-none transition-colors duration-300">
-                  <div className="hidden md:flex items-center shrink-0">
-                    <PixelDevTag />
-                  </div>
-                  <div className="flex flex-1 md:flex-none justify-between md:justify-end gap-1 sm:gap-2 md:gap-4 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                    {navItems.map((item) => (
-                      <button 
-                        type="button"
-                        key={item.id}
-                        onClick={(e) => handleNavClick(e, item.id)} 
-                        className={`relative shrink-0 px-3 md:px-3 py-2 md:py-1 text-[11px] sm:text-[12px] md:text-sm font-medium transition-colors duration-300 rounded-xl md:rounded-full group cursor-pointer ${
-                          activeSection === item.id 
-                            ? "text-white" 
-                            : "text-zinc-400 hover:text-zinc-200"
-                        }`}
-                      >
-                        {item.label}
-                        <div className={`absolute -bottom-1 left-1/2 w-4 h-0.5 bg-[#2ca596] rounded-full transition-transform duration-300 -translate-x-1/2 scale-x-0 ${activeSection !== item.id ? 'group-hover:scale-x-100' : ''} hidden md:block`} />
-                        {activeSection === item.id && (
-                          <motion.div 
-                            layoutId="activeNav"
-                            className="absolute inset-0 bg-[#2ca596]/20 border border-[#2ca596]/45 rounded-xl md:rounded-full -z-10 shadow-[0_0_15px_rgba(44,165,150,0.2)] md:shadow-none"
-                            transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                          />
-                        )}
-                      </button>
-                    ))}
-                    
-                    <motion.a
-                      href={WHATSAPP_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      aria-label="Agendar conversa no WhatsApp"
-                      className="ml-2 hidden md:flex shrink-0 px-4 py-1.5 text-xs font-bold text-zinc-950 bg-gradient-to-r from-[#2ca596] to-[#52c4b6] rounded-full items-center gap-2 hover:shadow-[0_0_20px_rgba(44,165,150,0.45)] transition-shadow"
-                    >
-                      AGENDAR CONVERSA
-                    </motion.a>
-                  </div>
-                </div>
-              </nav>
-            </motion.div>
-          )}
-        </AnimatePresence>
 
         {/* Floating Left Menu Button (Mobile only when scrolling down) */}
         <AnimatePresence>
@@ -327,10 +244,10 @@ export default function App() {
                 className={`group flex items-center justify-center p-2.5 rounded-2xl border transition-[background-color,border-color,color,box-shadow] duration-300 backdrop-blur-2xl select-none cursor-pointer ${
                   isMenuOpen
                     ? "bg-[#111918]/95 border-[#52c4b6] text-[#52c4b6] shadow-[0_0_25px_rgba(44,165,150,0.4)]"
-                    : "bg-[#111515]/90 hover:bg-[#141a1a]/95 border-[#2ca596]/35 hover:border-[#52c4b6]/60 text-zinc-200 hover:text-white shadow-[0_8px_30px_rgba(0,0,0,0.75),0_0_20px_rgba(44,165,150,0.15)]"
+                    : "bg-[#111515]/90 hover:bg-[#141a1a]/95 border-white/15 hover:border-white/40 text-zinc-200 hover:text-white shadow-[0_8px_30px_rgba(0,0,0,0.75)]"
                 }`}
               >
-                <div className="flex items-center justify-center text-[#52c4b6]">
+                <div className="flex items-center justify-center text-zinc-100">
                   <AnimatePresence mode="wait" initial={false}>
                     {isMenuOpen ? (
                       <motion.div
@@ -339,7 +256,6 @@ export default function App() {
                         animate={{ rotate: 0, opacity: 1 }}
                         exit={{ rotate: 90, opacity: 0 }}
                         transition={{ duration: 0.15 }}
-                        className="text-[#52c4b6]"
                       >
                         <X size={18} aria-hidden="true" />
                       </motion.div>
@@ -351,7 +267,7 @@ export default function App() {
                         exit={{ rotate: -90, opacity: 0 }}
                         transition={{ duration: 0.15 }}
                       >
-                        <Menu size={18} aria-hidden="true" className="text-[#52c4b6]" />
+                        <Menu size={18} aria-hidden="true" />
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -365,7 +281,6 @@ export default function App() {
         <AnimatePresence>
           {scrolled && isMenuOpen && (
             <>
-              {/* Dimmed backdrop for dismissal on outside click */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -380,7 +295,7 @@ export default function App() {
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: -70, scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 350, damping: 28 }}
-                className="fixed left-4 sm:left-6 top-16 z-50 w-[240px] sm:w-64 p-3 rounded-2xl sm:rounded-3xl bg-[#111515]/95 border border-[#2ca596]/35 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(44,165,150,0.22)] flex md:hidden flex-col gap-2"
+                className="fixed left-4 sm:left-6 top-16 z-50 w-[240px] sm:w-64 p-3 rounded-2xl sm:rounded-3xl bg-[#0d111a]/95 border border-white/15 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.9)] flex md:hidden flex-col gap-2"
               >
                 <div className="flex flex-col gap-1">
                   {navItems.map((item) => (
@@ -393,12 +308,12 @@ export default function App() {
                       }}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-medium flex items-center justify-between transition-colors group cursor-pointer ${
                         activeSection === item.id
-                          ? "bg-[#2ca596]/20 text-white border border-[#2ca596]/45 shadow-[0_0_15px_rgba(44,165,150,0.2)]"
+                          ? "bg-white/10 text-white border border-white/20"
                           : "text-zinc-400 hover:text-white hover:bg-white/5"
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
-                        <ChevronRight size={14} aria-hidden="true" className={activeSection === item.id ? "text-[#52c4b6]" : "text-zinc-600 group-hover:text-zinc-400"} />
+                        <ChevronRight size={14} aria-hidden="true" className={activeSection === item.id ? "text-white" : "text-zinc-600 group-hover:text-zinc-400"} />
                         {item.label}
                       </span>
                     </button>
@@ -410,10 +325,10 @@ export default function App() {
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Agendar conversa no WhatsApp"
-                    className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#177a6e] via-[#2ca596] to-[#52c4b6] text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(44,165,150,0.3)] hover:brightness-110 transition-[filter,box-shadow] uppercase tracking-wider"
+                    aria-label="Contato via WhatsApp"
+                    className="w-full py-2.5 px-3 rounded-xl bg-white text-[#080b11] font-bold text-xs flex items-center justify-center gap-2 hover:bg-zinc-200 transition-colors uppercase tracking-wider"
                   >
-                    <span>Agendar Conversa</span>
+                    <span>Contato via WhatsApp</span>
                   </a>
                 </div>
               </motion.div>
@@ -421,86 +336,112 @@ export default function App() {
           )}
         </AnimatePresence>
 
-      {/* Hero Section */}
-      <Section id="hero" className="pt-28 sm:pt-36 md:pt-44 pb-16 md:pb-32 flex flex-col items-center text-center relative min-h-[90vh] md:min-h-screen justify-center w-full px-4 sm:px-6 md:px-12" noAnimation>
-        <NetworkBackground />
-        
-        <div className="relative z-10 w-full max-w-5xl mx-auto px-2 sm:px-4 flex flex-col items-center">
-          {/* Status Pill in Matte Carbon + Teal */}
-          <div className="mb-6 sm:mb-7 w-full text-center flex justify-center px-2">
-            <span className="px-3.5 sm:px-4 py-1.5 rounded-full bg-[#111515]/95 border border-[#2ca596]/35 text-zinc-200 font-mono text-[10px] sm:text-xs font-medium tracking-wide flex items-center justify-center gap-2 text-center shadow-[0_0_25px_rgba(44,165,150,0.14)] max-w-full">
-              <span className="w-2 h-2 rounded-full bg-[#52c4b6] animate-pulse shrink-0" />
-              <span className="sm:hidden">Disponível para projetos · Paraná, BR</span>
-              <span className="hidden sm:inline">Disponível para projetos e atuação técnica · Paraná, BR</span>
+      {/* Hero Section — Minimalist High-Contrast Reference Layout */}
+      <section
+        id="hero"
+        aria-label="Apresentação principal"
+        className="relative min-h-screen w-full overflow-hidden bg-[#080b11] text-zinc-100 flex flex-col justify-between px-6 sm:px-10 md:px-16 lg:px-24 py-7 sm:py-9"
+      >
+        {/* Subtle ambient lighting in deep graphite / midnight navy */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(30,41,59,0.38)_0%,rgba(8,11,17,0)_70%)]"
+        />
+
+        {/* 1. Top Header: Name on the left, subtle nav in center (desktop), thin pill WhatsApp button on the right */}
+        <header className="relative z-20 flex items-center justify-between w-full max-w-7xl mx-auto">
+          <a
+            href="#hero"
+            onClick={(e) => handleNavClick(e, "hero")}
+            className="font-sans text-sm sm:text-base font-semibold tracking-tight text-white hover:text-zinc-300 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            Mateus Procópio
+          </a>
+
+          <nav aria-label="Navegação principal" className="hidden md:flex items-center gap-7">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={(e) => handleNavClick(e, item.id)}
+                className="text-xs lg:text-sm font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Entrar em contato via WhatsApp"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.02] px-4 sm:px-5 py-2 text-xs sm:text-sm font-medium text-zinc-200 backdrop-blur-sm transition-[border-color,background-color,color,transform] duration-200 hover:border-white/50 hover:bg-white/[0.07] hover:text-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+            <span>Contato via WhatsApp</span>
+          </a>
+        </header>
+
+        {/* 2. Center of the Screen: Greeting tag, 2-line H1 (Solid + Outlined), Short Subtitle, Solid CTA */}
+        <div className="relative z-20 my-auto flex flex-col items-center text-center max-w-5xl mx-auto py-16 sm:py-20">
+          {/* Subtle top greeting tag */}
+          <p className="mb-5 sm:mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs sm:text-sm font-normal text-zinc-300 tracking-wide">
+            <span aria-hidden="true">👋</span>
+            <span>Olá, eu sou Mateus Procópio</span>
+          </p>
+
+          {/* Grandiose 2-line H1: "desenvolvedor" (solid white) + "& engenheiro web" (hollow stroke) */}
+          <h1 className="font-display font-extrabold tracking-tight leading-[0.94] select-none text-balance">
+            <span className="block text-[clamp(2.65rem,8.5vw,7.25rem)] text-white lowercase">
+              desenvolvedor
             </span>
-          </div>
-          
-          {/* Main Headline following the Bicolor Identity of public/Logo.png: MATEUS (Platinum Silver) + PROCÓPIO (Brand Teal) */}
-          <h1 className="text-2xl sm:text-4xl md:text-6xl lg:text-7xl font-display font-bold tracking-wider mb-4 md:mb-5 leading-tight md:leading-[1.08] uppercase max-w-5xl mx-auto text-balance px-2 w-full">
-            <span className="block">
-              <span className="text-[#f4f7f6]">MATEUS </span>
-              <span className="text-[#52c4b6] md:text-brand-teal">PROCÓPIO</span>
-              <span className="block text-base sm:text-2xl md:text-3xl lg:text-4xl text-zinc-300 font-semibold tracking-[0.16em] mt-1">
-                RODRIGUES DA SILVA
-              </span>
-            </span>
-            <span className="block text-lg sm:text-2xl md:text-4xl lg:text-5xl mt-3 md:mt-5 text-[#52c4b6] tracking-normal font-bold">
-              Desenvolvedor Full-Stack &amp; Sistemas Web
+            <span className="block text-[clamp(2.35rem,8vw,6.85rem)] text-transparent lowercase mt-1 sm:mt-2 [-webkit-text-stroke:1.25px_rgba(255,255,255,0.82)] sm:[-webkit-text-stroke:1.75px_rgba(255,255,255,0.85)] md:[-webkit-text-stroke:2px_rgba(255,255,255,0.88)]">
+              &amp; engenheiro web
             </span>
           </h1>
 
-          {/* Signature Divider from Logo.png: "— TECNOLOGIA QUE CONECTA —" */}
-          <div className="flex items-center justify-center gap-3 sm:gap-4 my-4 sm:my-5 w-full max-w-md mx-auto px-4" aria-hidden="true">
-            <span className="h-[1.5px] flex-1 brand-hairline-left rounded-full" />
-            <span className="font-sans text-[10px] sm:text-xs text-zinc-300 tracking-[0.28em] uppercase font-medium shrink-0">
-              Tecnologia que Conecta
-            </span>
-            <span className="h-[1.5px] flex-1 brand-hairline-right rounded-full" />
-          </div>
-          
-          <p className="text-sm sm:text-lg md:text-xl text-zinc-300 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed font-normal text-pretty px-3 sm:px-4 w-full">
-            {hasCustomSubtitle
-              ? content?.hero_subtitle
-              : "Estudante de Análise e Desenvolvimento de Sistemas focado na criação de aplicações web modernas, com base sólida em infraestrutura de TI e redes."}
+          {/* Short subtitle */}
+          <p className="mt-6 sm:mt-8 max-w-xl text-sm sm:text-base md:text-lg font-normal text-zinc-400 leading-relaxed text-pretty">
+            Sistemas web, infraestrutura e experiências digitais.
           </p>
-          
-          <div className="flex flex-row items-center justify-center gap-3 sm:gap-4 px-2 sm:px-0 w-full sm:w-auto">
-            <motion.a 
-              href={WHATSAPP_URL} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              aria-label="Falar no WhatsApp com Mateus Procópio"
-              className="group justify-center px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-[#156d62] via-[#2ca596] to-[#52c4b6] text-zinc-950 rounded-xl md:rounded-2xl font-bold flex items-center gap-2.5 transition-[box-shadow,transform] shadow-[0_0_30px_rgba(44,165,150,0.35)] hover:shadow-[0_0_50px_rgba(82,196,182,0.5)] text-xs sm:text-sm md:text-base uppercase tracking-wider whitespace-nowrap shrink-0"
+
+          {/* Solid and elegant CTA button */}
+          <div className="mt-8 sm:mt-10">
+            <a
+              href="#projetos"
+              onClick={(e) => handleNavClick(e, "projetos")}
+              className="inline-flex items-center justify-center rounded-full bg-white px-7 sm:px-9 py-3.5 sm:py-4 text-xs sm:text-sm font-semibold tracking-wide text-[#080b11] shadow-[0_10px_35px_rgba(255,255,255,0.14)] transition-[background-color,transform,box-shadow] duration-200 hover:bg-zinc-200 hover:shadow-[0_14px_40px_rgba(255,255,255,0.22)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              <span>Falar no WhatsApp</span>
-              <ArrowRight size={18} aria-hidden="true" className="group-hover:translate-x-1 transition-transform shrink-0" />
-            </motion.a>
-            <motion.a 
-              whileHover={{ y: -2, scale: 1.05 }} 
-              whileTap={{ scale: 0.95 }} 
-              href={content?.contacts?.linkedin || "https://www.linkedin.com/in/mateus-procopio-2562a82b3/"} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="shrink-0 flex justify-center items-center p-3.5 sm:p-4 bg-[#111515]/90 border border-white/10 rounded-xl md:rounded-2xl hover:border-[#2ca596]/60 hover:text-[#52c4b6] transition-colors backdrop-blur-md" 
-              aria-label="Perfil do LinkedIn"
-            >
-              <Linkedin size={20} aria-hidden="true" />
-            </motion.a>
+              Veja meus trabalhos
+            </a>
           </div>
         </div>
 
-        <div className="absolute bottom-8 sm:bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-zinc-500" aria-hidden="true">
-          <span className="text-[11px] uppercase tracking-widest font-mono">Scroll</span>
-          <motion.div
-            animate={prefersReducedMotion ? undefined : { y: [0, 6, 0] }}
-            transition={prefersReducedMotion ? undefined : { repeat: Infinity, duration: 2, ease: "easeInOut" }}
-          >
-            <ArrowRight size={14} className="rotate-90 text-[#2ca596]" />
-          </motion.div>
+        {/* 3. Bottom-Right Corner: B&W Photo with fluid fade at the base and edges */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute bottom-0 right-0 sm:right-4 md:right-10 lg:right-16 z-10 w-[220px] sm:w-[280px] md:w-[350px] lg:w-[420px] opacity-35 sm:opacity-65 md:opacity-90"
+        >
+          <img
+            src={content?.profile_image || "/profile.png"}
+            alt="Mateus Procópio"
+            width={420}
+            height={525}
+            loading="eager"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className="w-full h-auto object-cover object-top grayscale contrast-125 brightness-95 [mask-image:radial-gradient(ellipse_at_55%_45%,black_38%,transparent_75%)] [-webkit-mask-image:radial-gradient(ellipse_at_55%_45%,black_38%,transparent_75%)]"
+          />
         </div>
-      </Section>
+
+        {/* 4. Hero Footer: Discreet location line */}
+        <div className="relative z-20 flex items-center justify-center sm:justify-start w-full max-w-7xl mx-auto pt-4 border-t border-white/[0.06]">
+          <p className="font-mono text-[11px] sm:text-xs tracking-widest uppercase text-zinc-500">
+            Tecnologia que Conecta &bull; Goioerê, PR
+          </p>
+        </div>
+      </section>
 
       {/* About Section */}
       <Section id="sobre" className="relative">
