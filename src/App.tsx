@@ -238,20 +238,20 @@ export default function App() {
           </div>
         </div>
 
-        {/* Bottom-Right Corner: B&W Photo framed to the right with fluid fade */}
+        {/* Bottom-Right Corner: B&W Photo — higher, larger & well-framed on mobile; slightly lower on desktop */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute bottom-0 -right-8 sm:-right-4 md:-right-2 lg:right-0 z-10 w-[220px] sm:w-[270px] md:w-[330px] lg:w-[390px] xl:w-[430px] flex justify-end opacity-35 sm:opacity-65 md:opacity-90"
+          className="pointer-events-none select-none absolute bottom-10 sm:bottom-6 md:-bottom-10 lg:-bottom-14 xl:-bottom-16 right-0 sm:right-2 md:right-0 z-10 w-[265px] sm:w-[300px] md:w-[340px] lg:w-[395px] xl:w-[435px] flex justify-end opacity-50 sm:opacity-70 md:opacity-90"
         >
           <img
             src={content?.profile_image || "/profile.png"}
             alt="Mateus Procópio"
-            width={430}
-            height={535}
+            width={435}
+            height={540}
             loading="eager"
             decoding="async"
             referrerPolicy="no-referrer"
-            className="w-full h-auto object-cover object-right-top translate-x-4 sm:translate-x-2 md:translate-x-0 grayscale contrast-125 brightness-95 [mask-image:radial-gradient(ellipse_at_62%_45%,black_40%,transparent_76%)] [-webkit-mask-image:radial-gradient(ellipse_at_62%_45%,black_40%,transparent_76%)]"
+            className="w-full h-auto object-cover object-top translate-x-0 grayscale contrast-125 brightness-95 [mask-image:radial-gradient(ellipse_at_55%_45%,black_42%,transparent_76%)] [-webkit-mask-image:radial-gradient(ellipse_at_55%_45%,black_42%,transparent_76%)]"
           />
         </div>
 
