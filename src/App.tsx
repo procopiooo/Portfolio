@@ -204,10 +204,10 @@ export default function App() {
         {/* Top spacer for fixed header alignment */}
         <div className="h-9 sm:h-10" aria-hidden="true" />
 
-        {/* Center of the Screen: Greeting tag, 2-line H1 (Solid + Outlined), Short Subtitle, Solid CTA */}
-        <div className="relative z-20 my-auto flex flex-col items-center text-center max-w-5xl mx-auto py-16 sm:py-20">
+        {/* Center of the Screen: Mobile-First positioned in upper half so it never covers the portrait; centered on desktop */}
+        <div className="relative z-20 mt-4 sm:mt-8 mb-auto md:my-auto flex flex-col items-center text-center max-w-5xl mx-auto pt-2 pb-[275px] sm:pb-[310px] md:py-20">
           {/* Subtle top greeting tag */}
-          <p className="mb-5 sm:mb-6 inline-flex items-center rounded-full border border-white/12 bg-white/[0.02] px-4 py-1.5 text-xs sm:text-sm font-normal text-zinc-300 tracking-wide">
+          <p className="mb-4 sm:mb-6 inline-flex items-center rounded-full border border-white/12 bg-white/[0.02] px-4 py-1.5 text-xs sm:text-sm font-normal text-zinc-300 tracking-wide">
             <span>Olá, eu sou Mateus Procópio</span>
           </p>
 
@@ -222,12 +222,12 @@ export default function App() {
           </h1>
 
           {/* Short subtitle */}
-          <p className="mt-6 sm:mt-8 max-w-xl text-sm sm:text-base md:text-lg font-normal text-zinc-400 leading-relaxed text-pretty">
+          <p className="mt-4 sm:mt-8 max-w-xl text-sm sm:text-base md:text-lg font-normal text-zinc-400 leading-relaxed text-pretty">
             Sistemas web, infraestrutura e experiências digitais.
           </p>
 
           {/* Solid and elegant CTA button */}
-          <div className="mt-8 sm:mt-10">
+          <div className="mt-6 sm:mt-10">
             <a
               href="#projetos"
               onClick={(e) => handleNavClick(e, "projetos")}
@@ -238,10 +238,10 @@ export default function App() {
           </div>
         </div>
 
-        {/* Bottom-Right Corner: B&W Photo — higher, larger & well-framed on mobile; slightly lower on desktop */}
+        {/* Bottom-Right Corner: B&W Photo — unobstructed below text on mobile (right-aligned, higher & larger); slightly lower on desktop */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute bottom-10 sm:bottom-6 md:-bottom-10 lg:-bottom-14 xl:-bottom-16 right-0 sm:right-2 md:right-0 z-10 w-[265px] sm:w-[300px] md:w-[340px] lg:w-[395px] xl:w-[435px] flex justify-end opacity-50 sm:opacity-70 md:opacity-90"
+          className="pointer-events-none select-none absolute bottom-10 sm:bottom-8 md:-bottom-12 lg:-bottom-16 xl:-bottom-20 right-0 z-10 w-[275px] sm:w-[310px] md:w-[345px] lg:w-[395px] xl:w-[435px] flex justify-end opacity-75 sm:opacity-80 md:opacity-90"
         >
           <img
             src={content?.profile_image || "/profile.png"}
@@ -251,7 +251,7 @@ export default function App() {
             loading="eager"
             decoding="async"
             referrerPolicy="no-referrer"
-            className="w-full h-auto object-cover object-top translate-x-0 grayscale contrast-125 brightness-95 [mask-image:radial-gradient(ellipse_at_55%_45%,black_42%,transparent_76%)] [-webkit-mask-image:radial-gradient(ellipse_at_55%_45%,black_42%,transparent_76%)]"
+            className="w-full h-auto object-cover object-top translate-x-0 grayscale contrast-125 brightness-95 [mask-image:radial-gradient(ellipse_at_56%_45%,black_44%,transparent_77%)] [-webkit-mask-image:radial-gradient(ellipse_at_56%_45%,black_44%,transparent_77%)]"
           />
         </div>
 
