@@ -10,8 +10,9 @@
 > 3. **TOM SOBRE INFRAESTRUTURA E REDES**: Na parte de Infraestrutura e Redes, **nunca** escrever como se o Mateus já soubesse 100% de tudo ou fosse um consultor sênior com domínio absoluto. Sempre posicionar de forma profissional e transparente: ele possui uma **base sólida e prática** (Linux, MikroTik, Proxmox, Zabbix), está em **constante evolução/estudo** e tem **total disposição para estudar demandas específicas e evoluir junto para fechar parcerias**.
 > 4. **TERMOS CORRETOS**: Use sempre **Análise e Desenvolvimento de Sistemas**, **Desenvolvedor Full-Stack** e **Base Técnica / Conhecimento em Infraestrutura de TI & Redes**.
 
-> 🚨 **CONSULTA DAS SKILLS INSTALADAS (`.agents/skills/`):**
-> Sempre que for editar ou criar interfaces neste projeto, siga as diretrizes das skills instaladas no repositório:
+> 🚨 **CONSULTA DAS SKILLS E REGRAS INSTALADAS (`.agents/` e `AGENTS.md`):**
+> Sempre que for editar ou criar interfaces neste projeto, siga as diretrizes das skills e regras instaladas no repositório:
+> - [`mobile-first.md`](.agents/rules/mobile-first.md) / [`AGENTS.md`](./AGENTS.md): Mobile-First obrigatório, proibido tamanhos fixos rígidos em contêineres, prevenção de scroll horizontal, touch targets mínimos de 44x44px (`p-3`/`h-11`), safe areas e verificação para telas de 360px de largura.
 > - [`frontend-design`](.agents/skills/frontend-design/SKILL.md) (Anthropic): estética limpa e autêntica, sem vícios de templates gerados por IA (evitar ícones de estrelinha `Sparkles`, palavras isoladas coloridas no meio de títulos ou frases clichês flutuando sobre fotos).
 > - [`web-design-guidelines`](.agents/skills/web-design-guidelines/SKILL.md) (Vercel): nunca usar `transition-all` (especificar `transition-colors`, `transition-transform`, etc.), garantir `width`/`height` explícitos em `<img>` (zero CLS), acessibilidade completa via teclado (`tabIndex`, `onKeyDown`, `aria-label`), `tabular-nums` em contadores, `text-balance` em títulos e respeito a `prefers-reduced-motion`.
 > - [`agent-browser`](.agents/skills/agent-browser/SKILL.md) (Vercel): automação e verificação visual em navegador real / headless.
