@@ -63,8 +63,20 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
      - O arquivo `public/og-image.jpg` possui `600x600px` e `~26 KB` (bem abaixo do limite rígido de `300 KB` do WhatsApp).
      - Para Twitter/LinkedIn em formato paisagem, `twitter:image` aponta para `https://www.mateusprocopio.com.br/og-share.jpg` (`1200x630px`, `~28 KB`).
 
-7. **Acesso Oculto ao Painel Administrativo (`AdminPanel`):**
-   - No texto de copyright do rodapé (`© 2026 MATEUS PROCOPIO. TODOS OS DIREITOS RESERVADOS.`), o ponto final `.` é o gatilho secreto que abre o `AdminPanel` (carregado via `React.lazy` apenas em telas Desktop `>= 1024px`).
+7. **Acesso e Estrutura da Página Administrativa (`AdminPanel`):**
+   - Em vez de um pop-up/modal flutuante, o painel administrativo agora é uma **página dedicada completa** acessível diretamente pela rota `/admin` (suportada por SPA pushState e rewrites do `vercel.json`) e pelo ponto final secreto `.` no rodapé.
+   - A página possui cabeçalho com botão de retorno ("← Voltar ao Portfólio"), tela de login centralizada e painel completo com abas para:
+     * **Projetos:** criação, edição, galeria de imagens e exclusão;
+     * **Sobre Mim & Hero:** foto de perfil, títulos e texto descritivo;
+     * **Onde Trabalhei (Experiência):** gerenciamento completo da trajetória profissional (cargo, empresa, período, modalidade, resumo e tecnologias);
+     * **Formação:** cursos e especializações;
+     * **Contatos:** e-mail e LinkedIn.
+   - Disponível em Desktop e Mobile com design Mobile-First e touch targets >= 44px.
+
+8. **Seção de Trajetória & Experiência Profissional (`#experiencia`):**
+   - Localizada logo após a apresentação pessoal (`#sobre`) e antes de Formação (`#formacao`).
+   - Apresenta onde o Mateus trabalhou/atuou, empresas atendidas, cargo, período (com badge animado para posições atuais), localidade/modalidade e badges de tecnologias.
+   - Totalmente dinâmica: sincronizada com a tabela `content` do Supabase com fallback gracioso para `DEFAULT_EXPERIENCE`.
 
 ---
 
@@ -73,10 +85,11 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
 | Arquivo / Pasta | Função no Projeto |
 | :--- | :--- |
 | `index.html` | HTML raiz com SEO técnico, Schema.org (`Person`, `ProfilePage`, `WebSite`, `ProfessionalService`), Open Graph (`og-image.jpg`), Twitter Cards e Google Fonts não-bloqueantes. |
-| `src/App.tsx` | Componente principal contendo Navbar responsiva, Hero, Sobre Mim (com os 2 pilares: *Análise & Desenvolvimento de Sistemas* e *Infraestrutura & Redes* + foto limpa), Formação & Especializações (em formato de Grid Técnico numerado), seção de Projetos, Contato e Footer. |
+| `src/types/portfolio.ts` | Definições de tipagem TypeScript (`EducationItem`, `ExperienceItem`, `Project`, `PortfolioContent`) e constantes padrão (`DEFAULT_EDUCATION`, `DEFAULT_EXPERIENCE`). |
+| `src/App.tsx` | Componente principal contendo Navbar responsiva, Hero, Sobre Mim, Trajetória & Onde Atuei (`#experiencia`), Formação & Especializações, Projetos, Contato, Footer e roteamento SPA para `/admin`. |
 | `src/components/ProjectCarousel.tsx` | Cards de projetos empilhados (*sticky stack*) sincronizados com a tabela `projects` do Supabase (com fallback para `DEFAULT_PROJECTS`) e modal de galeria em tela cheia. |
-| `src/components/NetworkBackground.tsx` | Canvas interativo no Hero com nós de rede nas cores Ciano, Azul e Esmeralda (desativado automaticamente em telas `< 768px` e em `prefers-reduced-motion` para máxima performance mobile). |
-| `src/components/AdminPanel.tsx` | Painel administrativo autenticado via Supabase para editar textos do portfólio, foto de perfil, formação e projetos sem precisar mexer no código. |
+| `src/components/NetworkBackground.tsx` | Canvas animado de nós e conexões de rede em Verde-Petróleo e Prata (otimizado no Hero para mobile). |
+| `src/components/AdminPanel.tsx` | Página dedicada de administração autenticada via Supabase para gerenciar projetos, textos, foto de perfil, formação e a seção "Onde Trabalhei". |
 | `src/index.css` | Configuração do Tailwind CSS v4 (`@theme`), fontes (`Inter`, `JetBrains Mono`, `Chakra Petch`), `.technical-grid` e regras de acessibilidade (`:focus-visible`, `scroll-margin-top`). |
 | `public/llms.txt` | Manifesto estruturado em Markdown para leitura por IAs e mecanismos de busca generativos (GEO / AI SEO). |
 | `public/sitemap.xml` & `public/robots.txt` | Arquivos de indexação para o Google Search Console (`googlef2cbb93f9c0fee3e.html`). |

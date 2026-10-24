@@ -4,6 +4,11 @@ import { ProjectCarousel } from "./components/ProjectCarousel";
 import { NetworkBackground } from "./components/NetworkBackground";
 import Markdown from "react-markdown";
 import { supabase } from "./lib/supabase";
+import { 
+  PortfolioContent, 
+  DEFAULT_EDUCATION, 
+  DEFAULT_EXPERIENCE 
+} from "./types/portfolio";
 
 const AdminPanel = lazy(() => import("./components/AdminPanel").then(m => ({ default: m.AdminPanel })));
 import { 
@@ -22,64 +27,45 @@ const Section = ({ children, id, className = "" }: { children: ReactNode, id?: s
   </section>
 );
 
-interface EducationItem {
-  id: string;
-  course: string;
-  school: string;
-  status: string;
-  description: string;
-}
-
-interface PortfolioContent {
-  hero_title: string;
-  hero_subtitle: string;
-  about_text: string;
-  profile_image?: string;
-  education: EducationItem[];
-  contacts: {
-    email: string;
-    linkedin: string;
-  };
-}
-
 const WHATSAPP_URL = "https://wa.me/5544933001120?text=Ol%C3%A1%20Mateus!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.";
 
-const DEFAULT_EDUCATION: EducationItem[] = [
-  {
-    id: "1",
-    course: "Análise e Desenvolvimento de Sistemas",
-    school: "Faculdade Descomplica",
-    status: "Graduação • Em andamento",
-    description: "Foco em análise e projeto de sistemas, desenvolvimento web full-stack, modelagem de bancos de dados relacionais e boas práticas de software."
-  },
-  {
-    id: "2",
-    course: "Redes & Telecomunicações",
-    school: "Forum Telecom",
-    status: "Capacitação • Em andamento",
-    description: "Base prática em fundamentos de redes, roteamento com MikroTik RouterOS e Linux, configuração de equipamentos e conectividade."
-  },
-  {
-    id: "3",
-    course: "Zabbix 7 + Grafana",
-    school: "Monitoramento de Ativos",
-    status: "Curso Técnico • Em andamento",
-    description: "Estudo prático de monitoramento de redes e servidores via SNMP, acompanhamento de métricas e criação de dashboards no Grafana."
-  },
-  {
-    id: "4",
-    course: "Servidores Linux & Proxmox VE",
-    school: "Virtualização & Infraestrutura",
-    status: "Curso Técnico • Em andamento",
-    description: "Fundamentos práticos em virtualização com Proxmox VE, administração de ambientes Ubuntu Server, containers Docker e firewall pfSense."
-  }
-];
-
 export default function App() {
+  const [route, setRoute] = useState<"home" | "admin">(() => {
+    if (typeof window !== "undefined") {
+      const p = window.location.pathname.toLowerCase();
+      if (p === "/admin" || p === "/admin/") return "admin";
+    }
+    return "home";
+  });
+
   const [scrolled, setScrolled] = useState(false);
-  const [showAdmin, setShowAdmin] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [content, setContent] = useState<PortfolioContent | null>(null);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const p = window.location.pathname.toLowerCase();
+      if (p === "/admin" || p === "/admin/") {
+        setRoute("admin");
+      } else {
+        setRoute("home");
+      }
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  const navigateTo = (newRoute: "home" | "admin") => {
+    if (newRoute === "admin") {
+      window.history.pushState(null, "", "/admin");
+      setRoute("admin");
+      window.scrollTo(0, 0);
+    } else {
+      window.history.pushState(null, "", "/");
+      setRoute("home");
+      window.scrollTo(0, 0);
+    }
+  };
 
   useEffect(() => {
     async function fetchContent() {
@@ -106,6 +92,7 @@ export default function App() {
 
   const navItems = [
     { id: "sobre", label: "Sobre" },
+    { id: "experiencia", label: "Experiência" },
     { id: "formacao", label: "Formação" },
     { id: "projetos", label: "Projetos" },
     { id: "contato", label: "Contato" },
@@ -121,12 +108,14 @@ export default function App() {
   };
 
   const handleAdminTriggerClick = () => {
-    if (window.innerWidth >= 1024) { // Desktop only
-      setShowAdmin(true);
-    } else {
-      alert("O painel administrativo está disponível apenas em computadores (Desktop).");
-    }
+    navigateTo("admin");
   };
+
+  const experienceItems = (content?.contacts?.experience && Array.isArray(content.contacts.experience) && content.contacts.experience.length > 0)
+    ? content.contacts.experience
+    : (content?.experience && Array.isArray(content.experience) && content.experience.length > 0)
+      ? content.experience
+      : DEFAULT_EXPERIENCE;
 
   const educationItems = (content?.education && content.education.length > 0) 
     ? content.education 
@@ -138,13 +127,22 @@ export default function App() {
     content.about_text.trim() !== "Sou um desenvolvedor apaixonado por tecnologia..."
   );
 
+  // Dedicated Admin Page View
+  if (route === "admin") {
+    return (
+      <Suspense fallback={
+        <div className="min-h-screen bg-[#080b11] text-[#f4f7f6] flex flex-col items-center justify-center p-6">
+          <div className="w-10 h-10 border-3 border-[#2ca596] border-t-transparent rounded-full animate-spin mb-4" />
+          <p className="font-mono text-xs text-zinc-400">Carregando Painel Administrativo...</p>
+        </div>
+      }>
+        <AdminPanel onBack={() => navigateTo("home")} />
+      </Suspense>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#080b11] text-[#f4f7f6] selection:bg-[#2ca596] selection:text-[#080b11] font-sans antialiased overflow-x-clip w-full">
-      {showAdmin && (
-        <Suspense fallback={null}>
-          <AdminPanel onClose={() => setShowAdmin(false)} />
-        </Suspense>
-      )}
       <div className="w-full">
         {/* Fixed Top Header: Name on the left and "Meu WhatsApp" button on the right stay visible on scroll */}
         <header className="fixed top-0 left-0 right-0 z-50 px-6 sm:px-10 md:px-16 lg:px-24 py-5 sm:py-7 pointer-events-none">
@@ -341,6 +339,74 @@ export default function App() {
               </div>
             </div>
           </div>
+        </div>
+      </Section>
+
+      {/* Experience Section — Professional Trajectory & Where I Worked */}
+      <Section id="experiencia" className="border-t border-white/[0.07]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 sm:mb-16">
+          <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#f4f7f6] text-balance">
+            Trajetória &amp; Onde Atuei
+          </h2>
+          <p className="text-zinc-400 text-xs sm:text-sm max-w-md font-normal leading-relaxed text-pretty">
+            Experiência prática em desenvolvimento de sistemas web, modernização de interfaces e infraestrutura de TI.
+          </p>
+        </div>
+
+        <div className="border-t border-white/10 divide-y divide-white/10 w-full">
+          {experienceItems.map((item, index) => {
+            const isCurrent = (item.period || "").toLowerCase().includes("atual") || (item.period || "").toLowerCase().includes("presente");
+            return (
+              <div
+                key={item.id || index}
+                className="py-8 sm:py-10 grid md:grid-cols-12 gap-4 md:gap-8 items-start"
+              >
+                {/* Left Column: Company & Period */}
+                <div className="md:col-span-4 flex flex-col gap-1.5">
+                  <span className="font-sans text-base sm:text-lg font-bold text-[#f4f7f6]">
+                    {item.company}
+                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className={`inline-flex items-center gap-1.5 font-mono text-xs px-2.5 py-0.5 rounded-full border ${
+                      isCurrent 
+                        ? "text-[#52c4b6] border-[#2ca596]/40 bg-[#2ca596]/10" 
+                        : "text-zinc-400 border-white/10 bg-white/[0.02]"
+                    }`}>
+                      {isCurrent && <span className="h-1.5 w-1.5 rounded-full bg-[#2ca596] animate-pulse" aria-hidden="true" />}
+                      <span>{item.period}</span>
+                    </span>
+                    {item.location && (
+                      <span className="font-mono text-xs text-zinc-500">
+                        &bull; {item.location}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Right Column: Role, Description & Technologies */}
+                <div className="md:col-span-8 flex flex-col gap-3 min-w-0">
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-[#52c4b6]">
+                    {item.role}
+                  </h3>
+                  <p className="text-zinc-300 text-sm sm:text-base leading-relaxed text-pretty">
+                    {item.description}
+                  </p>
+                  {item.technologies && item.technologies.length > 0 && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {item.technologies.map((tech, tIdx) => (
+                        <span
+                          key={tIdx}
+                          className="font-mono text-[11px] sm:text-xs text-zinc-300 bg-white/[0.04] border border-white/10 px-2.5 py-1 rounded-md"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </Section>
 
