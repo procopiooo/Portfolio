@@ -111,7 +111,7 @@ procopio-_-dev/
 - **Website Oficial:** [https://mateusprocopio.com.br](https://mateusprocopio.com.br)
 - **Desenvolvedor:** Mateus Procópio Rodrigues da Silva
 - **GitHub:** [@procopiooo](https://github.com/procopiooo)
-- **LinkedIn:** [linkedin.com/in/mateus-procopio](https://linkedin.com/in/mateus-procopio)
+- **LinkedIn:** [linkedin.com/in/mateus-procopio-2562a82b3](https://www.linkedin.com/in/mateus-procopio-2562a82b3/)
 - **E-mail:** [mateus22rodrigues@gmail.com](mailto:mateus22rodrigues@gmail.com)
 
 ---
