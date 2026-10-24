@@ -191,7 +191,7 @@ export default function App() {
       <section
         id="hero"
         aria-label="Apresentação principal"
-        className="relative min-h-screen w-full overflow-hidden bg-[#080b11] text-[#f4f7f6] flex flex-col justify-between px-6 sm:px-10 md:px-16 lg:px-24 py-7 sm:py-9"
+        className="relative min-h-[100dvh] w-full overflow-hidden bg-[#080b11] text-[#f4f7f6] flex flex-col justify-between px-6 sm:px-10 md:px-16 lg:px-24 pt-6 pb-4 sm:pt-8 sm:pb-5 md:pt-8 md:pb-6"
       >
         {/* Subtle ambient lighting grounded in dark slate and restrained brand petrol-teal */}
         <div
@@ -203,12 +203,12 @@ export default function App() {
         <NetworkBackground mobileOnly />
 
         {/* Top spacer for fixed header alignment */}
-        <div className="h-9 sm:h-10" aria-hidden="true" />
+        <div className="h-8 sm:h-10" aria-hidden="true" />
 
         {/* Center of the Screen: Vertically centered on both mobile and desktop */}
-        <div className="relative z-20 my-auto flex flex-col items-center text-center max-w-5xl mx-auto py-12 sm:py-16 md:py-20">
+        <div className="relative z-20 my-auto flex flex-col items-center text-center max-w-5xl mx-auto py-4 sm:py-6 md:py-8">
           {/* Subtle top greeting tag */}
-          <p className="mb-4 sm:mb-6 inline-flex items-center rounded-full border border-white/12 bg-white/[0.02] px-4 py-1.5 text-xs sm:text-sm font-normal text-zinc-300 tracking-wide">
+          <p className="mb-3.5 sm:mb-5 inline-flex items-center rounded-full border border-white/12 bg-white/[0.02] px-4 py-1.5 text-xs sm:text-sm font-normal text-zinc-300 tracking-wide">
             <span>Olá, eu sou Mateus Procópio</span>
           </p>
 
@@ -223,12 +223,12 @@ export default function App() {
           </h1>
 
           {/* Short subtitle */}
-          <p className="mt-4 sm:mt-8 max-w-xl text-sm sm:text-base md:text-lg font-normal text-zinc-400 leading-relaxed text-pretty">
+          <p className="mt-3.5 sm:mt-6 max-w-xl text-sm sm:text-base md:text-lg font-normal text-zinc-400 leading-relaxed text-pretty">
             Sistemas web, infraestrutura e experiências digitais.
           </p>
 
           {/* Solid and elegant CTA button */}
-          <div className="mt-6 sm:mt-10">
+          <div className="mt-5 sm:mt-8">
             <a
               href="#projetos"
               onClick={(e) => handleNavClick(e, "projetos")}
@@ -242,7 +242,7 @@ export default function App() {
         {/* Bottom-Right Corner: B&W Photo — visible only on desktop/tablet (md+), hidden on mobile */}
         <div
           aria-hidden="true"
-          className="hidden md:flex pointer-events-none select-none absolute md:-bottom-12 lg:-bottom-16 xl:-bottom-20 right-0 z-10 md:w-[345px] lg:w-[395px] xl:w-[435px] justify-end md:opacity-90"
+          className="hidden md:flex pointer-events-none select-none absolute md:-bottom-10 lg:-bottom-14 xl:-bottom-16 right-0 z-10 md:w-[345px] lg:w-[395px] xl:w-[435px] justify-end md:opacity-90"
         >
           <img
             src={content?.profile_image || "/profile.png"}
@@ -257,9 +257,9 @@ export default function App() {
         </div>
 
         {/* Hero Footer: Discreet location line */}
-        <div className="relative z-20 flex items-center justify-center sm:justify-start w-full max-w-7xl mx-auto pt-4 border-t border-white/[0.07]">
-          <p className="font-mono text-[11px] sm:text-xs tracking-wider text-zinc-500 flex items-center gap-2">
-            <span>Tecnologia que Conecta</span>
+        <div className="relative z-20 flex items-center justify-center sm:justify-start w-full max-w-7xl mx-auto pt-3.5 sm:pt-4 border-t border-white/[0.08]">
+          <p className="font-mono text-[11px] sm:text-xs tracking-wider text-zinc-400 flex items-center gap-2">
+            <span className="font-medium text-zinc-300">Tecnologia que Conecta</span>
             <span className="text-[#2ca596]" aria-hidden="true">&bull;</span>
             <span>Goioerê, PR</span>
           </p>

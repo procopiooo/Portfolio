@@ -13,3 +13,4 @@ Toda vez que você gerar, refatorar ou sugerir código de interface (especialmen
 ---
 
 > Consulte também o arquivo [`cerebro.md`](./cerebro.md) para o contexto completo de posicionamento profissional, paleta de cores e arquitetura do portfólio.
+
