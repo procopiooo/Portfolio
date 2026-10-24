@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'react';
 
-export function NetworkBackground() {
+export function NetworkBackground({ mobileOnly = false }: { mobileOnly?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    if (window.innerWidth < 768) return;
+    if (mobileOnly && window.innerWidth >= 768) return;
+    if (!mobileOnly && window.innerWidth < 768) return;
     
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) return;
@@ -14,9 +15,10 @@ export function NetworkBackground() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let particles: { x: number, y: number, vx: number, vy: number, color: string, radius: number }[] = [];
+    let particles: { x: number, y: number, vx: number, vy: number, color: string, radius: number, phase: number }[] = [];
     let animationFrameId: number;
     let mouse = { x: -1000, y: -1000 };
+    let tick = 0;
 
     const colors = [
       'rgba(44, 165, 150, ',  // Brand Teal (#2ca596)
@@ -26,36 +28,48 @@ export function NetworkBackground() {
     ];
 
     const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      initParticles();
+      if (mobileOnly && window.innerWidth >= 768) {
+        particles = [];
+        return;
+      }
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initParticles(width, height);
     };
 
-    const initParticles = () => {
+    const initParticles = (width: number, height: number) => {
       particles = [];
-      const isMobile = window.innerWidth < 768;
-      // Do not render particles on mobile for much better performance
-      if (isMobile) return;
+      const isMobile = width < 768;
+      if (mobileOnly && !isMobile) return;
+      if (!mobileOnly && isMobile) return;
       
-      const count = 55;
+      const count = isMobile ? 34 : 55;
       for (let i = 0; i < count; i++) {
         const color = colors[i % colors.length];
         particles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * (isMobile ? 0.35 : 0.35),
+          vy: (Math.random() - 0.5) * (isMobile ? 0.35 : 0.35),
           color,
-          radius: 1.2 + Math.random() * 0.8,
+          radius: (isMobile ? 1.6 : 1.2) + Math.random() * 1.0,
+          phase: Math.random() * Math.PI * 2,
         });
       }
     };
 
     const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.lineWidth = 0.6;
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      ctx.clearRect(0, 0, width, height);
+      ctx.lineWidth = width < 768 ? 0.85 : 0.7;
+      tick += 0.025;
       
-      const maxDistance = 140;
+      const maxDistance = width < 768 ? 130 : 140;
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -64,27 +78,27 @@ export function NetworkBackground() {
         p.y += p.vy;
 
         // Bounce off edges
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
 
-        // Draw node
+        // Subtle pulse on nodes
+        const pulse = Math.sin(tick + p.phase) * 0.18;
         let currentRadius = p.radius;
-        let opacity = 0.35;
+        let opacity = 0.52 + pulse;
 
-        // Interaction with mouse
+        // Interaction with touch/mouse
         const dxMouse = p.x - mouse.x;
         const dyMouse = p.y - mouse.y;
         const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
         
-        if (distMouse < 160) {
-            const influence = 1 - distMouse / 160;
-            currentRadius += influence * 1.5;
-            opacity += influence * 0.5;
+        if (distMouse < 150) {
+            const influence = 1 - distMouse / 150;
+            currentRadius += influence * 1.4;
+            opacity += influence * 0.45;
             
-            p.x += dxMouse * 0.006;
-            p.y += dyMouse * 0.006;
+            p.x += dxMouse * 0.005;
+            p.y += dyMouse * 0.005;
             
-            // Connect to mouse with neon beam
             ctx.beginPath();
             ctx.strokeStyle = `${p.color}${0.25 * influence})`;
             ctx.moveTo(p.x, p.y);
@@ -105,9 +119,9 @@ export function NetworkBackground() {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < maxDistance) {
-            let connectionOpacity = 0.12 * (1 - dist / maxDistance);
-            if (distMouse < 160) {
-              connectionOpacity += (1 - distMouse / 160) * 0.2;
+            let connectionOpacity = 0.24 * (1 - dist / maxDistance);
+            if (distMouse < 150) {
+              connectionOpacity += (1 - distMouse / 150) * 0.2;
             }
             
             ctx.beginPath();
@@ -124,11 +138,25 @@ export function NetworkBackground() {
 
     const handleMouseMove = (e: MouseEvent) => {
       mouse.x = e.clientX;
-      mouse.y = e.clientY + window.scrollY;
+      mouse.y = e.clientY;
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (e.touches.length > 0) {
+        mouse.x = e.touches[0].clientX;
+        mouse.y = e.touches[0].clientY;
+      }
+    };
+
+    const handleTouchEnd = () => {
+      mouse.x = -1000;
+      mouse.y = -1000;
     };
 
     window.addEventListener('resize', resize);
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+    window.addEventListener('touchend', handleTouchEnd, { passive: true });
 
     resize();
     draw();
@@ -136,14 +164,19 @@ export function NetworkBackground() {
     return () => {
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener('touchend', handleTouchEnd);
       cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [mobileOnly]);
 
   return (
     <canvas 
       ref={canvasRef} 
-      className="hidden md:block absolute top-0 left-0 w-full h-[100vh] z-0 pointer-events-none opacity-40 mix-blend-screen" 
+      aria-hidden="true"
+      className={`${
+        mobileOnly ? "block md:hidden opacity-80" : "hidden md:block opacity-40"
+      } absolute inset-0 w-full h-full z-0 pointer-events-none mix-blend-screen`} 
     />
   );
 }

@@ -1,6 +1,7 @@
 import React, { ReactNode, useState, useEffect, lazy, Suspense } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ProjectCarousel } from "./components/ProjectCarousel";
+import { NetworkBackground } from "./components/NetworkBackground";
 import Markdown from "react-markdown";
 import { supabase } from "./lib/supabase";
 
@@ -198,14 +199,17 @@ export default function App() {
         {/* Subtle ambient lighting grounded in dark slate and restrained brand petrol-teal */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(30,41,59,0.34)_0%,rgba(44,165,150,0.04)_38%,rgba(8,11,17,0)_72%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(30,41,59,0.38)_0%,rgba(44,165,150,0.09)_38%,rgba(8,11,17,0)_72%)] md:bg-[radial-gradient(circle_at_50%_38%,rgba(30,41,59,0.34)_0%,rgba(44,165,150,0.04)_38%,rgba(8,11,17,0)_72%)]"
         />
+
+        {/* Mobile-only animated network background replacing the Hero portrait on phones */}
+        <NetworkBackground mobileOnly />
 
         {/* Top spacer for fixed header alignment */}
         <div className="h-9 sm:h-10" aria-hidden="true" />
 
-        {/* Center of the Screen: Mobile-First positioned in upper half so it never covers the portrait; centered on desktop */}
-        <div className="relative z-20 mt-4 sm:mt-8 mb-auto md:my-auto flex flex-col items-center text-center max-w-5xl mx-auto pt-2 pb-[275px] sm:pb-[310px] md:py-20">
+        {/* Center of the Screen: Vertically centered on both mobile and desktop */}
+        <div className="relative z-20 my-auto flex flex-col items-center text-center max-w-5xl mx-auto py-12 sm:py-16 md:py-20">
           {/* Subtle top greeting tag */}
           <p className="mb-4 sm:mb-6 inline-flex items-center rounded-full border border-white/12 bg-white/[0.02] px-4 py-1.5 text-xs sm:text-sm font-normal text-zinc-300 tracking-wide">
             <span>Olá, eu sou Mateus Procópio</span>
@@ -238,10 +242,10 @@ export default function App() {
           </div>
         </div>
 
-        {/* Bottom-Right Corner: B&W Photo — positioned higher on mobile to match desktop framing */}
+        {/* Bottom-Right Corner: B&W Photo — visible only on desktop/tablet (md+), hidden on mobile */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute bottom-24 sm:bottom-20 md:-bottom-12 lg:-bottom-16 xl:-bottom-20 right-0 z-10 w-[265px] sm:w-[300px] md:w-[345px] lg:w-[395px] xl:w-[435px] flex justify-end opacity-75 sm:opacity-80 md:opacity-90"
+          className="hidden md:flex pointer-events-none select-none absolute md:-bottom-12 lg:-bottom-16 xl:-bottom-20 right-0 z-10 md:w-[345px] lg:w-[395px] xl:w-[435px] justify-end md:opacity-90"
         >
           <img
             src={content?.profile_image || "/profile.png"}
