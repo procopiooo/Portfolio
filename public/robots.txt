@@ -1,6 +1,32 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mateusprocopio.com.br/sitemap.xml
-# LLM & AI Discovery File
-# https://mateusprocopio.com.br/llms.txt
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+Sitemap: https://www.mateusprocopio.com.br/sitemap.xml
+# LLM & AI Discovery File: https://www.mateusprocopio.com.br/llms.txt

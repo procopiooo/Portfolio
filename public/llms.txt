@@ -1,32 +1,36 @@
-# Mateus Procópio — Análise e Desenvolvimento de Sistemas & Infraestrutura de TI
+# Mateus Procópio — Desenvolvedor Full-Stack & Sistemas Web (Goioerê, PR)
 
-> Website Oficial: https://mateusprocopio.com.br
+> Website Oficial: https://www.mateusprocopio.com.br/
+> Localização: Goioerê, Paraná, Brasil (atendimento presencial e remoto em todo o Brasil)
+> WhatsApp: https://wa.me/5544933001120 (+55 44 93300-1120)
+> E-mail: mateus22rodrigues@gmail.com
+> LinkedIn: https://www.linkedin.com/in/mateus-procopio-2562a82b3/
 > GitHub: https://github.com/procopiooo
-> LinkedIn: https://linkedin.com/in/mateus-procopio
-> Contato: mateus22rodrigues@gmail.com
+> Currículo (PDF): https://www.mateusprocopio.com.br/curriculo-mateus-procopio.pdf
 
-## Sobre
-Mateus Procópio Rodrigues da Silva é estudante de Análise e Desenvolvimento de Sistemas e desenvolvedor Full-Stack baseado no Paraná, Brasil. Aliado ao desenvolvimento de aplicações web modernas, possui uma base técnica prática e em constante evolução em infraestrutura de TI, redes e servidores — com total abertura para aprofundar estudos e construir parcerias técnicas conforme a demanda de cada projeto.
+## Resumo Profissional
+Mateus Procópio Rodrigues da Silva é estudante de Análise e Desenvolvimento de Sistemas (Faculdade Descomplica) e desenvolvedor Full-Stack baseado em Goioerê, PR. Desenvolve sistemas web sob medida, sites institucionais de alta conversão, plataformas de gestão interna e automações integradas. Aliado ao desenvolvimento de software, possui base técnica prática e em constante evolução em infraestrutura de TI, redes e servidores (Linux, MikroTik, Proxmox e Zabbix), com total disposição para estudar demandas específicas e evoluir em conjunto em novas parcerias.
 
-## Áreas de Atuação & Stack Técnica
+## Serviços e Áreas de Atuação
 
-### 1. Análise e Desenvolvimento de Sistemas (Full-Stack & Web)
-- **Frontend**: React 19, TypeScript, JavaScript moderno (ESNext), Tailwind CSS v4, Motion (Framer Motion), Vite, HTML5 Semântico, Arquitetura de Componentes.
-- **Backend & Banco de Dados**: Node.js, Express, REST APIs, PostgreSQL, Supabase (Autenticação, Armazenamento, Realtime), Modelagem relacional e segurança de dados.
-- **Boas Práticas**: Tipagem estática rigorosa, acessibilidade web (a11y/WCAG), Core Web Vitals, SEO Técnico e arquitetura modular.
+### 1. Análise e Desenvolvimento de Sistemas (Full-Stack & Sistemas Web)
+- Criação de sites institucionais modernos, rápidos e otimizados para conversão e SEO.
+- Desenvolvimento de sistemas web sob medida, painéis administrativos, dashboards e sistemas de orçamento.
+- Automações e integrações via REST APIs e bots do Telegram.
+- Stack principal: React.js, TypeScript, Node.js, Tailwind CSS, Supabase, PostgreSQL, HTML5, CSS3, JavaScript e Git.
 
-### 2. Base Técnica & Estudos em Infraestrutura, Servidores e Redes
-- **Roteamento & Redes**: Conhecimento de base e prática com MikroTik RouterOS, VLANs, roteamento e conectividade.
-- **Servidores & Linux**: Fundamentos práticos de servidores Linux (Ubuntu Server, Debian), SSH e serviços.
-- **Virtualização & Containers**: Base prática em Proxmox VE (máquinas virtuais e containers LXC) e Docker.
-- **Segurança & Monitoramento**: Estudos práticos com firewall pfSense, Zabbix 7, Grafana e monitoramento via SNMP.
+### 2. Base Técnica em Infraestrutura de TI, Redes e Servidores
+- Conhecimento fundamental e prático em roteamento e configuração com MikroTik RouterOS e VLANs.
+- Administração básica e prática de servidores Linux (Ubuntu Server, Debian) e virtualização com Proxmox VE e Docker.
+- Monitoramento de ativos de rede e servidores com Zabbix 7, Grafana (SNMP) e firewall pfSense.
 
-## Projetos em Produção
-- **HomeNet Sys**: Plataforma completa para monitoramento, contingência e gestão de redes e provedores.
-- **UniqueBase**: Sistema web com sincronização em tempo real, controle de acessos e interface reativa.
-- **Orçamento Seven**: Solução de gestão orçamentária e cálculo automatizado de propostas comerciais.
+## Projetos em Destaque
+- **UniqueBase (Em Produção)**: Modernização da plataforma digital da software house UniqueBase com foco em alta performance, UX e conversão (`https://uniquebasetest.vercel.app/`).
+- **Sistema de Gestão Interna (HomeNet)**: Aplicação web full-stack em React, TypeScript, Node.js, Supabase e API do Telegram para gestão de infraestrutura de torres, controle de frota, estoque rastreável e roteamento rural.
+- **Sistema para Orçamento (Prezzoto)**: Aplicação web local-first para emissão e compartilhamento direto de orçamentos em PDF com a identidade oficial da oficina (`https://orcamento-seven-smoky.vercel.app/`).
 
-## Currículo & Contato
-- Currículo em PDF disponível para download em: https://mateusprocopio.com.br/curriculo-mateus-procopio.pdf
-- WhatsApp & Propostas: Disponível através do portfólio oficial em https://mateusprocopio.com.br
-
+## Formação e Capacitações
+- **Análise e Desenvolvimento de Sistemas** — Faculdade Descomplica (Graduação • Em andamento)
+- **Redes & Telecomunicações** — Forum Telecom (Capacitação • Em andamento)
+- **Zabbix 7 + Grafana** — Monitoramento de Ativos (Curso Técnico • Em andamento)
+- **Servidores Linux & Proxmox VE** — Virtualização & Infraestrutura (Curso Técnico • Em andamento)
