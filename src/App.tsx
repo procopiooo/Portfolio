@@ -238,10 +238,10 @@ export default function App() {
           </div>
         </div>
 
-        {/* Bottom-Right Corner: B&W Photo — unobstructed below text on mobile (right-aligned, higher & larger); slightly lower on desktop */}
+        {/* Bottom-Right Corner: B&W Photo — positioned higher on mobile to match desktop framing */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute bottom-10 sm:bottom-8 md:-bottom-12 lg:-bottom-16 xl:-bottom-20 right-0 z-10 w-[275px] sm:w-[310px] md:w-[345px] lg:w-[395px] xl:w-[435px] flex justify-end opacity-75 sm:opacity-80 md:opacity-90"
+          className="pointer-events-none select-none absolute bottom-24 sm:bottom-20 md:-bottom-12 lg:-bottom-16 xl:-bottom-20 right-0 z-10 w-[265px] sm:w-[300px] md:w-[345px] lg:w-[395px] xl:w-[435px] flex justify-end opacity-75 sm:opacity-80 md:opacity-90"
         >
           <img
             src={content?.profile_image || "/profile.png"}
