@@ -2,11 +2,24 @@
   "framework": "vite",
   "rewrites": [
     {
-      "source": "/((?!sitemap\\.xml|robots\\.txt|llms\\.txt|googlef2cbb93f9c0fee3e\\.html|assets/|.*\\.[a-zA-Z0-9]+$).*)",
+      "source": "/((?!sitemap\\.xml|robots\\.txt|llms\\.txt|BingSiteAuth\\.xml|googlef2cbb93f9c0fee3e\\.html|assets/|.*\\.[a-zA-Z0-9]+$).*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
+    {
+      "source": "/BingSiteAuth.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    },
     {
       "source": "/sitemap.xml",
       "headers": [
