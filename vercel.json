@@ -2,7 +2,7 @@
   "framework": "vite",
   "rewrites": [
     {
-      "source": "/((?!sitemap\\.xml|robots\\.txt|llms\\.txt|BingSiteAuth\\.xml|googlef2cbb93f9c0fee3e\\.html|assets/|.*\\.[a-zA-Z0-9]+$).*)",
+      "source": "/((?!sitemap\\.xml|robots\\.txt|llms\\.txt|BingSiteAuth\\.xml|69f74966ec54e459a936413b31f10fee\\.txt|googlef2cbb93f9c0fee3e\\.html|assets/|.*\\.[a-zA-Z0-9]+$).*)",
       "destination": "/index.html"
     }
   ],
