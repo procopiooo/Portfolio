@@ -90,9 +90,14 @@ export default function App() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const savedExperiences = content?.contacts?.experience ?? content?.experience;
+  const experienceItems = Array.isArray(savedExperiences) 
+    ? savedExperiences 
+    : DEFAULT_EXPERIENCE;
+
   const navItems = [
     { id: "sobre", label: "Sobre" },
-    { id: "experiencia", label: "Experiência" },
+    ...(experienceItems.length > 0 ? [{ id: "experiencia", label: "Experiência" }] : []),
     { id: "formacao", label: "Formação" },
     { id: "projetos", label: "Projetos" },
     { id: "contato", label: "Contato" },
@@ -110,12 +115,6 @@ export default function App() {
   const handleAdminTriggerClick = () => {
     navigateTo("admin");
   };
-
-  const experienceItems = (content?.contacts?.experience && Array.isArray(content.contacts.experience) && content.contacts.experience.length > 0)
-    ? content.contacts.experience
-    : (content?.experience && Array.isArray(content.experience) && content.experience.length > 0)
-      ? content.experience
-      : DEFAULT_EXPERIENCE;
 
   const educationItems = (content?.education && content.education.length > 0) 
     ? content.education 
@@ -343,72 +342,74 @@ export default function App() {
       </Section>
 
       {/* Experience Section — Professional Trajectory & Where I Worked */}
-      <Section id="experiencia" className="border-t border-white/[0.07]">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 sm:mb-16">
-          <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#f4f7f6] text-balance">
-            Trajetória &amp; Onde Atuei
-          </h2>
-          <p className="text-zinc-400 text-xs sm:text-sm max-w-md font-normal leading-relaxed text-pretty">
-            Experiência prática em desenvolvimento de sistemas web, modernização de interfaces e infraestrutura de TI.
-          </p>
-        </div>
+      {experienceItems.length > 0 && (
+        <Section id="experiencia" className="border-t border-white/[0.07]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 sm:mb-16">
+            <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#f4f7f6] text-balance">
+              Trajetória &amp; Onde Atuei
+            </h2>
+            <p className="text-zinc-400 text-xs sm:text-sm max-w-md font-normal leading-relaxed text-pretty">
+              Experiência prática em desenvolvimento de sistemas web, modernização de interfaces e infraestrutura de TI.
+            </p>
+          </div>
 
-        <div className="border-t border-white/10 divide-y divide-white/10 w-full">
-          {experienceItems.map((item, index) => {
-            const isCurrent = (item.period || "").toLowerCase().includes("atual") || (item.period || "").toLowerCase().includes("presente");
-            return (
-              <div
-                key={item.id || index}
-                className="py-8 sm:py-10 grid md:grid-cols-12 gap-4 md:gap-8 items-start"
-              >
-                {/* Left Column: Company & Period */}
-                <div className="md:col-span-4 flex flex-col gap-1.5">
-                  <span className="font-sans text-base sm:text-lg font-bold text-[#f4f7f6]">
-                    {item.company}
-                  </span>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className={`inline-flex items-center gap-1.5 font-mono text-xs px-2.5 py-0.5 rounded-full border ${
-                      isCurrent 
-                        ? "text-[#52c4b6] border-[#2ca596]/40 bg-[#2ca596]/10" 
-                        : "text-zinc-400 border-white/10 bg-white/[0.02]"
-                    }`}>
-                      {isCurrent && <span className="h-1.5 w-1.5 rounded-full bg-[#2ca596] animate-pulse" aria-hidden="true" />}
-                      <span>{item.period}</span>
+          <div className="border-t border-white/10 divide-y divide-white/10 w-full">
+            {experienceItems.map((item, index) => {
+              const isCurrent = (item.period || "").toLowerCase().includes("atual") || (item.period || "").toLowerCase().includes("presente");
+              return (
+                <div
+                  key={item.id || index}
+                  className="py-8 sm:py-10 grid md:grid-cols-12 gap-4 md:gap-8 items-start"
+                >
+                  {/* Left Column: Company & Period */}
+                  <div className="md:col-span-4 flex flex-col gap-1.5">
+                    <span className="font-sans text-base sm:text-lg font-bold text-[#f4f7f6]">
+                      {item.company}
                     </span>
-                    {item.location && (
-                      <span className="font-mono text-xs text-zinc-500">
-                        &bull; {item.location}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className={`inline-flex items-center gap-1.5 font-mono text-xs px-2.5 py-0.5 rounded-full border ${
+                        isCurrent 
+                          ? "text-[#52c4b6] border-[#2ca596]/40 bg-[#2ca596]/10" 
+                          : "text-zinc-400 border-white/10 bg-white/[0.02]"
+                      }`}>
+                        {isCurrent && <span className="h-1.5 w-1.5 rounded-full bg-[#2ca596] animate-pulse" aria-hidden="true" />}
+                        <span>{item.period}</span>
                       </span>
+                      {item.location && (
+                        <span className="font-mono text-xs text-zinc-500">
+                          &bull; {item.location}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Right Column: Role, Description & Technologies */}
+                  <div className="md:col-span-8 flex flex-col gap-3 min-w-0">
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-[#52c4b6]">
+                      {item.role}
+                    </h3>
+                    <p className="text-zinc-300 text-sm sm:text-base leading-relaxed text-pretty">
+                      {item.description}
+                    </p>
+                    {item.technologies && item.technologies.length > 0 && (
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        {item.technologies.map((tech, tIdx) => (
+                          <span
+                            key={tIdx}
+                            className="font-mono text-[11px] sm:text-xs text-zinc-300 bg-white/[0.04] border border-white/10 px-2.5 py-1 rounded-md"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
                     )}
                   </div>
                 </div>
-
-                {/* Right Column: Role, Description & Technologies */}
-                <div className="md:col-span-8 flex flex-col gap-3 min-w-0">
-                  <h3 className="font-display text-lg sm:text-xl font-bold text-[#52c4b6]">
-                    {item.role}
-                  </h3>
-                  <p className="text-zinc-300 text-sm sm:text-base leading-relaxed text-pretty">
-                    {item.description}
-                  </p>
-                  {item.technologies && item.technologies.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {item.technologies.map((tech, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="font-mono text-[11px] sm:text-xs text-zinc-300 bg-white/[0.04] border border-white/10 px-2.5 py-1 rounded-md"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </Section>
+              );
+            })}
+          </div>
+        </Section>
+      )}
 
       {/* Education & Certifications Section — Editorial Qualification Ledger */}
       <Section id="formacao" className="border-t border-white/[0.07]">

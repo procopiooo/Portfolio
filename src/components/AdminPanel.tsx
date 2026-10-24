@@ -17,7 +17,8 @@ import {
   Building2,
   ArrowLeft,
   ChevronUp,
-  ChevronDown
+  ChevronDown,
+  RotateCcw
 } from 'lucide-react';
 import { 
   Project, 
@@ -34,11 +35,9 @@ const defaultContent: PortfolioContent = {
   about_text: "Sou um desenvolvedor apaixonado por tecnologia...",
   profile_image: "",
   education: DEFAULT_EDUCATION,
-  experience: DEFAULT_EXPERIENCE,
   contacts: { 
     email: "", 
     linkedin: "", 
-    experience: DEFAULT_EXPERIENCE 
   }
 };
 
@@ -47,12 +46,13 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
 
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [savingContent, setSavingContent] = useState(false);
   const [projects, setProjects] = useState<Project[]>([]);
   const [content, setContent] = useState<PortfolioContent>(defaultContent);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [loginPassword, setLoginPassword] = useState('');
-  const [activeTab, setActiveTab] = useState<'projetos' | 'geral' | 'experiencias' | 'formacao' | 'contatos'>('projetos');
+  const [activeTab, setActiveTab] = useState<'projetos' | 'geral' | 'experiencias' | 'formacao' | 'contatos'>('experiencias');
   const [uploadingImage, setUploadingImage] = useState(false);
   const [uploadingProfile, setUploadingProfile] = useState(false);
 
@@ -135,15 +135,15 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
       if (error && error.code !== 'PGRST116' && error.code !== 'PGRST205') throw error; 
       if (data) {
         const loaded = data as unknown as PortfolioContent;
-        const loadedExp = (loaded.contacts?.experience && Array.isArray(loaded.contacts.experience) && loaded.contacts.experience.length > 0)
-          ? loaded.contacts.experience
-          : (loaded.experience && Array.isArray(loaded.experience) && loaded.experience.length > 0)
-            ? loaded.experience
-            : DEFAULT_EXPERIENCE;
+        const savedExp = loaded.contacts?.experience ?? loaded.experience;
+        // If savedExp is an array (even if empty []), use it! Only fallback to DEFAULT if undefined.
+        const loadedExp = Array.isArray(savedExp) ? savedExp : DEFAULT_EXPERIENCE;
 
         setContent({
           ...defaultContent,
           ...loaded,
+          id: loaded.id,
+          doc_id: loaded.doc_id || 'main',
           experience: loadedExp,
           contacts: {
             ...defaultContent.contacts,
@@ -157,35 +157,65 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
     }
   };
 
-  const saveContent = async (newContent: PortfolioContent) => {
+  const saveContent = async (newContent: PortfolioContent): Promise<boolean> => {
+    setSavingContent(true);
+    setError(null);
     try {
-      setError(null);
-      // Ensures data is structured in valid Postgres columns without 400 schema error
-      const payload = {
+      const experiencesToSave = Array.isArray(newContent.experience)
+        ? newContent.experience
+        : (Array.isArray(newContent.contacts?.experience) ? newContent.contacts.experience : []);
+
+      // Structure data matching Postgres content table columns precisely
+      const payload: Record<string, any> = {
         doc_id: 'main',
-        hero_title: newContent.hero_title,
-        hero_subtitle: newContent.hero_subtitle,
-        about_text: newContent.about_text,
-        profile_image: newContent.profile_image,
-        education: newContent.education,
+        hero_title: newContent.hero_title || '',
+        hero_subtitle: newContent.hero_subtitle || '',
+        about_text: newContent.about_text || '',
+        profile_image: newContent.profile_image || '',
+        education: newContent.education || [],
         contacts: {
           email: newContent.contacts?.email || '',
           linkedin: newContent.contacts?.linkedin || '',
-          experience: newContent.experience || newContent.contacts?.experience || DEFAULT_EXPERIENCE,
+          experience: experiencesToSave,
         }
       };
 
-      const { data, error } = await supabase.from('content').upsert(payload).select().single();
+      if (newContent.id) {
+        payload.id = newContent.id;
+      }
+
+      // First attempt: UPDATE by doc_id (standard for existing row, matches RLS UPDATE policy)
+      let { data, error } = await supabase
+        .from('content')
+        .update(payload)
+        .eq('doc_id', 'main')
+        .select()
+        .single();
+
+      // If update fails or row wasn't found, try upsert with onConflict 'doc_id'
+      if (error) {
+        console.warn('Update failed, trying upsert:', error);
+        const upsertRes = await supabase
+          .from('content')
+          .upsert(payload, { onConflict: 'doc_id' })
+          .select()
+          .single();
+        data = upsertRes.data;
+        error = upsertRes.error;
+      }
+
       if (error) throw error;
+
       if (data) {
         const loaded = data as unknown as PortfolioContent;
-        const exp = (loaded.contacts?.experience && Array.isArray(loaded.contacts.experience))
+        const exp = Array.isArray(loaded.contacts?.experience)
           ? loaded.contacts.experience
-          : newContent.experience || DEFAULT_EXPERIENCE;
+          : experiencesToSave;
 
         setContent({
           ...newContent,
           ...loaded,
+          id: loaded.id || newContent.id,
           experience: exp,
           contacts: {
             ...newContent.contacts,
@@ -193,10 +223,17 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
             experience: exp
           }
         });
-        showSuccess("Conteúdo atualizado com sucesso no Supabase!");
+        showSuccess("Salvo com sucesso no Supabase!");
+        return true;
       }
+      return false;
     } catch (err: unknown) {
-      setError('Erro ao salvar conteúdo: ' + (err instanceof Error ? err.message : String(err)));
+      console.error('Erro ao salvar no Supabase:', err);
+      const msg = err instanceof Error ? err.message : String(err);
+      setError('Erro ao salvar no Supabase: ' + msg);
+      return false;
+    } finally {
+      setSavingContent(false);
     }
   };
 
@@ -398,7 +435,9 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
   };
 
   // Experience Helpers
-  const currentExperiences: ExperienceItem[] = content.experience || content.contacts?.experience || DEFAULT_EXPERIENCE;
+  const currentExperiences: ExperienceItem[] = Array.isArray(content.experience)
+    ? content.experience
+    : (Array.isArray(content.contacts?.experience) ? content.contacts.experience : DEFAULT_EXPERIENCE);
 
   const resetExpForm = () => {
     setIsEditingExp(false);
@@ -423,7 +462,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSaveExpItem = (e: React.FormEvent) => {
+  const handleSaveExpItem = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!expRole.trim() || !expCompany.trim() || !expPeriod.trim()) {
       setError("Por favor, preencha Cargo, Empresa e Período.");
@@ -452,7 +491,6 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
         }
         return item;
       });
-      showSuccess("Experiência atualizada na lista. Clique em 'Salvar no Supabase' para publicar.");
     } else {
       const newItem: ExperienceItem = {
         id: `exp-${Date.now()}`,
@@ -464,7 +502,6 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
         technologies: techs,
       };
       updated = [newItem, ...currentExperiences];
-      showSuccess("Nova experiência adicionada à lista. Clique em 'Salvar no Supabase' para publicar.");
     }
 
     const newContent = {
@@ -477,28 +514,59 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
     };
     setContent(newContent);
     resetExpForm();
+    await saveContent(newContent);
   };
 
-  const handleDeleteExp = (id: string) => {
-    if (confirm('Tem certeza que deseja remover esta experiência?')) {
-      const updated = currentExperiences.filter(item => item.id !== id);
-      const newContent = {
-        ...content,
+  const handleDeleteExp = async (id: string) => {
+    if (!confirm('Tem certeza que deseja remover esta experiência?')) return;
+    
+    const updated = currentExperiences.filter(item => item.id !== id);
+    const newContent = {
+      ...content,
+      experience: updated,
+      contacts: {
+        ...content.contacts,
         experience: updated,
-        contacts: {
-          ...content.contacts,
-          experience: updated,
-        }
-      };
-      setContent(newContent);
-      if (isEditingExp && editingExpId === id) {
-        resetExpForm();
       }
-      showSuccess("Experiência removida da lista.");
+    };
+    setContent(newContent);
+    if (isEditingExp && editingExpId === id) {
+      resetExpForm();
     }
+    await saveContent(newContent);
   };
 
-  const handleMoveExp = (index: number, direction: 'up' | 'down') => {
+  const handleClearAllExp = async () => {
+    if (!confirm('Deseja realmente remover todas as experiências da lista e salvar?')) return;
+    const newContent = {
+      ...content,
+      experience: [],
+      contacts: {
+        ...content.contacts,
+        experience: [],
+      }
+    };
+    setContent(newContent);
+    resetExpForm();
+    await saveContent(newContent);
+  };
+
+  const handleRestoreDefaultExp = async () => {
+    if (!confirm('Deseja restaurar as sugestões padrão de experiência e salvar?')) return;
+    const newContent = {
+      ...content,
+      experience: DEFAULT_EXPERIENCE,
+      contacts: {
+        ...content.contacts,
+        experience: DEFAULT_EXPERIENCE,
+      }
+    };
+    setContent(newContent);
+    resetExpForm();
+    await saveContent(newContent);
+  };
+
+  const handleMoveExp = async (index: number, direction: 'up' | 'down') => {
     const targetIndex = direction === 'up' ? index - 1 : index + 1;
     if (targetIndex < 0 || targetIndex >= currentExperiences.length) return;
     const items = [...currentExperiences];
@@ -513,6 +581,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
       }
     };
     setContent(newContent);
+    await saveContent(newContent);
   };
 
   return (
@@ -839,14 +908,39 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                       </p>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => saveContent(content)}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#f4f7f6] hover:bg-[#52c4b6] text-[#080b11] font-bold text-xs sm:text-sm rounded-xl transition-colors cursor-pointer shadow-md"
-                    >
-                      <Check size={18} />
-                      <span>Salvar no Supabase</span>
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {currentExperiences.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={handleClearAllExp}
+                          disabled={savingContent}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 text-xs font-semibold rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                          title="Remover todas as experiências da lista e salvar"
+                        >
+                          <Trash2 size={14} />
+                          <span>Limpar Todas</span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={handleRestoreDefaultExp}
+                        disabled={savingContent}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 border border-white/10 text-xs font-semibold rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                        title="Carregar sugestões padrão"
+                      >
+                        <RotateCcw size={14} />
+                        <span>Restaurar Padrão</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => saveContent(content)}
+                        disabled={savingContent}
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#f4f7f6] hover:bg-[#52c4b6] text-[#080b11] font-bold text-xs sm:text-sm rounded-xl transition-colors cursor-pointer shadow-md disabled:opacity-50"
+                      >
+                        {savingContent ? <div className="w-4 h-4 border-2 border-[#080b11] border-t-transparent rounded-full animate-spin" /> : <Check size={16} />}
+                        <span>{savingContent ? 'Salvando...' : 'Salvar no Supabase'}</span>
+                      </button>
+                    </div>
                   </div>
 
                   <div className="flex flex-col gap-4">
@@ -1074,8 +1168,9 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                     <textarea value={content.about_text} onChange={(e) => setContent({...content, about_text: e.target.value})} rows={6} className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors leading-relaxed" />
                   </div>
                 </div>
-                <button onClick={() => saveContent(content)} className="w-full bg-[#2ca596] hover:bg-[#52c4b6] text-[#080b11] font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98]">
-                  <Check size={18} /> Salvar Conteúdo no Supabase
+                <button onClick={() => saveContent(content)} disabled={savingContent} className="w-full bg-[#2ca596] hover:bg-[#52c4b6] text-[#080b11] font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98] disabled:opacity-50">
+                  {savingContent ? <div className="w-4 h-4 border-2 border-[#080b11] border-t-transparent rounded-full animate-spin" /> : <Check size={18} />}
+                  <span>{savingContent ? 'Salvando...' : 'Salvar Conteúdo no Supabase'}</span>
                 </button>
               </div>
             )}
@@ -1119,8 +1214,9 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                   {content.education.length === 0 && <p className="text-zinc-500 text-center py-6">Nenhum curso adicionado.</p>}
                 </div>
                 
-                <button onClick={() => saveContent(content)} className="w-full bg-[#2ca596] hover:bg-[#52c4b6] text-[#080b11] font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98]">
-                  <Check size={18} /> Salvar Formações no Supabase
+                <button onClick={() => saveContent(content)} disabled={savingContent} className="w-full bg-[#2ca596] hover:bg-[#52c4b6] text-[#080b11] font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98] disabled:opacity-50">
+                  {savingContent ? <div className="w-4 h-4 border-2 border-[#080b11] border-t-transparent rounded-full animate-spin" /> : <Check size={18} />}
+                  <span>{savingContent ? 'Salvando...' : 'Salvar Formações no Supabase'}</span>
                 </button>
               </div>
             )}
@@ -1141,8 +1237,9 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                     <input type="url" value={content.contacts.linkedin} onChange={(e) => setContent({...content, contacts: {...content.contacts, linkedin: e.target.value}})} className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" placeholder="https://linkedin.com/in/..." />
                   </div>
                 </div>
-                <button onClick={() => saveContent(content)} className="w-full bg-[#2ca596] hover:bg-[#52c4b6] text-[#080b11] font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98]">
-                  <Check size={18} /> Salvar Contatos no Supabase
+                <button onClick={() => saveContent(content)} disabled={savingContent} className="w-full bg-[#2ca596] hover:bg-[#52c4b6] text-[#080b11] font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98] disabled:opacity-50">
+                  {savingContent ? <div className="w-4 h-4 border-2 border-[#080b11] border-t-transparent rounded-full animate-spin" /> : <Check size={18} />}
+                  <span>{savingContent ? 'Salvando...' : 'Salvar Contatos no Supabase'}</span>
                 </button>
               </div>
             )}

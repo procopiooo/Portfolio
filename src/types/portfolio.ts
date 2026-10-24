@@ -28,6 +28,8 @@ export interface Project {
 }
 
 export interface PortfolioContent {
+  id?: string;
+  doc_id?: string;
   hero_title: string;
   hero_subtitle: string;
   about_text: string;
