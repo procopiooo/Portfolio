@@ -245,7 +245,12 @@ export default function App() {
           className="hidden md:flex pointer-events-none select-none absolute md:-bottom-10 lg:-bottom-14 xl:-bottom-16 right-0 z-10 md:w-[345px] lg:w-[395px] xl:w-[435px] justify-end md:opacity-90"
         >
           <img
-            src={content?.profile_image || "/profile.png"}
+            src={content?.profile_image || "/profile.webp"}
+            onError={(e) => {
+              if (e.currentTarget.src.endsWith('/profile.webp')) {
+                e.currentTarget.src = '/profile.png';
+              }
+            }}
             alt="Mateus Procópio"
             width={435}
             height={540}
@@ -325,7 +330,12 @@ export default function App() {
             <div className="mx-auto max-w-sm lg:max-w-none">
               <div className="aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-[#0c1018] relative flex items-center justify-center shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
                 <img 
-                  src={content?.profile_image || "/profile.png"} 
+                  src={content?.profile_image || "/profile.webp"} 
+                  onError={(e) => {
+                    if (e.currentTarget.src.endsWith('/profile.webp')) {
+                      e.currentTarget.src = '/profile.png';
+                    }
+                  }}
                   alt="Mateus Procópio" 
                   width={480}
                   height={600}

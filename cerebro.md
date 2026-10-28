@@ -91,8 +91,10 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
 | `src/components/NetworkBackground.tsx` | Canvas animado de nós e conexões de rede em Verde-Petróleo e Prata (otimizado no Hero para mobile). |
 | `src/components/AdminPanel.tsx` | Página dedicada de administração autenticada via Supabase para gerenciar projetos, textos, foto de perfil, formação e a seção "Onde Trabalhei". |
 | `src/index.css` | Configuração do Tailwind CSS v4 (`@theme`), fontes (`Inter`, `JetBrains Mono`, `Chakra Petch`), `.technical-grid` e regras de acessibilidade (`:focus-visible`, `scroll-margin-top`). |
-| `public/llms.txt` | Manifesto estruturado em Markdown para leitura por IAs e mecanismos de busca generativos (GEO / AI SEO). |
-| `public/sitemap.xml` & `public/robots.txt` | Arquivos de indexação para o Google Search Console (`googlef2cbb93f9c0fee3e.html`). |
+| `public/llms.txt` | Manifesto sintético estruturado em Markdown para leitura rápida por IAs e mecanismos de busca generativos (GEO / AI SEO). |
+| `public/llms-full.txt` | Documentação técnica aprofundada para mecanismos de busca por IA (padrão Answer.ai / Perplexity / ChatGPT Search), detalhando estudos de caso, arquitetura e serviços. |
+| `public/profile.webp` | Versão WebP ultraleve (~53 KB) da foto oficial de perfil para carregamento instantâneo (LCP otimizado), com fallback para `profile.png`. |
+| `public/sitemap.xml` & `public/robots.txt` | Arquivos de indexação para o Google Search Console (`googlef2cbb93f9c0fee3e.html`) e robôs de IA (ChatGPT, Claude, Perplexity, Googlebot). |
 | `public/curriculo-mateus-procopio.pdf` | Currículo oficial em PDF disponível para download direto nos botões do site. |
 | `README.md` | Documentação pública do repositório no GitHub (não incluir instruções de como rodar localmente por preferência do Mateus). |
 

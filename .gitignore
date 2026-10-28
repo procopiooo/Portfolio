@@ -9,3 +9,4 @@ coverage/
 .agents/
 .vercel/
 .vercel
+public/*-original.*

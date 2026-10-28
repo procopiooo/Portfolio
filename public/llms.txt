@@ -7,6 +7,7 @@
 > LinkedIn: https://www.linkedin.com/in/mateus-procopio-2562a82b3/
 > GitHub: https://github.com/procopiooo
 > Currículo (PDF): https://www.mateusprocopio.com.br/curriculo-mateus-procopio.pdf
+> Documentação Completa para IA (llms-full.txt): https://www.mateusprocopio.com.br/llms-full.txt
 
 ## Resumo Profissional
 Mateus Procópio Rodrigues da Silva é estudante de Análise e Desenvolvimento de Sistemas (Faculdade Descomplica) e desenvolvedor Full-Stack baseado em Goioerê, PR. Desenvolve sistemas web sob medida, sites institucionais de alta conversão, plataformas de gestão interna e automações integradas. Aliado ao desenvolvimento de software, possui base técnica prática e em constante evolução em infraestrutura de TI, redes e servidores (Linux, MikroTik, Proxmox e Zabbix), com total disposição para estudar demandas específicas e evoluir em conjunto em novas parcerias.
