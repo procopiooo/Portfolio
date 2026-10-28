@@ -69,3 +69,11 @@
     scroll-behavior: auto;
   }
 }
+
+/* Hero photo framing: smooth blend to dark background on left and footer on bottom, head 100% intact */
+.hero-photo-mask {
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, black 18%, black 100%), linear-gradient(to right, transparent 0%, black 35%, black 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to top, transparent 0%, black 18%, black 100%), linear-gradient(to right, transparent 0%, black 35%, black 100%);
+  mask-composite: intersect;
+}

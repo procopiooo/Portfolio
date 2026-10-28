@@ -242,7 +242,7 @@ export default function App() {
         {/* Bottom-Right Corner: B&W Photo — visible only on desktop/tablet (md+), hidden on mobile */}
         <div
           aria-hidden="true"
-          className="hidden md:flex pointer-events-none select-none absolute md:-bottom-10 lg:-bottom-14 xl:-bottom-16 right-0 z-10 md:w-[345px] lg:w-[395px] xl:w-[435px] justify-end md:opacity-90"
+          className="hidden md:flex pointer-events-none select-none absolute bottom-0 right-2 md:right-6 lg:right-10 xl:right-14 z-10 h-[68vh] max-h-[560px] lg:max-h-[640px] w-auto justify-end md:opacity-90"
         >
           <img
             src={content?.profile_image || "/profile.webp"}
@@ -257,7 +257,7 @@ export default function App() {
             loading="eager"
             decoding="async"
             referrerPolicy="no-referrer"
-            className="w-full h-auto object-cover object-top translate-x-0 grayscale contrast-125 brightness-95 [mask-image:radial-gradient(ellipse_at_56%_45%,black_44%,transparent_77%)] [-webkit-mask-image:radial-gradient(ellipse_at_56%_45%,black_44%,transparent_77%)]"
+            className="h-full w-auto object-contain object-bottom grayscale contrast-115 brightness-95 hero-photo-mask"
           />
         </div>
 
