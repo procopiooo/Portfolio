@@ -6,8 +6,8 @@ export function NetworkBackground({ mobileOnly = false }: { mobileOnly?: boolean
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    if (mobileOnly && window.innerWidth >= 768) return;
-    if (!mobileOnly && window.innerWidth < 768) return;
+    if (mobileOnly && window.innerWidth >= 1024) return;
+    if (!mobileOnly && window.innerWidth < 1024) return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -39,7 +39,7 @@ export function NetworkBackground({ mobileOnly = false }: { mobileOnly?: boolean
     ];
 
     const resize = () => {
-      if (mobileOnly && window.innerWidth >= 768) {
+      if (mobileOnly && window.innerWidth >= 1024) {
         particles = [];
         return;
       }

@@ -239,10 +239,10 @@ export default function App() {
           </div>
         </div>
 
-        {/* Bottom-Right Corner: B&W Photo — visible only on desktop/tablet (md+), hidden on mobile */}
+        {/* Bottom-Right Corner: B&W Photo — visible only on desktop (lg+), hidden on mobile & tablet */}
         <div
           aria-hidden="true"
-          className="hidden md:flex pointer-events-none select-none absolute bottom-0 right-2 md:right-6 lg:right-10 xl:right-14 z-10 h-[68vh] max-h-[560px] lg:max-h-[640px] w-auto justify-end md:opacity-90"
+          className="hidden lg:flex pointer-events-none select-none absolute bottom-0 right-0 lg:right-1 xl:right-2 z-10 h-[80vh] lg:h-[86vh] xl:h-[91vh] max-h-[780px] lg:max-h-[820px] xl:max-h-[940px] 2xl:max-h-[1020px] lg:max-w-[430px] xl:max-w-[480px] 2xl:max-w-none w-auto justify-end opacity-90 lg:opacity-95"
         >
           <img
             src={content?.profile_image || "/profile.webp"}
@@ -252,12 +252,12 @@ export default function App() {
               }
             }}
             alt="Mateus Procópio"
-            width={435}
-            height={540}
+            width={640}
+            height={960}
             loading="eager"
             decoding="async"
             referrerPolicy="no-referrer"
-            className="h-full w-auto object-contain object-bottom grayscale contrast-115 brightness-95 hero-photo-mask"
+            className="h-full w-auto object-contain object-bottom grayscale contrast-120 brightness-[0.96] hero-photo-mask"
           />
         </div>
 

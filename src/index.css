@@ -70,10 +70,14 @@
   }
 }
 
-/* Hero photo framing: smooth blend to dark background on left and footer on bottom, head 100% intact */
+/* Hero photo framing: soft feathered transitions across all 4 boundaries while preserving 100% clarity and sharpness of the face and upper torso */
 .hero-photo-mask {
-  -webkit-mask-image: linear-gradient(to top, transparent 0%, black 18%, black 100%), linear-gradient(to right, transparent 0%, black 35%, black 100%);
+  -webkit-mask-image: 
+    linear-gradient(to bottom, transparent 0%, black 8%, black 86%, transparent 100%),
+    linear-gradient(to right, transparent 0%, black 20%, black 96%, transparent 100%);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to top, transparent 0%, black 18%, black 100%), linear-gradient(to right, transparent 0%, black 35%, black 100%);
+  mask-image: 
+    linear-gradient(to bottom, transparent 0%, black 8%, black 86%, transparent 100%),
+    linear-gradient(to right, transparent 0%, black 20%, black 96%, transparent 100%);
   mask-composite: intersect;
 }
