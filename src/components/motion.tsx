@@ -245,7 +245,7 @@ export function CursorSpotlight() {
 export function Marquee({ items }: { items: string[] }) {
   const reduce = useReducedMotion();
   const row = (
-    <ul className="flex shrink-0 items-center gap-10 sm:gap-14 pr-10 sm:pr-14" aria-hidden={reduce ? undefined : true}>
+    <ul className="flex shrink-0 items-center gap-10 sm:gap-14 pr-10 sm:pr-14" aria-hidden="true">
       {items.map((item) => (
         <li key={item} className="flex items-center gap-10 sm:gap-14 whitespace-nowrap">
           <span className="font-display text-lg sm:text-2xl md:text-3xl font-semibold tracking-tight text-zinc-500 transition-colors duration-300 hover:text-[#f4f7f6]">
@@ -258,7 +258,16 @@ export function Marquee({ items }: { items: string[] }) {
   );
 
   if (reduce) {
-    return <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 px-6">{row}</div>;
+    // Sem animação: lista que quebra linha e cabe em qualquer largura de tela
+    return (
+      <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 px-6 max-w-5xl mx-auto">
+        {items.map((item) => (
+          <li key={item} className="font-display text-base sm:text-xl font-semibold tracking-tight text-zinc-400">
+            {item}
+          </li>
+        ))}
+      </ul>
+    );
   }
 
   return (

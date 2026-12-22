@@ -17,7 +17,8 @@ export function NetworkBackground({ className = '' }: { className?: string }) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reduceMotion = motionQuery.matches;
 
     type Node = { x: number; y: number; vx: number; vy: number; color: string; radius: number; phase: number };
     type Packet = { from: number; to: number; progress: number; speed: number };
@@ -190,13 +191,23 @@ export function NetworkBackground({ className = '' }: { className?: string }) {
       mouse.x = e.clientX - r.left;
       mouse.y = e.clientY - r.top;
     };
-    const onPointerUp = (e: PointerEvent) => {
+    // No toque, o ponteiro termina em pointerup ou (quando vira rolagem) pointercancel
+    const clearTouch = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') {
         mouse.x = -1000;
         mouse.y = -1000;
       }
     };
     const onVisibility = () => (document.hidden ? stop() : start());
+    const onMotionChange = () => {
+      reduceMotion = motionQuery.matches;
+      if (reduceMotion) {
+        stop();
+        drawFrame(false);
+      } else {
+        start();
+      }
+    };
 
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -208,8 +219,10 @@ export function NetworkBackground({ className = '' }: { className?: string }) {
     if (canvas.parentElement) ro.observe(canvas.parentElement);
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerup', onPointerUp, { passive: true });
+    window.addEventListener('pointerup', clearTouch, { passive: true });
+    window.addEventListener('pointercancel', clearTouch, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
+    motionQuery.addEventListener('change', onMotionChange);
 
     resize();
     start();
@@ -219,8 +232,10 @@ export function NetworkBackground({ className = '' }: { className?: string }) {
       io.disconnect();
       ro.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointerup', clearTouch);
+      window.removeEventListener('pointercancel', clearTouch);
       document.removeEventListener('visibilitychange', onVisibility);
+      motionQuery.removeEventListener('change', onMotionChange);
     };
   }, []);
 
