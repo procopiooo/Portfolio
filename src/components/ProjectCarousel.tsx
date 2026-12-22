@@ -1,5 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { useState, useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { Tilt } from './motion';
 import { 
   ExternalLink, 
   X, 
@@ -105,6 +106,14 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const theme = getProjectTheme(project, index);
   const cardRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+
+  // Luz que acompanha o cursor dentro do card
+  const handleSpotlight = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+  };
 
   const images = (project.images && project.images.length > 0)
     ? project.images
@@ -145,8 +154,13 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
       }}
       className="sticky w-full mb-36 sm:mb-52 md:mb-72 last:mb-12"
     >
-      <div 
-        className={`group relative w-full rounded-2xl sm:rounded-3xl ${theme.cardBg} border border-white/10 hover:border-white/20 ${theme.topRule} border-t-2 overflow-hidden transition-colors duration-300 shadow-[0_-24px_48px_rgba(0,0,0,0.92),0_24px_60px_-12px_rgba(0,0,0,0.95)]`}
+      <motion.div 
+        initial={{ opacity: 0, y: reduce ? 0 : 60, scale: reduce ? 1 : 0.97 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        onPointerMove={handleSpotlight}
+        className={`spotlight-card group relative w-full rounded-2xl sm:rounded-3xl ${theme.cardBg} border border-white/10 hover:border-white/20 ${theme.topRule} border-t-2 overflow-hidden transition-colors duration-300 shadow-[0_-24px_48px_rgba(0,0,0,0.92),0_24px_60px_-12px_rgba(0,0,0,0.95)]`}
       >
         {/* 
           CARD HEADER TAB (Visible top strip when cards stack on scroll)
@@ -163,7 +177,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
           tabIndex={0}
           aria-label={`Destacar projeto ${project.title}`}
           title="Clique para destacar este projeto"
-          className={`h-14 sm:h-16 flex items-center justify-between gap-3 px-5 sm:px-8 ${theme.headerBg} border-b border-white/10 relative z-20 cursor-pointer select-none transition-colors hover:bg-[#141b28]`}
+          className={`h-14 sm:h-16 flex items-center justify-between gap-3 px-5 sm:px-8 lg:px-12 xl:px-14 ${theme.headerBg} border-b border-white/10 relative z-20 cursor-pointer select-none transition-colors hover:bg-[#141b28]`}
         >
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <span className={`h-2 w-2 rounded-full ${theme.dotColor} shrink-0`} aria-hidden="true" />
@@ -188,7 +202,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
             )}
             {project.link ? (
               <span className="inline-flex items-center gap-1.5 text-[#52c4b6] text-[11px] font-mono">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#2ca596]" />
+                <span className="live-dot w-1.5 h-1.5 rounded-full bg-[#2ca596]" />
                 <span className="hidden sm:inline">Online</span>
               </span>
             ) : (
@@ -203,10 +217,10 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
         </div>
 
         {/* Card Main Grid: Left Details & Right Interactive Showcase */}
-        <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 p-5 sm:p-8 lg:p-10 relative z-10 items-center">
+        <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 xl:gap-16 p-5 sm:p-8 lg:p-12 xl:p-14 relative z-10 items-center">
           
           {/* Left Column: Title, Description, Tech Stack & Action Buttons */}
-          <div className="lg:col-span-6 flex flex-col justify-between h-full order-2 lg:order-1 min-w-0">
+          <div className="lg:col-span-5 flex flex-col justify-between h-full order-2 lg:order-1 min-w-0">
             <div>
               <div className="mb-2 lg:hidden">
                 <span className={`font-mono text-xs ${theme.tagColor}`}>
@@ -214,7 +228,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                 </span>
               </div>
 
-              <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#f4f7f6] tracking-tight mb-4 text-balance">
+              <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-[#f4f7f6] tracking-tight mb-4 text-balance">
                 <button
                   type="button"
                   onClick={() => onOpenDetails(project, activeImageIdx)}
@@ -234,7 +248,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                 {project.technologies.map((tech, idx) => (
                   <span 
                     key={idx}
-                    className="text-[11px] sm:text-xs font-mono text-zinc-300 bg-white/[0.03] border border-white/10 px-2.5 sm:px-3 py-1 rounded-md"
+                    className="text-[11px] sm:text-xs font-mono text-zinc-300 bg-white/[0.03] border border-white/10 px-2.5 sm:px-3 py-1 rounded-md transition-colors duration-200 hover:border-[#2ca596]/50 hover:text-[#f4f7f6]"
                   >
                     {tech}
                   </span>
@@ -249,10 +263,10 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#f4f7f6] text-[#080b11] hover:bg-[#52c4b6] transition-colors"
+                  className="group/cta inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#f4f7f6] text-[#080b11] hover:bg-[#52c4b6] transition-colors"
                 >
                   <span>Acessar Projeto</span>
-                  <ArrowUpRight size={16} aria-hidden="true" />
+                  <ArrowUpRight size={16} aria-hidden="true" className="transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
                 </a>
               ) : (
                 <button
@@ -277,7 +291,8 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
           </div>
 
           {/* Right Column: Clean Minimalist Frame with Interactive Preview */}
-          <div className="lg:col-span-6 order-1 lg:order-2 min-w-0">
+          <div className="lg:col-span-7 order-1 lg:order-2 min-w-0">
+            <Tilt max={5}>
             <div className="relative rounded-xl sm:rounded-2xl bg-[#070a10] border border-white/10 shadow-2xl overflow-hidden group/window transition-colors duration-300 group-hover:border-white/20">
               
               {/* Minimalist Frame Top Bar */}
@@ -381,9 +396,10 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                 )}
               </div>
             </div>
+            </Tilt>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
