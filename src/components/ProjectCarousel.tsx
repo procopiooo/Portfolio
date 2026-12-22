@@ -177,7 +177,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
           tabIndex={0}
           aria-label={`Destacar projeto ${project.title}`}
           title="Clique para destacar este projeto"
-          className={`h-14 sm:h-16 flex items-center justify-between gap-3 px-5 sm:px-8 ${theme.headerBg} border-b border-white/10 relative z-20 cursor-pointer select-none transition-colors hover:bg-[#141b28]`}
+          className={`h-14 sm:h-16 flex items-center justify-between gap-3 px-5 sm:px-8 lg:px-12 xl:px-14 ${theme.headerBg} border-b border-white/10 relative z-20 cursor-pointer select-none transition-colors hover:bg-[#141b28]`}
         >
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <span className={`h-2 w-2 rounded-full ${theme.dotColor} shrink-0`} aria-hidden="true" />
@@ -217,10 +217,10 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
         </div>
 
         {/* Card Main Grid: Left Details & Right Interactive Showcase */}
-        <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 p-5 sm:p-8 lg:p-10 relative z-10 items-center">
+        <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 xl:gap-16 p-5 sm:p-8 lg:p-12 xl:p-14 relative z-10 items-center">
           
           {/* Left Column: Title, Description, Tech Stack & Action Buttons */}
-          <div className="lg:col-span-6 flex flex-col justify-between h-full order-2 lg:order-1 min-w-0">
+          <div className="lg:col-span-5 flex flex-col justify-between h-full order-2 lg:order-1 min-w-0">
             <div>
               <div className="mb-2 lg:hidden">
                 <span className={`font-mono text-xs ${theme.tagColor}`}>
@@ -228,7 +228,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                 </span>
               </div>
 
-              <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#f4f7f6] tracking-tight mb-4 text-balance">
+              <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-[#f4f7f6] tracking-tight mb-4 text-balance">
                 <button
                   type="button"
                   onClick={() => onOpenDetails(project, activeImageIdx)}
@@ -291,7 +291,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
           </div>
 
           {/* Right Column: Clean Minimalist Frame with Interactive Preview */}
-          <div className="lg:col-span-6 order-1 lg:order-2 min-w-0">
+          <div className="lg:col-span-7 order-1 lg:order-2 min-w-0">
             <Tilt max={5}>
             <div className="relative rounded-xl sm:rounded-2xl bg-[#070a10] border border-white/10 shadow-2xl overflow-hidden group/window transition-colors duration-300 group-hover:border-white/20">
               

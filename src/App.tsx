@@ -370,7 +370,7 @@ export default function App() {
       </Section>
 
       {/* Projects Section */}
-      <section id="projetos" className="py-16 sm:py-20 md:py-28 px-6 sm:px-10 md:px-16 lg:px-24 max-w-7xl mx-auto w-full box-border border-t border-white/[0.07] relative">
+      <section id="projetos" className="py-16 sm:py-20 md:py-28 px-4 sm:px-8 md:px-10 lg:px-12 max-w-[1600px] mx-auto w-full box-border border-t border-white/[0.07] relative">
         <SectionHeader
           title="Projetos em Destaque"
           description="Role para explorar cada sistema empilhado ou clique nas abas superiores para alternar entre os projetos."
