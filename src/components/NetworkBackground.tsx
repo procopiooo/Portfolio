@@ -1,267 +1,234 @@
 import { useEffect, useRef } from 'react';
 
-export function NetworkBackground({ mobileOnly = false }: { mobileOnly?: boolean }) {
+/**
+ * Malha de rede animada (nós + enlaces + pacotes de dados trafegando).
+ *
+ * - Roda em todos os tamanhos de tela, com densidade proporcional à área.
+ * - Pausa sozinha quando sai da tela ou quando a aba fica em segundo plano.
+ * - Com `prefers-reduced-motion`, desenha um único quadro estático.
+ * - No desktop fica mais discreta para não competir com a foto do Hero.
+ */
+export function NetworkBackground({ className = '' }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    if (mobileOnly && window.innerWidth >= 1024) return;
-    if (!mobileOnly && window.innerWidth < 1024) return;
-
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let particles: {
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      color: string;
-      radius: number;
-      phase: number;
-    }[] = [];
-    let pulses: {
-      fromIdx: number;
-      toIdx: number;
-      progress: number;
-      speed: number;
-    }[] = [];
-    let animationFrameId: number;
-    let mouse = { x: -1000, y: -1000 };
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    type Node = { x: number; y: number; vx: number; vy: number; color: string; radius: number; phase: number };
+    type Packet = { from: number; to: number; progress: number; speed: number };
+
+    let nodes: Node[] = [];
+    let packets: Packet[] = [];
+    let width = 0;
+    let height = 0;
+    let frame = 0;
     let tick = 0;
+    let visible = true;
+    let running = false;
+    const mouse = { x: -1000, y: -1000 };
 
     const colors = [
-      'rgba(82, 196, 182, ',  // Light Mint-Teal (#52c4b6)
-      'rgba(44, 165, 150, ',  // Brand Teal (#2ca596)
-      'rgba(244, 247, 246, ', // Platinum White (#f4f7f6)
-      'rgba(44, 165, 150, ',  // Brand Teal (#2ca596)
+      'rgba(82, 196, 182, ',  // #52c4b6
+      'rgba(44, 165, 150, ',  // #2ca596
+      'rgba(244, 247, 246, ', // #f4f7f6
+      'rgba(44, 165, 150, ',
     ];
 
-    const resize = () => {
-      if (mobileOnly && window.innerWidth >= 1024) {
-        particles = [];
-        return;
-      }
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initParticles(width, height);
-    };
-
-    const initParticles = (width: number, height: number) => {
-      particles = [];
-      pulses = [];
+    const init = () => {
+      nodes = [];
+      packets = [];
       const isMobile = width < 768;
-      if (mobileOnly && !isMobile) return;
-      if (!mobileOnly && isMobile) return;
-      
-      const count = isMobile ? 42 : 55;
+      // ~1 nó a cada 16k px², limitado para manter o custo O(n²) baixo
+      const count = Math.max(28, Math.min(isMobile ? 46 : 70, Math.round((width * height) / 16000)));
+      const speed = isMobile ? 0.5 : 0.32;
       for (let i = 0; i < count; i++) {
-        const color = colors[i % colors.length];
-        particles.push({
+        nodes.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * (isMobile ? 0.55 : 0.35),
-          vy: (Math.random() - 0.5) * (isMobile ? 0.55 : 0.35),
-          color,
-          radius: (isMobile ? 2.1 : 1.4) + Math.random() * 1.3,
+          vx: (Math.random() - 0.5) * speed,
+          vy: (Math.random() - 0.5) * speed,
+          color: colors[i % colors.length],
+          radius: (isMobile ? 1.9 : 1.3) + Math.random() * 1.2,
           phase: Math.random() * Math.PI * 2,
         });
       }
     };
 
-    const draw = () => {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
+    const drawFrame = (advance: boolean) => {
       ctx.clearRect(0, 0, width, height);
-      tick += 0.035;
-      
+      if (advance) tick += 0.035;
+
       const isMobile = width < 768;
-      const maxDistance = isMobile ? 145 : 140;
+      const maxDist = isMobile ? 140 : 150;
+      const mouseRadius = 170;
+      ctx.lineWidth = isMobile ? 1.05 : 0.7;
 
-      // Subtle floating ambient glow orbs in background on mobile
-      if (isMobile) {
-        const orb1X = width * (0.28 + Math.sin(tick * 0.35) * 0.22);
-        const orb1Y = height * (0.32 + Math.cos(tick * 0.28) * 0.18);
-        const grad1 = ctx.createRadialGradient(orb1X, orb1Y, 10, orb1X, orb1Y, 210);
-        grad1.addColorStop(0, 'rgba(44, 165, 150, 0.16)');
-        grad1.addColorStop(1, 'rgba(44, 165, 150, 0)');
-        ctx.fillStyle = grad1;
-        ctx.fillRect(0, 0, width, height);
+      for (let i = 0; i < nodes.length; i++) {
+        const p = nodes[i];
+        if (advance) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+        }
 
-        const orb2X = width * (0.72 + Math.cos(tick * 0.3) * 0.2);
-        const orb2Y = height * (0.68 + Math.sin(tick * 0.25) * 0.18);
-        const grad2 = ctx.createRadialGradient(orb2X, orb2Y, 10, orb2X, orb2Y, 220);
-        grad2.addColorStop(0, 'rgba(82, 196, 182, 0.13)');
-        grad2.addColorStop(1, 'rgba(82, 196, 182, 0)');
-        ctx.fillStyle = grad2;
-        ctx.fillRect(0, 0, width, height);
-      }
+        let radius = p.radius;
+        let opacity = Math.min(1, Math.max(0.35, 0.78 + Math.sin(tick + p.phase) * 0.22));
 
-      ctx.lineWidth = isMobile ? 1.15 : 0.7;
+        const dxm = p.x - mouse.x;
+        const dym = p.y - mouse.y;
+        const dm = Math.sqrt(dxm * dxm + dym * dym);
+        const near = dm < mouseRadius ? 1 - dm / mouseRadius : 0;
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        
-        p.x += p.vx;
-        p.y += p.vy;
-
-        // Bounce off edges
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-
-        // Pulse on nodes
-        const pulse = Math.sin(tick + p.phase) * 0.22;
-        let currentRadius = p.radius;
-        let opacity = Math.min(1, Math.max(0.35, 0.78 + pulse));
-
-        // Interaction with touch/mouse
-        const dxMouse = p.x - mouse.x;
-        const dyMouse = p.y - mouse.y;
-        const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
-        
-        if (distMouse < 160) {
-          const influence = 1 - distMouse / 160;
-          currentRadius += influence * 1.6;
-          opacity = Math.min(1, opacity + influence * 0.3);
-          
-          p.x += dxMouse * 0.005;
-          p.y += dyMouse * 0.005;
-          
+        if (near > 0) {
+          radius += near * 1.6;
+          opacity = Math.min(1, opacity + near * 0.3);
+          if (advance) {
+            p.x += dxm * 0.004;
+            p.y += dym * 0.004;
+          }
           ctx.beginPath();
-          ctx.strokeStyle = `${p.color}${0.45 * influence})`;
+          ctx.strokeStyle = `${p.color}${0.4 * near})`;
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
           ctx.stroke();
         }
 
-        // Outer soft halo for each node
         ctx.beginPath();
-        ctx.arc(p.x, p.y, currentRadius * 2.4, 0, Math.PI * 2);
-        ctx.fillStyle = `${p.color}${opacity * 0.22})`;
+        ctx.arc(p.x, p.y, radius * 2.4, 0, Math.PI * 2);
+        ctx.fillStyle = `${p.color}${opacity * 0.2})`;
         ctx.fill();
 
-        // Core bright node
         ctx.beginPath();
-        ctx.arc(p.x, p.y, currentRadius, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
         ctx.fillStyle = `${p.color}${opacity})`;
         ctx.fill();
 
-        // Connect nodes
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dx = p.x - p2.x;
-          const dy = p.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < maxDistance) {
-            let connectionOpacity = 0.45 * (1 - dist / maxDistance);
-            if (distMouse < 160) {
-              connectionOpacity += (1 - distMouse / 160) * 0.25;
-            }
-            
+        for (let j = i + 1; j < nodes.length; j++) {
+          const q = nodes[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          if (d < maxDist) {
+            const alpha = 0.42 * (1 - d / maxDist) + near * 0.22;
             ctx.beginPath();
-            ctx.strokeStyle = `${p.color}${connectionOpacity})`;
+            ctx.strokeStyle = `${p.color}${alpha})`;
             ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
+            ctx.lineTo(q.x, q.y);
             ctx.stroke();
 
-            // Randomly spawn data packets traveling along active links
-            if (pulses.length < 8 && Math.random() < 0.0025) {
-              pulses.push({
-                fromIdx: i,
-                toIdx: j,
-                progress: 0,
-                speed: 0.018 + Math.random() * 0.015,
-              });
+            if (advance && packets.length < 9 && Math.random() < 0.0022) {
+              packets.push({ from: i, to: j, progress: 0, speed: 0.016 + Math.random() * 0.016 });
             }
           }
         }
       }
 
-      // Draw traveling data packets along network lines
-      for (let k = pulses.length - 1; k >= 0; k--) {
-        const pkt = pulses[k];
-        const p1 = particles[pkt.fromIdx];
-        const p2 = particles[pkt.toIdx];
-        if (!p1 || !p2) {
-          pulses.splice(k, 1);
-          continue;
-        }
-        const dx = p2.x - p1.x;
-        const dy = p2.y - p1.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist > maxDistance * 1.15) {
-          pulses.splice(k, 1);
-          continue;
-        }
+      for (let k = packets.length - 1; k >= 0; k--) {
+        const pkt = packets[k];
+        const a = nodes[pkt.from];
+        const b = nodes[pkt.to];
+        if (!a || !b) { packets.splice(k, 1); continue; }
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        if (Math.sqrt(dx * dx + dy * dy) > maxDist * 1.15) { packets.splice(k, 1); continue; }
         pkt.progress += pkt.speed;
-        if (pkt.progress >= 1) {
-          pulses.splice(k, 1);
-          continue;
-        }
-        const px = p1.x + dx * pkt.progress;
-        const py = p1.y + dy * pkt.progress;
-
-        ctx.beginPath();
-        ctx.arc(px, py, 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(82, 196, 182, 0.95)';
-        ctx.fill();
+        if (pkt.progress >= 1) { packets.splice(k, 1); continue; }
+        const px = a.x + dx * pkt.progress;
+        const py = a.y + dy * pkt.progress;
 
         ctx.beginPath();
         ctx.arc(px, py, 7, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(44, 165, 150, 0.32)';
+        ctx.fillStyle = 'rgba(44, 165, 150, 0.3)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(px, py, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(82, 196, 182, 0.95)';
         ctx.fill();
       }
-
-      animationFrameId = requestAnimationFrame(draw);
     };
 
-    const handleMouseMove = (e: MouseEvent) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
+    const resize = () => {
+      const parent = canvas.parentElement;
+      const rect = parent ? parent.getBoundingClientRect() : { width: window.innerWidth, height: window.innerHeight };
+      // Ignora mudanças mínimas de altura (barra de endereço do celular) para não reiniciar a malha
+      if (Math.abs(rect.width - width) < 1 && Math.abs(rect.height - height) < 80 && nodes.length > 0) return;
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      init();
+      if (reduceMotion) drawFrame(false);
     };
 
-    const handleTouchMove = (e: TouchEvent) => {
-      if (e.touches.length > 0) {
-        mouse.x = e.touches[0].clientX;
-        mouse.y = e.touches[0].clientY;
+    const loop = () => {
+      drawFrame(true);
+      frame = requestAnimationFrame(loop);
+    };
+
+    const start = () => {
+      if (running || reduceMotion || !visible || document.hidden) return;
+      running = true;
+      frame = requestAnimationFrame(loop);
+    };
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(frame);
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+    };
+    const onPointerUp = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') {
+        mouse.x = -1000;
+        mouse.y = -1000;
       }
     };
+    const onVisibility = () => (document.hidden ? stop() : start());
 
-    const handleTouchEnd = () => {
-      mouse.x = -1000;
-      mouse.y = -1000;
-    };
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) start(); else stop();
+    });
+    io.observe(canvas);
 
-    window.addEventListener('resize', resize);
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('touchmove', handleTouchMove, { passive: true });
-    window.addEventListener('touchend', handleTouchEnd, { passive: true });
+    const ro = new ResizeObserver(() => resize());
+    if (canvas.parentElement) ro.observe(canvas.parentElement);
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerup', onPointerUp, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
 
     resize();
-    draw();
+    start();
 
     return () => {
-      window.removeEventListener('resize', resize);
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('touchmove', handleTouchMove);
-      window.removeEventListener('touchend', handleTouchEnd);
-      cancelAnimationFrame(animationFrameId);
+      stop();
+      io.disconnect();
+      ro.disconnect();
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [mobileOnly]);
+  }, []);
 
   return (
-    <canvas 
-      ref={canvasRef} 
+    <canvas
+      ref={canvasRef}
       aria-hidden="true"
-      className={`${
-        mobileOnly ? "block md:hidden opacity-100" : "hidden md:block opacity-40"
-      } absolute inset-0 w-full h-full z-10 pointer-events-none`} 
+      className={`absolute inset-0 pointer-events-none ${className}`}
     />
   );
 }

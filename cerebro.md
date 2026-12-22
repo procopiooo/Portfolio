@@ -78,6 +78,13 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
    - Apresenta onde o Mateus trabalhou/atuou, empresas atendidas, cargo, período (com badge animado para posições atuais), localidade/modalidade e badges de tecnologias.
    - Totalmente dinâmica: sincronizada com a tabela `content` do Supabase com fallback gracioso para `DEFAULT_EXPERIENCE`.
 
+9. **Sistema de Animações (Redesign 2026 — `src/components/motion.tsx`):**
+   - Primitivas reutilizáveis sobre `motion/react`: `Reveal` (surge ao entrar na tela), `SplitHeading` (títulos revelados palavra por palavra), `DrawLine` (linhas que se desenham), `Magnetic` (botões que acompanham o cursor), `Tilt` (inclinação 3D sutil no preview dos projetos), `ScrollProgress` (barra de leitura no topo), `CursorSpotlight` (luz verde-petróleo que segue o mouse) e `Marquee` (faixa de tecnologias).
+   - Hero: entrada em sequência (tag → H1 subindo de dentro da máscara → subtítulo → CTA), brilho percorrendo a linha vazada, halo "respirando", parallax da foto e do conteúdo no scroll.
+   - `NetworkBackground` roda em todas as telas (protagonista no celular, discreta no desktop), pausa fora da tela/aba oculta e vira quadro estático com `prefers-reduced-motion`.
+   - Experiência vira linha do tempo com trilho preenchido conforme a rolagem; Formação ganha barra verde-petróleo no hover; Contato usa vidro (`.glass`) com borda luminosa girando (`.glow-border`).
+   - **Acessibilidade obrigatória:** `MotionConfig reducedMotion="user"` na raiz + regras CSS em `@media (prefers-reduced-motion: reduce)`. Efeitos de cursor (magnético, tilt, spotlight) só ligam com `(hover: hover) and (pointer: fine)`.
+
 ---
 
 ## 3. Arquitetura de Arquivos
@@ -88,7 +95,8 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
 | `src/types/portfolio.ts` | Definições de tipagem TypeScript (`EducationItem`, `ExperienceItem`, `Project`, `PortfolioContent`) e constantes padrão (`DEFAULT_EDUCATION`, `DEFAULT_EXPERIENCE`). |
 | `src/App.tsx` | Componente principal contendo Navbar responsiva, Hero, Sobre Mim, Trajetória & Onde Atuei (`#experiencia`), Formação & Especializações, Projetos, Contato, Footer e roteamento SPA para `/admin`. |
 | `src/components/ProjectCarousel.tsx` | Cards de projetos empilhados (*sticky stack*) sincronizados com a tabela `projects` do Supabase (com fallback para `DEFAULT_PROJECTS`) e modal de galeria em tela cheia. |
-| `src/components/NetworkBackground.tsx` | Canvas animado de nós e conexões de rede em Verde-Petróleo e Prata (otimizado no Hero para mobile). |
+| `src/components/NetworkBackground.tsx` | Canvas animado de nós, enlaces e pacotes de dados em Verde-Petróleo e Prata (todas as telas, pausa fora da viewport, estático com reduced-motion). |
+| `src/components/motion.tsx` | Primitivas de animação do redesign (Reveal, SplitHeading, DrawLine, Magnetic, Tilt, ScrollProgress, CursorSpotlight, Marquee). |
 | `src/components/AdminPanel.tsx` | Página dedicada de administração autenticada via Supabase para gerenciar projetos, textos, foto de perfil, formação e a seção "Onde Trabalhei". |
 | `src/index.css` | Configuração do Tailwind CSS v4 (`@theme`), fontes (`Inter`, `JetBrains Mono`, `Chakra Petch`), `.technical-grid` e regras de acessibilidade (`:focus-visible`, `scroll-margin-top`). |
 | `public/llms.txt` | Manifesto sintético estruturado em Markdown para leitura rápida por IAs e mecanismos de busca generativos (GEO / AI SEO). |
