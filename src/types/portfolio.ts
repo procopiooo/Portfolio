@@ -27,6 +27,13 @@ export interface Project {
   link: string;
 }
 
+export interface Client {
+  id: string;
+  name: string;
+  logo: string;
+  created_at?: string;
+}
+
 export interface PortfolioContent {
   id?: string;
   doc_id?: string;

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { User } from '@supabase/supabase-js';
 import { Logo } from './Logo';
+import { ClientsAdmin } from './ClientsAdmin';
 import { 
   Plus, 
   Edit2, 
@@ -15,6 +16,7 @@ import {
   MessageSquare, 
   Briefcase, 
   Building2,
+  Handshake,
   ArrowLeft,
   ChevronUp,
   ChevronDown,
@@ -52,7 +54,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [loginPassword, setLoginPassword] = useState('');
-  const [activeTab, setActiveTab] = useState<'projetos' | 'geral' | 'experiencias' | 'formacao' | 'contatos'>('experiencias');
+  const [activeTab, setActiveTab] = useState<'projetos' | 'clientes' | 'geral' | 'experiencias' | 'formacao' | 'contatos'>('experiencias');
   const [uploadingImage, setUploadingImage] = useState(false);
   const [uploadingProfile, setUploadingProfile] = useState(false);
 
@@ -724,6 +726,18 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
 
               <button
                 type="button"
+                onClick={() => setActiveTab('clientes')}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
+                  activeTab === 'clientes'
+                    ? 'bg-[#2ca596] text-[#080b11] shadow-md'
+                    : 'text-zinc-400 hover:text-white hover:bg-white/[0.05]'
+                }`}
+              >
+                <Handshake size={16} /> Clientes
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setActiveTab('geral')}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === 'geral'
@@ -1126,6 +1140,11 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                   </div>
                 </div>
               </div>
+            )}
+
+            {/* TAB: CLIENTES */}
+            {activeTab === 'clientes' && (
+              <ClientsAdmin onSuccess={showSuccess} onError={setError} />
             )}
 
             {/* TAB: GERAL */}

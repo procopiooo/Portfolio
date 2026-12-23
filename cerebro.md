@@ -85,6 +85,12 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
    - Experiência vira linha do tempo com trilho preenchido conforme a rolagem; Formação ganha barra verde-petróleo no hover; Contato usa vidro (`.glass`) com borda luminosa girando (`.glow-border`).
    - **Acessibilidade obrigatória:** `MotionConfig reducedMotion="user"` na raiz + regras CSS em `@media (prefers-reduced-motion: reduce)`. Efeitos de cursor (magnético, tilt, spotlight) só ligam com `(hover: hover) and (pointer: fine)`.
 
+10. **Seção de Clientes — "Quem confia no meu trabalho" (`#clientes`):**
+   - Fica logo abaixo de Projetos e antes de Contato. Só aparece quando há pelo menos um cliente cadastrado.
+   - Dados na tabela `clients` do Supabase (`id`, `name`, `logo`, `created_at`), criada por `supabase/migrations/20261223_clients.sql` (leitura pública; escrita só para o e-mail do administrador). Logos no bucket `portfolio`, pasta `clients/`.
+   - No site, os clientes formam um caminho em "S" (`src/components/ClientsPath.tsx`) na ordem de cadastro: cada cliente novo vira o próximo ponto no fim do caminho. A linha se desenha com a rolagem e cada ponto acende quando a linha chega nele.
+   - No `/admin`, a aba **Clientes** (`src/components/ClientsAdmin.tsx`) cadastra, edita e remove nome e logo.
+
 ---
 
 ## 3. Arquitetura de Arquivos
