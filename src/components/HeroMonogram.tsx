@@ -16,7 +16,7 @@ export function HeroMonogram({ className = '' }: { className?: string }) {
     transition: { pathLength: { duration, delay, ease: EASE_OUT }, opacity: { duration: 0.2, delay } },
   });
 
-  const ringNodes = [0, 72, 144, 216, 288];
+  const ringNodes = [-30, 90, 210];
 
   return (
     <motion.div
@@ -31,17 +31,12 @@ export function HeroMonogram({ className = '' }: { className?: string }) {
         <defs>
           <linearGradient id="mp-silver" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="45%" stopColor="#c9d1d0" />
+            <stop offset="50%" stopColor="#c9d1d0" />
             <stop offset="100%" stopColor="#8e9896" />
           </linearGradient>
-          <linearGradient id="mp-bridge" x1="0" y1="1" x2="1" y2="0">
+          <linearGradient id="mp-teal" gradientUnits="userSpaceOnUse" x1="214" y1="196" x2="420" y2="120">
             <stop offset="0%" stopColor="#c9d1d0" />
-            <stop offset="55%" stopColor="#8fd8cd" />
-            <stop offset="100%" stopColor="#52c4b6" />
-          </linearGradient>
-          <linearGradient id="mp-teal" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#52c4b6" />
-            <stop offset="55%" stopColor="#2ca596" />
+            <stop offset="35%" stopColor="#52c4b6" />
             <stop offset="100%" stopColor="#156d62" />
           </linearGradient>
           <filter id="mp-glow" x="-30%" y="-30%" width="160%" height="160%">
@@ -64,16 +59,15 @@ export function HeroMonogram({ className = '' }: { className?: string }) {
             rotate: { duration: 60, repeat: Infinity, ease: 'linear' },
           }}
         >
-          <circle cx="300" cy="300" r="268" fill="none" stroke="rgba(244,247,246,0.10)" strokeWidth="1.5" strokeDasharray="2 10" />
-          <circle cx="300" cy="300" r="236" fill="none" stroke="rgba(44,165,150,0.22)" strokeWidth="1" />
+          <circle cx="300" cy="300" r="250" fill="none" stroke="rgba(44,165,150,0.22)" strokeWidth="1" />
           {ringNodes.map((deg) => {
             const rad = (deg * Math.PI) / 180;
-            const x = 300 + 236 * Math.cos(rad);
-            const y = 300 + 236 * Math.sin(rad);
+            const x = 300 + 250 * Math.cos(rad);
+            const y = 300 + 250 * Math.sin(rad);
             return (
               <g key={deg}>
-                <circle cx={x} cy={y} r="9" fill="rgba(44,165,150,0.25)" />
-                <circle cx={x} cy={y} r="3.5" fill="#52c4b6" />
+                <circle cx={x} cy={y} r="7" fill="rgba(44,165,150,0.22)" />
+                <circle cx={x} cy={y} r="3" fill="#52c4b6" />
               </g>
             );
           })}
@@ -89,22 +83,18 @@ export function HeroMonogram({ className = '' }: { className?: string }) {
             animate={{ opacity: [0, 1, 1, 0] }}
             transition={{ duration: 6, repeat: Infinity, delay: 2.6, ease: 'linear' }}
           >
-            <animateMotion dur="6s" repeatCount="indefinite" begin="2.6s" path="M 300 64 A 236 236 0 1 1 299.9 64" />
+            <animateMotion dur="6s" repeatCount="indefinite" begin="2.6s" path="M 300 50 A 250 250 0 1 1 299.9 50" />
           </motion.circle>
         )}
 
-        {/* Monograma MP */}
-        <g transform="translate(100 150)" strokeLinejoin="miter" strokeLinecap="square" fill="none">
-          {/* M: haste e diagonal em prata */}
-          <motion.path d="M 22 290 L 22 22 L 196 224" stroke="url(#mp-silver)" strokeWidth="34" {...draw(0.5)} />
-          {/* Ponte que sobe e vira o topo do P */}
-          <motion.path d="M 180 186 L 300 64" stroke="url(#mp-bridge)" strokeWidth="34" strokeLinecap="butt" {...draw(1.2, 0.7)} />
-          {/* P em verde-petróleo */}
+        {/* Monograma MP: o M em prata e, separado por um respiro, o traço que sobe e vira o P */}
+        <g transform="translate(95 145)" fill="none" strokeLinejoin="miter" strokeMiterlimit={2} strokeLinecap="butt">
+          <motion.path d="M 26 300 L 26 34 L 196 236" stroke="url(#mp-silver)" strokeWidth="44" {...draw(0.5, 1.2)} />
           <motion.path
-            d="M 300 64 L 330 64 A 58 58 0 0 1 330 180 L 270 180 L 270 290"
+            d="M 214 196 L 316 78 L 350 78 A 62 62 0 0 1 350 202 L 300 202 L 300 300"
             stroke="url(#mp-teal)"
-            strokeWidth="34"
-            {...draw(1.7, 1.1)}
+            strokeWidth="44"
+            {...draw(1.3, 1.4)}
           />
         </g>
       </svg>

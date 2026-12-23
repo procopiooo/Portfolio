@@ -721,7 +721,7 @@ function HeroSection({
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.4, delay: 0.3, ease: EASE_OUT }}
         style={{ y: photoY }}
-        className="hidden lg:block pointer-events-auto select-none absolute right-[max(2%,calc((100%-80rem)/2))] top-1/2 -translate-y-1/2 z-10 w-[min(36vw,540px)]"
+        className="hidden lg:block pointer-events-auto select-none absolute right-[max(2%,calc((100%-80rem)/2))] top-1/2 -translate-y-1/2 z-10 w-[min(32vw,480px)]"
       >
         <Tilt max={8}>
           <HeroMonogram className="w-full" />
