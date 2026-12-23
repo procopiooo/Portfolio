@@ -88,7 +88,7 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
 10. **Seção de Clientes — "Quem confia no meu trabalho" (`#clientes`):**
    - Fica logo abaixo de Projetos e antes de Contato. Aparece sempre: o último ponto do caminho é um convite "Sua empresa aqui" que leva ao Contato, então sem clientes cadastrados a seção mostra só esse convite.
    - Dados na tabela `clients` do Supabase (`id`, `name`, `logo`, `created_at`), criada por `supabase/migrations/20261223_clients.sql` (leitura pública; escrita só para o e-mail do administrador). Logos no bucket `portfolio`, pasta `clients/`.
-   - No site, os clientes formam um caminho em "S" (`src/components/ClientsPath.tsx`) na ordem de cadastro: cada cliente novo vira o próximo ponto no fim do caminho. A linha se desenha com a rolagem e cada ponto acende quando a linha chega nele.
+   - No site, os clientes formam um caminho em "S" que desce pela página (`src/components/ClientsPath.tsx`), alternando esquerda e direita na ordem de cadastro: cada cliente novo vira o próximo ponto no fim do caminho. A linha se desenha para baixo com a rolagem, com um ponto de luz na ponta, e cada empresa aparece quando a linha chega nela.
    - No `/admin`, a aba **Clientes** (`src/components/ClientsAdmin.tsx`) cadastra, edita e remove nome e logo.
 
 ---

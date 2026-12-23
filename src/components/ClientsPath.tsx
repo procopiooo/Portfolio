@@ -1,14 +1,15 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { motion, MotionValue, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, MotionValue, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Plus } from 'lucide-react';
 import type { Client } from '../types/portfolio';
 
 /**
- * Caminho em "S" (serpentina) com um ponto para cada cliente.
+ * Caminho em "S" que desce pela página com um ponto para cada cliente.
  *
- * Os clientes seguem a ordem de cadastro: cada cliente novo vira o próximo ponto
- * no fim do caminho. A linha se desenha conforme a rolagem e cada ponto acende
- * quando a linha chega nele. Com prefers-reduced-motion, tudo aparece direto.
+ * Os clientes seguem a ordem de cadastro, alternando esquerda e direita.
+ * A linha vai sendo desenhada para baixo conforme a rolagem, com um ponto de luz
+ * na ponta, e cada empresa aparece quando a linha chega nela. O último ponto é
+ * sempre o convite "Sua empresa aqui". Com prefers-reduced-motion, tudo aparece direto.
  */
 
 type Point = { x: number; y: number; fraction: number };
@@ -29,65 +30,72 @@ function useContainerWidth<T extends HTMLElement>() {
 }
 
 function buildLayout(count: number, width: number) {
-  const maxCols = width < 640 ? 2 : width < 1024 ? 3 : 4;
-  // Com poucos clientes, espalha os pontos pela largura toda em vez de deixá-los à esquerda
-  const cols = Math.max(1, Math.min(maxCols, count));
-  const rowH = width < 640 ? 190 : 230;
-  const margin = Math.min(Math.max(width * 0.12, 48), 120);
-  const bulge = margin * 0.85; // quanto a curva do "S" avança para fora dos pontos
-  const rows = Math.max(1, Math.ceil(count / cols));
-  const height = rows * rowH;
-  const step = cols > 1 ? (width - 2 * margin) / (cols - 1) : 0;
-
-  // Comprimentos aproximados para saber em que fração do caminho cada ponto está
-  const turnLen = Math.PI * Math.sqrt((bulge * bulge + (rowH / 2) * (rowH / 2)) / 2);
+  const isMobile = width < 640;
+  const rowH = isMobile ? 200 : 250;
+  const leadIn = rowH * 0.55; // trecho inicial, do topo até o primeiro ponto
+  // Pontos alternando entre os dois lados; no celular ficam mais perto das bordas
+  const leftX = width * (isMobile ? 0.24 : 0.3);
+  const rightX = width * (isMobile ? 0.76 : 0.7);
+  const startX = width / 2;
 
   const points: Point[] = [];
-  let d = '';
-  let traveled = 0;
-  const lengths: number[] = [];
+  let d = `M ${startX} 0`;
+  let prevX = startX;
+  let prevY = 0;
 
   for (let i = 0; i < count; i++) {
-    const row = Math.floor(i / cols);
-    const colInRow = i % cols;
-    const leftToRight = row % 2 === 0;
-    const x = cols === 1 ? width / 2 : leftToRight ? margin + colInRow * step : width - margin - colInRow * step;
-    const y = rowH / 2 + row * rowH;
-
-    if (i === 0) {
-      d = `M ${x} ${y}`;
-    } else if (colInRow === 0) {
-      // Curva para descer de linha (a dobra do "S")
-      const prevY = y - rowH;
-      const side = leftToRight ? -1 : 1; // a curva sai pelo lado onde a linha anterior terminou
-      const cx = x + side * bulge * 1.33;
-      d += ` C ${cx} ${prevY} ${cx} ${y} ${x} ${y}`;
-      traveled += turnLen;
-    } else {
-      d += ` L ${x} ${y}`;
-      traveled += step;
-    }
-    lengths.push(traveled);
+    const x = count === 1 ? width / 2 : i % 2 === 0 ? leftX : rightX;
+    const y = leadIn + i * rowH;
+    // Curva suave em "S" entre o ponto anterior e este
+    const dy = y - prevY;
+    d += ` C ${prevX} ${prevY + dy * 0.85} ${x} ${y - dy * 0.85} ${x} ${y}`;
     points.push({ x, y, fraction: 0 });
+    prevX = x;
+    prevY = y;
   }
 
-  const total = traveled || 1;
+  // Fração exata do caminho em que a linha chega em cada ponto (medida num <path> fora da tela)
+  const measure = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  measure.setAttribute('d', d);
+  const total = measure.getTotalLength() || 1;
+  const prefixes = d.split(' C ');
   points.forEach((p, i) => {
-    p.fraction = count > 1 ? lengths[i] / total : 0;
+    measure.setAttribute('d', prefixes.slice(0, i + 2).join(' C '));
+    p.fraction = measure.getTotalLength() / total;
   });
 
+  const height = leadIn + (count - 1) * rowH + rowH * 0.6;
   return { d, points, height };
 }
 
 export function ClientsPath({ clients }: { clients: Client[] }) {
   const reduce = useReducedMotion();
   const [wrapRef, width] = useContainerWidth<HTMLDivElement>();
-  const { scrollYProgress } = useScroll({ target: wrapRef, offset: ['start 80%', 'end 65%'] });
+  const { scrollYProgress } = useScroll({ target: wrapRef, offset: ['start 75%', 'end 70%'] });
   const pathLength = useTransform(scrollYProgress, [0, 1], [reduce ? 1 : 0, 1]);
+  const pathRef = useRef<SVGPathElement>(null);
+  const headX = useMotionValue(-100);
+  const headY = useMotionValue(-100);
 
   // O último ponto do caminho é sempre um convite: "Sua empresa aqui"
   const total = clients.length + 1;
   const layout = useMemo(() => (width > 0 ? buildLayout(total, width) : null), [total, width]);
+
+  // Ponto de luz que acompanha a ponta da linha enquanto ela é desenhada
+  const moveHead = (v: number) => {
+    const path = pathRef.current;
+    if (!path) return;
+    const len = path.getTotalLength();
+    const pt = path.getPointAtLength(Math.max(0, Math.min(1, v)) * len);
+    headX.set(pt.x);
+    headY.set(pt.y);
+  };
+  useMotionValueEvent(pathLength, 'change', moveHead);
+  useEffect(() => {
+    moveHead(pathLength.get());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [layout]);
+  const headOpacity = useTransform(pathLength, [0, 0.02, 0.97, 1], [0, 1, 1, 0]);
 
   return (
     <div
@@ -104,23 +112,33 @@ export function ClientsPath({ clients }: { clients: Client[] }) {
             preserveAspectRatio="none"
           >
             <defs>
-              <linearGradient id="clients-path-gradient" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id="clients-path-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={layout.height}>
                 <stop offset="0%" stopColor="#52c4b6" />
                 <stop offset="60%" stopColor="#2ca596" />
                 <stop offset="100%" stopColor="#156d62" />
               </linearGradient>
+              <filter id="clients-head-glow" x="-200%" y="-200%" width="500%" height="500%">
+                <feGaussianBlur stdDeviation="5" />
+              </filter>
             </defs>
-            {/* Trilho apagado */}
-            <path d={layout.d} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth={2} strokeDasharray="4 8" strokeLinecap="round" />
+            {/* Trilho apagado mostrando o caminho todo */}
+            <path ref={pathRef} d={layout.d} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth={2} strokeDasharray="4 8" strokeLinecap="round" />
             {/* Linha que se desenha com a rolagem */}
             <motion.path
               d={layout.d}
               fill="none"
               stroke="url(#clients-path-gradient)"
-              strokeWidth={2.5}
+              strokeWidth={3}
               strokeLinecap="round"
               style={{ pathLength }}
             />
+            {/* Ponta luminosa */}
+            {!reduce && (
+              <motion.g style={{ x: headX, y: headY, opacity: headOpacity }}>
+                <circle r="10" fill="#2ca596" opacity="0.5" filter="url(#clients-head-glow)" />
+                <circle r="4" fill="#f4f7f6" />
+              </motion.g>
+            )}
           </svg>
 
           <ul className="absolute inset-0 m-0 list-none p-0">
