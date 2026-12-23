@@ -17,6 +17,7 @@ export function ClientsAdmin({
   const [clients, setClients] = useState<Client[]>([]);
   const [loading, setLoading] = useState(true);
   const [tableMissing, setTableMissing] = useState(false);
+  const [tableError, setTableError] = useState('');
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [editingId, setEditingId] = useState<string>('');
@@ -28,14 +29,16 @@ export function ClientsAdmin({
     setLoading(true);
     const { data, error } = await supabase.from('clients').select('*').order('created_at', { ascending: true });
     if (error) {
-      if (error.code === 'PGRST205' || error.code === '42P01') {
+      if (error.code === 'PGRST205' || error.code === '42P01' || error.code === '42501') {
         setTableMissing(true);
+        setTableError(`${error.code}: ${error.message}`);
       } else {
         onError('Erro ao carregar clientes: ' + error.message);
       }
       setClients([]);
     } else {
       setTableMissing(false);
+      setTableError('');
       setClients((data as Client[]) || []);
     }
     setLoading(false);
@@ -131,7 +134,16 @@ export function ClientsAdmin({
           No Supabase, abra <strong>SQL Editor → New query</strong>, cole o conteúdo do arquivo{' '}
           <code className="font-mono text-[#52c4b6]">supabase/migrations/20261223_clients.sql</code> do repositório e clique em <strong>Run</strong>.
         </p>
-        <p className="text-sm text-zinc-400 leading-relaxed mb-6">Depois disso, recarregue esta página.</p>
+        <p className="text-sm text-zinc-400 leading-relaxed mb-4">
+          Se você já rodou o SQL, rode também estas linhas no mesmo SQL Editor para liberar a tabela na API e atualizar o cache:
+        </p>
+        <pre className="mb-4 overflow-x-auto rounded-xl border border-white/10 bg-[#080b11] p-4 font-mono text-xs text-[#52c4b6]">{`grant select on public.clients to anon, authenticated;
+grant insert, update, delete on public.clients to authenticated;
+notify pgrst, 'reload schema';`}</pre>
+        <p className="text-sm text-zinc-400 leading-relaxed mb-4">Confira também se rodou no mesmo projeto do Supabase que o site usa. Depois clique em "Verificar de novo".</p>
+        {tableError && (
+          <p className="mb-6 font-mono text-xs text-zinc-500 break-all">Resposta do Supabase: {tableError}</p>
+        )}
         <button
           type="button"
           onClick={fetchClients}

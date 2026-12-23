@@ -25,4 +25,11 @@ create policy "clients_admin_write"
   using ((auth.jwt() ->> 'email') = 'mateus22rodrigues@gmail.com')
   with check ((auth.jwt() ->> 'email') = 'mateus22rodrigues@gmail.com');
 
+-- Permissões da API (necessárias em projetos que não expõem tabelas novas automaticamente)
+grant select on public.clients to anon, authenticated;
+grant insert, update, delete on public.clients to authenticated;
+
+-- Faz a API do Supabase enxergar a tabela nova na hora
+notify pgrst, 'reload schema';
+
 -- As logos são enviadas para o bucket público "portfolio" já usado pelos projetos (pasta clients/).
