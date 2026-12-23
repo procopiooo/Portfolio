@@ -7,6 +7,10 @@ import { motion, useReducedMotion } from 'motion/react';
  */
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+/** Contorno do M: hastes com topo reto, traço uniforme de 46 e vale no centro. */
+const M_SHAPE =
+  'M 3 323 L 3 7 L 60 7 L 163 150 L 266 7 L 323 7 L 323 323 L 277 323 L 277 70.5 L 163 228.8 L 49 70.5 L 49 323 Z';
+
 export function HeroMonogram({ className = '' }: { className?: string }) {
   const reduce = useReducedMotion();
 
@@ -29,14 +33,11 @@ export function HeroMonogram({ className = '' }: { className?: string }) {
 
       <svg viewBox="0 0 600 600" className="relative h-full w-full overflow-visible" aria-hidden="true">
         <defs>
-          <linearGradient id="mp-silver" x1="0" y1="0" x2="1" y2="1">
+          {/* Um degradê só, do prata (M) ao verde-petróleo (P), fluindo de uma letra para a outra */}
+          <linearGradient id="mp-grad" gradientUnits="userSpaceOnUse" x1="3" y1="60" x2="450" y2="260">
             <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="50%" stopColor="#c9d1d0" />
-            <stop offset="100%" stopColor="#8e9896" />
-          </linearGradient>
-          <linearGradient id="mp-teal" gradientUnits="userSpaceOnUse" x1="214" y1="196" x2="420" y2="120">
-            <stop offset="0%" stopColor="#c9d1d0" />
-            <stop offset="35%" stopColor="#52c4b6" />
+            <stop offset="40%" stopColor="#c9d1d0" />
+            <stop offset="64%" stopColor="#52c4b6" />
             <stop offset="100%" stopColor="#156d62" />
           </linearGradient>
           <filter id="mp-glow" x="-30%" y="-30%" width="160%" height="160%">
@@ -87,14 +88,34 @@ export function HeroMonogram({ className = '' }: { className?: string }) {
           </motion.circle>
         )}
 
-        {/* Monograma MP: o M em prata e, separado por um respiro, o traço que sobe e vira o P */}
-        <g transform="translate(95 145)" fill="none" strokeLinejoin="miter" strokeMiterlimit={2} strokeLinecap="butt">
-          <motion.path d="M 26 300 L 26 34 L 196 236" stroke="url(#mp-silver)" strokeWidth="44" {...draw(0.5, 1.2)} />
+        {/* Monograma MP: M geométrico cuja perna direita é também a haste do P */}
+        <g transform="translate(76 135)">
+          {/* Contorno do M se desenhando... */}
           <motion.path
-            d="M 214 196 L 316 78 L 350 78 A 62 62 0 0 1 350 202 L 300 202 L 300 300"
-            stroke="url(#mp-teal)"
-            strokeWidth="44"
-            {...draw(1.3, 1.4)}
+            d={M_SHAPE}
+            fill="none"
+            stroke="url(#mp-grad)"
+            strokeWidth="2"
+            strokeLinejoin="miter"
+            {...draw(0.4, 1.3)}
+          />
+          {/* ...e o preenchimento entrando logo depois */}
+          <motion.path
+            d={M_SHAPE}
+            fill="url(#mp-grad)"
+            initial={{ opacity: reduce ? 1 : 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: reduce ? 0 : 1.3, ease: EASE_OUT }}
+          />
+          {/* Barriga do P saindo do topo da perna direita */}
+          <motion.path
+            d="M 300 30 L 340 30 A 86 86 0 0 1 340 202 L 300 202"
+            fill="none"
+            stroke="url(#mp-grad)"
+            strokeWidth="46"
+            strokeLinecap="butt"
+            strokeLinejoin="miter"
+            {...draw(1.5, 1.1)}
           />
         </g>
       </svg>
