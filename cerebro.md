@@ -40,7 +40,7 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
    - No topo à esquerda, o nome `"Mateus Procópio"` permanece fixo durante o scroll e possui animação 3D ao passar o mouse (`rotateX(360deg)` em `300ms`).
    - No topo ao centro (Desktop), os links das seções (`Sobre`, `Formação`, `Projetos`, `Contato`) desaparecem suavemente ao rolar para baixo (`scrolled`).
    - No topo à direita, o botão pílula `"Meu WhatsApp"` permanece fixo durante o scroll com indicador verde-petróleo (`#2ca596`).
-   - No centro do Hero: tag `"Olá, eu sou Mateus Procópio"` (sem emoji), H1 em duas linhas (`desenvolvedor full-stack` preenchido em branco platina + `& sistemas web` vazado com stroke), subtítulo curto, botão CTA sólido `"Veja meus trabalhos"`, foto P&B enquadrada no canto inferior direito e rodapé discreto `"Tecnologia que Conecta • Goioerê, PR"`.
+   - No centro do Hero: tag `"Olá, eu sou Mateus Procópio"` (sem emoji), H1 em duas linhas (`desenvolvedor full-stack` preenchido em branco platina + `& sistemas web` vazado com stroke), subtítulo curto, botão CTA sólido `"Veja meus trabalhos"`, monograma **MP** vetorial animado à direita no desktop (`src/components/HeroMonogram.tsx`, pedido do Mateus em dez/2026 no lugar da antiga foto P&B; no desktop o texto do Hero fica alinhado à esquerda) e rodapé discreto `"Tecnologia que Conecta • Goioerê, PR"`.
    - **Botão de Currículo (PDF):** O link para baixar `/curriculo-mateus-procopio.pdf` deve ficar **exclusivamente na seção de Contato (`#contato`)**.
 
 3. **Identidade Visual Editorial (Sem Vícios de IA — `frontend-design` + `Logo.png`):**
@@ -86,7 +86,7 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
    - **Acessibilidade obrigatória:** `MotionConfig reducedMotion="user"` na raiz + regras CSS em `@media (prefers-reduced-motion: reduce)`. Efeitos de cursor (magnético, tilt, spotlight) só ligam com `(hover: hover) and (pointer: fine)`.
 
 10. **Seção de Clientes — "Quem confia no meu trabalho" (`#clientes`):**
-   - Fica logo abaixo de Projetos e antes de Contato. Só aparece quando há pelo menos um cliente cadastrado.
+   - Fica logo abaixo de Projetos e antes de Contato. Aparece sempre: o último ponto do caminho é um convite "Sua empresa aqui" que leva ao Contato, então sem clientes cadastrados a seção mostra só esse convite.
    - Dados na tabela `clients` do Supabase (`id`, `name`, `logo`, `created_at`), criada por `supabase/migrations/20261223_clients.sql` (leitura pública; escrita só para o e-mail do administrador). Logos no bucket `portfolio`, pasta `clients/`.
    - No site, os clientes formam um caminho em "S" (`src/components/ClientsPath.tsx`) na ordem de cadastro: cada cliente novo vira o próximo ponto no fim do caminho. A linha se desenha com a rolagem e cada ponto acende quando a linha chega nele.
    - No `/admin`, a aba **Clientes** (`src/components/ClientsAdmin.tsx`) cadastra, edita e remove nome e logo.

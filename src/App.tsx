@@ -3,11 +3,13 @@ import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, useRedu
 import { ProjectCarousel } from "./components/ProjectCarousel";
 import { NetworkBackground } from "./components/NetworkBackground";
 import { ClientsPath } from "./components/ClientsPath";
+import { HeroMonogram } from "./components/HeroMonogram";
 import {
   Reveal,
   SplitHeading,
   DrawLine,
   Magnetic,
+  Tilt,
   ScrollProgress,
   CursorSpotlight,
   Marquee,
@@ -144,7 +146,7 @@ export default function App() {
     ...(experienceItems.length > 0 ? [{ id: "experiencia", label: "Experiência" }] : []),
     { id: "formacao", label: "Formação" },
     { id: "projetos", label: "Projetos" },
-    ...(clients.length > 0 ? [{ id: "clientes", label: "Clientes" }] : []),
+    { id: "clientes", label: "Clientes" },
     { id: "contato", label: "Contato" },
   ];
 
@@ -246,7 +248,6 @@ export default function App() {
         </motion.header>
 
         <HeroSection
-          profileImage={content?.profile_image}
           onNavigate={handleNavClick}
         />
 
@@ -399,15 +400,15 @@ export default function App() {
       </section>
 
       {/* Clients Section — caminho em "S" com um ponto para cada cliente */}
-      {clients.length > 0 && (
-        <Section id="clientes">
-          <SectionHeader
-            title="Quem confia no meu trabalho"
-            description="Empresas e parceiros que já contaram com meus sistemas e soluções. Cada novo cliente vira mais um ponto neste caminho."
-          />
-          <ClientsPath clients={clients} />
-        </Section>
-      )}
+      <Section id="clientes">
+        <SectionHeader
+          title="Quem confia no meu trabalho"
+          description={clients.length > 0
+            ? "Empresas e parceiros que já contaram com meus sistemas e soluções. Cada novo cliente vira mais um ponto neste caminho."
+            : "Este caminho cresce a cada parceria. O próximo ponto pode ser o seu projeto."}
+        />
+        <ClientsPath clients={clients} />
+      </Section>
 
       {/* Contact Section — High-Contrast Architectural Closing */}
       <Section id="contato">
@@ -608,10 +609,8 @@ function SectionHeader({ title, description, large = false }: { title: string; d
 }
 
 function HeroSection({
-  profileImage,
   onNavigate,
 }: {
-  profileImage?: string;
   onNavigate: (e: React.MouseEvent, id: string) => void;
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -620,7 +619,6 @@ function HeroSection({
   const contentY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -110]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
   const photoY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
-  const photoScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.04]);
 
   const fadeUp = (delay: number) => ({
     initial: { opacity: 0, y: reduce ? 0 : 18 },
@@ -658,7 +656,7 @@ function HeroSection({
       {/* Center of the Screen: Vertically centered on both mobile and desktop */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-20 my-auto flex flex-col items-center text-center max-w-5xl mx-auto py-4 sm:py-6 md:py-8"
+        className="relative z-20 my-auto flex flex-col items-center text-center lg:items-start lg:text-left w-full max-w-5xl lg:max-w-7xl mx-auto py-4 sm:py-6 md:py-8"
       >
         {/* Subtle top greeting tag */}
         <motion.p
@@ -673,7 +671,7 @@ function HeroSection({
         <h1 className="font-display font-extrabold tracking-tight leading-[0.98] select-none text-balance" aria-label="desenvolvedor full-stack & sistemas web">
           <span aria-hidden="true" className="block overflow-hidden pb-[0.06em]">
             <motion.span
-              className="block text-[clamp(1.85rem,5.4vw,5.25rem)] text-[#f4f7f6] lowercase"
+              className="block text-[clamp(1.85rem,5.4vw,5.25rem)] lg:text-[clamp(2.4rem,3.7vw,4.4rem)] text-[#f4f7f6] lowercase"
               initial={{ y: reduce ? "0%" : "105%" }}
               animate={{ y: "0%" }}
               transition={{ duration: 1.1, delay: 0.3, ease: EASE_OUT }}
@@ -683,7 +681,7 @@ function HeroSection({
           </span>
           <span aria-hidden="true" className="block overflow-hidden pb-[0.06em] mt-1.5 sm:mt-2">
             <motion.span
-              className="hollow-sheen block text-[clamp(2rem,6vw,5.75rem)] text-transparent lowercase [-webkit-text-stroke:1.25px_rgba(244,247,246,0.82)] sm:[-webkit-text-stroke:1.75px_rgba(244,247,246,0.85)] md:[-webkit-text-stroke:2px_rgba(244,247,246,0.88)]"
+              className="hollow-sheen block text-[clamp(2rem,6vw,5.75rem)] lg:text-[clamp(2.6rem,4.1vw,4.9rem)] text-transparent lowercase [-webkit-text-stroke:1.25px_rgba(244,247,246,0.82)] sm:[-webkit-text-stroke:1.75px_rgba(244,247,246,0.85)] md:[-webkit-text-stroke:2px_rgba(244,247,246,0.88)]"
               initial={{ y: reduce ? "0%" : "105%" }}
               animate={{ y: "0%" }}
               transition={{ duration: 1.1, delay: 0.45, ease: EASE_OUT }}
@@ -696,7 +694,7 @@ function HeroSection({
         {/* Short subtitle */}
         <motion.p
           {...fadeUp(0.75)}
-          className="mt-3.5 sm:mt-6 max-w-xl text-sm sm:text-base md:text-lg font-normal text-zinc-400 leading-relaxed text-pretty"
+          className="mt-3.5 sm:mt-6 max-w-xl lg:max-w-md xl:max-w-xl text-sm sm:text-base md:text-lg font-normal text-zinc-400 leading-relaxed text-pretty"
         >
           Sistemas web, infraestrutura e experiências digitais.
         </motion.p>
@@ -716,30 +714,18 @@ function HeroSection({
         </motion.div>
       </motion.div>
 
-      {/* Bottom-Right Corner: B&W Photo — visible only on desktop (lg+), hidden on mobile & tablet */}
+      {/* Lado direito: monograma MP animado (só desktop, lg+) no lugar da antiga foto */}
       <motion.div
         aria-hidden="true"
-        initial={{ opacity: 0, x: reduce ? 0 : 40 }}
-        animate={{ opacity: 0.95, x: 0 }}
-        transition={{ duration: 1.4, delay: 0.5, ease: EASE_OUT }}
-        style={{ y: photoY, scale: photoScale }}
-        className="hidden lg:flex pointer-events-none select-none absolute bottom-0 right-0 lg:right-1 xl:right-2 z-10 h-[80vh] lg:h-[86vh] xl:h-[91vh] max-h-[780px] lg:max-h-[820px] xl:max-h-[940px] 2xl:max-h-[1020px] lg:max-w-[430px] xl:max-w-[480px] 2xl:max-w-none w-auto justify-end origin-bottom"
+        initial={{ opacity: 0, scale: reduce ? 1 : 0.92 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.4, delay: 0.3, ease: EASE_OUT }}
+        style={{ y: photoY }}
+        className="hidden lg:block pointer-events-auto select-none absolute right-[max(2%,calc((100%-80rem)/2))] top-1/2 -translate-y-1/2 z-10 w-[min(32vw,480px)]"
       >
-        <img
-          src={profileImage || "/profile.webp"}
-          onError={(e) => {
-            if (e.currentTarget.src.endsWith('/profile.webp')) {
-              e.currentTarget.src = '/profile.png';
-            }
-          }}
-          alt="Mateus Procópio"
-          width={640}
-          height={960}
-          loading="eager"
-          decoding="async"
-          referrerPolicy="no-referrer"
-          className="h-full w-auto object-contain object-bottom grayscale contrast-120 brightness-[0.96] hero-photo-mask"
-        />
+        <Tilt max={8}>
+          <HeroMonogram className="w-full" />
+        </Tilt>
       </motion.div>
 
       {/* Hero Footer: Discreet location line */}

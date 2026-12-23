@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { motion, MotionValue, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { Plus } from 'lucide-react';
 import type { Client } from '../types/portfolio';
 
 /**
@@ -84,7 +85,9 @@ export function ClientsPath({ clients }: { clients: Client[] }) {
   const { scrollYProgress } = useScroll({ target: wrapRef, offset: ['start 80%', 'end 65%'] });
   const pathLength = useTransform(scrollYProgress, [0, 1], [reduce ? 1 : 0, 1]);
 
-  const layout = useMemo(() => (width > 0 ? buildLayout(clients.length, width) : null), [clients.length, width]);
+  // O último ponto do caminho é sempre um convite: "Sua empresa aqui"
+  const total = clients.length + 1;
+  const layout = useMemo(() => (width > 0 ? buildLayout(total, width) : null), [total, width]);
 
   return (
     <div
@@ -129,6 +132,7 @@ export function ClientsPath({ clients }: { clients: Client[] }) {
                 progress={pathLength}
               />
             ))}
+            <InviteNode point={layout.points[clients.length]} progress={pathLength} />
           </ul>
         </>
       )}
@@ -179,6 +183,41 @@ function ClientNode({ client, point, progress }: { client: Client; point: Point;
       <span className="font-sans text-xs sm:text-sm font-semibold text-zinc-300 leading-snug text-balance line-clamp-2 transition-colors duration-300 group-hover:text-[#f4f7f6]">
         {client.name}
       </span>
+    </motion.li>
+  );
+}
+
+/** Ponto final do caminho: convida o visitante a ser o próximo cliente. */
+function InviteNode({ point, progress }: { point: Point; progress: MotionValue<number> }) {
+  const reduce = useReducedMotion();
+  const start = Math.max(0, point.fraction - 0.06);
+  const end = Math.min(1, point.fraction + 0.02);
+  const opacity = useTransform(progress, [start, end], [reduce ? 1 : 0.15, 1]);
+  const scale = useTransform(progress, [start, end], [reduce ? 1 : 0.7, 1]);
+
+  const goToContact = (e: React.MouseEvent) => {
+    e.preventDefault();
+    document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <motion.li
+      style={{ left: point.x, top: point.y, opacity, scale }}
+      className="absolute -translate-x-1/2 -translate-y-1/2 flex w-28 sm:w-36 flex-col items-center text-center"
+    >
+      <a
+        href="#contato"
+        onClick={goToContact}
+        className="group flex flex-col items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2ca596] rounded-2xl"
+      >
+        <span className="relative flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-2xl border-2 border-dashed border-[#2ca596]/50 bg-[#2ca596]/[0.04] text-[#52c4b6] transition-[border-color,background-color,transform] duration-300 group-hover:-translate-y-1 group-hover:border-[#52c4b6] group-hover:bg-[#2ca596]/10">
+          <span aria-hidden="true" className="live-dot absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-[#2ca596]" />
+          <Plus size={26} aria-hidden="true" className="transition-transform duration-300 group-hover:rotate-90" />
+        </span>
+        <span className="font-sans text-xs sm:text-sm font-semibold text-[#52c4b6] leading-snug text-balance">
+          Sua empresa aqui
+        </span>
+      </a>
     </motion.li>
   );
 }
