@@ -8,11 +8,13 @@ import type { Client } from '../types/portfolio';
  *
  * Os clientes seguem a ordem de cadastro, alternando esquerda e direita.
  * A linha vai sendo desenhada para baixo conforme a rolagem, com um ponto de luz
- * na ponta, e cada empresa aparece quando a linha chega nela. O último ponto é
+ * na ponta, e cada empresa aparece quando a linha chega nela, com o nome ao lado do logo. O último ponto é
  * sempre o convite "Sua empresa aqui". Com prefers-reduced-motion, tudo aparece direto.
  */
 
-type Point = { x: number; y: number; fraction: number };
+/** De que lado do S o ponto fica; o nome vai sempre para dentro, em direção ao centro. */
+type Side = 'left' | 'right' | 'center';
+type Point = { x: number; y: number; fraction: number; side: Side };
 
 function useContainerWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -44,12 +46,13 @@ function buildLayout(count: number, width: number) {
   let prevY = 0;
 
   for (let i = 0; i < count; i++) {
-    const x = count === 1 ? width / 2 : i % 2 === 0 ? leftX : rightX;
+    const side: Side = count === 1 ? 'center' : i % 2 === 0 ? 'left' : 'right';
+    const x = side === 'center' ? width / 2 : side === 'left' ? leftX : rightX;
     const y = leadIn + i * rowH;
     // Curva suave em "S" entre o ponto anterior e este
     const dy = y - prevY;
     d += ` C ${prevX} ${prevY + dy * 0.85} ${x} ${y - dy * 0.85} ${x} ${y}`;
-    points.push({ x, y, fraction: 0 });
+    points.push({ x, y, fraction: 0, side });
     prevX = x;
     prevY = y;
   }
@@ -147,10 +150,11 @@ export function ClientsPath({ clients }: { clients: Client[] }) {
                 key={client.id}
                 client={client}
                 point={layout.points[i]}
+                width={width}
                 progress={pathLength}
               />
             ))}
-            <InviteNode point={layout.points[clients.length]} progress={pathLength} />
+            <InviteNode point={layout.points[clients.length]} width={width} progress={pathLength} />
           </ul>
         </>
       )}
@@ -158,13 +162,41 @@ export function ClientsPath({ clients }: { clients: Client[] }) {
   );
 }
 
-function ClientNode({ client, point, progress }: { client: Client; point: Point; progress: MotionValue<number> }) {
+/**
+ * Posição de um ponto: o logo fica centrado no caminho e o nome vai ao lado, para dentro
+ * do S. No ponto da esquerda o nome fica à direita do logo, e no da direita, à esquerda.
+ * Com um único ponto (centro), o nome fica embaixo.
+ */
+function placement(point: Point, width: number) {
+  if (point.side === 'right') {
+    return {
+      style: { right: width - point.x, top: point.y },
+      direction: 'flex-row-reverse',
+      className: '-translate-y-1/2 translate-x-10 sm:translate-x-12 flex-row-reverse text-right',
+    };
+  }
+  if (point.side === 'left') {
+    return {
+      style: { left: point.x, top: point.y },
+      direction: 'flex-row',
+      className: '-translate-y-1/2 -translate-x-10 sm:-translate-x-12 flex-row text-left',
+    };
+  }
+  return {
+    style: { left: point.x, top: point.y },
+    direction: 'flex-col',
+    className: '-translate-x-1/2 -translate-y-1/2 flex-col text-center',
+  };
+}
+
+function ClientNode({ client, point, width, progress }: { client: Client; point: Point; width: number; progress: MotionValue<number> }) {
   const reduce = useReducedMotion();
   const start = Math.max(0, point.fraction - 0.06);
   const end = Math.min(1, point.fraction + 0.02);
   const opacity = useTransform(progress, [start, end], [reduce ? 1 : 0.15, 1]);
   const scale = useTransform(progress, [start, end], [reduce ? 1 : 0.7, 1]);
   const [logoFailed, setLogoFailed] = useState(false);
+  const place = placement(point, width);
 
   useEffect(() => setLogoFailed(false), [client.logo]);
 
@@ -177,10 +209,10 @@ function ClientNode({ client, point, progress }: { client: Client; point: Point;
 
   return (
     <motion.li
-      style={{ left: point.x, top: point.y, opacity, scale }}
-      className="group absolute -translate-x-1/2 -translate-y-1/2 flex w-28 sm:w-36 flex-col items-center gap-2.5 text-center"
+      style={{ ...place.style, opacity, scale }}
+      className={`group absolute flex items-center gap-3 sm:gap-4 ${place.className}`}
     >
-      <span className="glass relative flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center overflow-hidden rounded-2xl transition-[border-color,transform] duration-300 group-hover:-translate-y-1 group-hover:border-[#2ca596]/50">
+      <span className="glass relative flex shrink-0 h-20 w-20 sm:h-24 sm:w-24 items-center justify-center overflow-hidden rounded-2xl transition-[border-color,transform] duration-300 group-hover:-translate-y-1 group-hover:border-[#2ca596]/50">
         <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(44,165,150,0.18),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         {client.logo && !logoFailed ? (
           <img
@@ -198,7 +230,7 @@ function ClientNode({ client, point, progress }: { client: Client; point: Point;
           <span className="relative font-display text-xl sm:text-2xl font-bold text-[#52c4b6]">{initials}</span>
         )}
       </span>
-      <span className="font-sans text-xs sm:text-sm font-semibold text-zinc-300 leading-snug text-balance line-clamp-2 transition-colors duration-300 group-hover:text-[#f4f7f6]">
+      <span className="max-w-[8.5rem] sm:max-w-[14rem] font-sans text-sm sm:text-base font-semibold text-zinc-300 leading-snug text-balance line-clamp-2 transition-colors duration-300 group-hover:text-[#f4f7f6]">
         {client.name}
       </span>
     </motion.li>
@@ -206,12 +238,14 @@ function ClientNode({ client, point, progress }: { client: Client; point: Point;
 }
 
 /** Ponto final do caminho: convida o visitante a ser o próximo cliente. */
-function InviteNode({ point, progress }: { point: Point; progress: MotionValue<number> }) {
+function InviteNode({ point, width, progress }: { point: Point; width: number; progress: MotionValue<number> }) {
   const reduce = useReducedMotion();
   const start = Math.max(0, point.fraction - 0.06);
   const end = Math.min(1, point.fraction + 0.02);
   const opacity = useTransform(progress, [start, end], [reduce ? 1 : 0.15, 1]);
   const scale = useTransform(progress, [start, end], [reduce ? 1 : 0.7, 1]);
+
+  const place = placement(point, width);
 
   const goToContact = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -220,19 +254,19 @@ function InviteNode({ point, progress }: { point: Point; progress: MotionValue<n
 
   return (
     <motion.li
-      style={{ left: point.x, top: point.y, opacity, scale }}
-      className="absolute -translate-x-1/2 -translate-y-1/2 flex w-28 sm:w-36 flex-col items-center text-center"
+      style={{ ...place.style, opacity, scale }}
+      className={`absolute flex ${place.className}`}
     >
       <a
         href="#contato"
         onClick={goToContact}
-        className="group flex flex-col items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2ca596] rounded-2xl"
+        className={`group flex items-center gap-3 sm:gap-4 ${place.direction} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2ca596] rounded-2xl`}
       >
-        <span className="relative flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-2xl border-2 border-dashed border-[#2ca596]/50 bg-[#2ca596]/[0.04] text-[#52c4b6] transition-[border-color,background-color,transform] duration-300 group-hover:-translate-y-1 group-hover:border-[#52c4b6] group-hover:bg-[#2ca596]/10">
+        <span className="relative flex shrink-0 h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-2xl border-2 border-dashed border-[#2ca596]/50 bg-[#2ca596]/[0.04] text-[#52c4b6] transition-[border-color,background-color,transform] duration-300 group-hover:-translate-y-1 group-hover:border-[#52c4b6] group-hover:bg-[#2ca596]/10">
           <span aria-hidden="true" className="live-dot absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-[#2ca596]" />
           <Plus size={26} aria-hidden="true" className="transition-transform duration-300 group-hover:rotate-90" />
         </span>
-        <span className="font-sans text-xs sm:text-sm font-semibold text-[#52c4b6] leading-snug text-balance">
+        <span className="max-w-[8.5rem] sm:max-w-[14rem] font-sans text-sm sm:text-base font-semibold text-[#52c4b6] leading-snug text-balance">
           Sua empresa aqui
         </span>
       </a>
