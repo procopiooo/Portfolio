@@ -783,69 +783,87 @@ function ExperienceTimeline({ items }: { items: ExperienceItem[] }) {
       />
 
       <div className="flex flex-col">
-        {items.map((item, index) => {
-          const isCurrent = (item.period || "").toLowerCase().includes("atual") || (item.period || "").toLowerCase().includes("presente");
-          return (
-            <Reveal
-              key={item.id || index}
-              delay={index * 0.06}
-              className="relative py-8 sm:py-10 border-b border-white/[0.07] last:border-b-0"
-            >
-              {/* Nó da linha do tempo */}
-              <span
-                aria-hidden="true"
-                className={`absolute -left-6 sm:-left-10 top-[2.6rem] sm:top-[3.15rem] -translate-x-1/2 h-3 w-3 rounded-full border-2 ${
-                  isCurrent ? "border-[#52c4b6] bg-[#2ca596] live-dot" : "border-zinc-500 bg-[#080b11]"
-                }`}
-              />
-              <div className="grid md:grid-cols-12 gap-4 md:gap-8 items-start">
-                {/* Left Column: Company & Period */}
-                <div className="md:col-span-4 flex flex-col gap-1.5">
-                  <span className="font-sans text-base sm:text-lg font-bold text-[#f4f7f6]">
-                    {item.company}
-                  </span>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className={`inline-flex items-center gap-1.5 font-mono text-xs px-2.5 py-0.5 rounded-full border ${
-                      isCurrent 
-                        ? "text-[#52c4b6] border-[#2ca596]/40 bg-[#2ca596]/10" 
-                        : "text-zinc-400 border-white/10 bg-white/[0.02]"
-                    }`}>
-                      {isCurrent && <span className="h-1.5 w-1.5 rounded-full bg-[#2ca596] animate-pulse" aria-hidden="true" />}
-                      <span>{item.period}</span>
-                    </span>
-                    {item.location && (
-                      <span className="font-mono text-xs text-zinc-500">
-                        &bull; {item.location}
-                      </span>
-                    )}
-                  </div>
-                </div>
+        {items.map((item, index) => (
+          <TimelineItem key={item.id || index} item={item} />
+        ))}
+      </div>
+    </div>
+  );
+}
 
-                {/* Right Column: Role, Description & Technologies */}
-                <div className="md:col-span-8 flex flex-col gap-3 min-w-0">
-                  <h3 className="font-display text-lg sm:text-xl font-bold text-[#52c4b6]">
-                    {item.role}
-                  </h3>
-                  <p className="text-zinc-300 text-sm sm:text-base leading-relaxed text-pretty">
-                    {item.description}
-                  </p>
-                  {item.technologies && item.technologies.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {item.technologies.map((tech, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="font-mono text-[11px] sm:text-xs text-zinc-300 bg-white/[0.04] border border-white/10 px-2.5 py-1 rounded-md transition-colors duration-200 hover:border-[#2ca596]/50 hover:text-[#f4f7f6]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </Reveal>
-          );
-        })}
+/**
+ * Um item da trajetória que aparece aos poucos, acompanhando a rolagem:
+ * o nó acende, a empresa entra pela esquerda e o cargo/descrição logo em seguida.
+ * Ao rolar de volta para cima, o item recua do mesmo jeito.
+ */
+function TimelineItem({ item }: { item: ExperienceItem }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 95%", "start 55%"] });
+
+  const nodeScale = useTransform(scrollYProgress, [0, 0.35], [reduce ? 1 : 0.2, 1]);
+  const nodeOpacity = useTransform(scrollYProgress, [0, 0.35], [reduce ? 1 : 0, 1]);
+  const leftOpacity = useTransform(scrollYProgress, [0.1, 0.7], [reduce ? 1 : 0, 1]);
+  const leftX = useTransform(scrollYProgress, [0.1, 0.7], [reduce ? 0 : -48, 0]);
+  const rightOpacity = useTransform(scrollYProgress, [0.25, 1], [reduce ? 1 : 0, 1]);
+  const rightY = useTransform(scrollYProgress, [0.25, 1], [reduce ? 0 : 32, 0]);
+
+  const isCurrent = (item.period || "").toLowerCase().includes("atual") || (item.period || "").toLowerCase().includes("presente");
+
+  return (
+    <div ref={ref} className="relative py-8 sm:py-10 border-b border-white/[0.07] last:border-b-0">
+      {/* Nó da linha do tempo */}
+      <motion.span
+        aria-hidden="true"
+        style={{ scale: nodeScale, opacity: nodeOpacity }}
+        className={`absolute -left-6 sm:-left-10 top-[2.6rem] sm:top-[3.15rem] -ml-1.5 h-3 w-3 rounded-full border-2 ${
+          isCurrent ? "border-[#52c4b6] bg-[#2ca596] live-dot" : "border-zinc-500 bg-[#080b11]"
+        }`}
+      />
+      <div className="grid md:grid-cols-12 gap-4 md:gap-8 items-start">
+        {/* Left Column: Company & Period */}
+        <motion.div style={{ opacity: leftOpacity, x: leftX }} className="md:col-span-4 flex flex-col gap-1.5">
+          <span className="font-sans text-base sm:text-lg font-bold text-[#f4f7f6]">
+            {item.company}
+          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className={`inline-flex items-center gap-1.5 font-mono text-xs px-2.5 py-0.5 rounded-full border ${
+              isCurrent 
+                ? "text-[#52c4b6] border-[#2ca596]/40 bg-[#2ca596]/10" 
+                : "text-zinc-400 border-white/10 bg-white/[0.02]"
+            }`}>
+              {isCurrent && <span className="h-1.5 w-1.5 rounded-full bg-[#2ca596] animate-pulse" aria-hidden="true" />}
+              <span>{item.period}</span>
+            </span>
+            {item.location && (
+              <span className="font-mono text-xs text-zinc-500">
+                &bull; {item.location}
+              </span>
+            )}
+          </div>
+        </motion.div>
+
+        {/* Right Column: Role, Description & Technologies */}
+        <motion.div style={{ opacity: rightOpacity, y: rightY }} className="md:col-span-8 flex flex-col gap-3 min-w-0">
+          <h3 className="font-display text-lg sm:text-xl font-bold text-[#52c4b6]">
+            {item.role}
+          </h3>
+          <p className="text-zinc-300 text-sm sm:text-base leading-relaxed text-pretty">
+            {item.description}
+          </p>
+          {item.technologies && item.technologies.length > 0 && (
+            <div className="flex flex-wrap gap-2 pt-1">
+              {item.technologies.map((tech, tIdx) => (
+                <span
+                  key={tIdx}
+                  className="font-mono text-[11px] sm:text-xs text-zinc-300 bg-white/[0.04] border border-white/10 px-2.5 py-1 rounded-md transition-colors duration-200 hover:border-[#2ca596]/50 hover:text-[#f4f7f6]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          )}
+        </motion.div>
       </div>
     </div>
   );
