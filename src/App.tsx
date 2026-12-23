@@ -2,6 +2,7 @@ import React, { ReactNode, useState, useEffect, useRef, lazy, Suspense } from "r
 import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, useReducedMotion } from "motion/react";
 import { ProjectCarousel } from "./components/ProjectCarousel";
 import { NetworkBackground } from "./components/NetworkBackground";
+import { ClientsPath } from "./components/ClientsPath";
 import {
   Reveal,
   SplitHeading,
@@ -16,6 +17,7 @@ import { supabase } from "./lib/supabase";
 import { 
   PortfolioContent, 
   ExperienceItem,
+  Client,
   DEFAULT_EDUCATION, 
   DEFAULT_EXPERIENCE 
 } from "./types/portfolio";
@@ -68,6 +70,7 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [content, setContent] = useState<PortfolioContent | null>(null);
+  const [clients, setClients] = useState<Client[]>([]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -110,6 +113,20 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    async function fetchClients() {
+      try {
+        const { data, error } = await supabase.from('clients').select('*').order('created_at', { ascending: true });
+        if (error) throw error;
+        if (Array.isArray(data)) setClients(data as Client[]);
+      } catch {
+        // Tabela ainda não criada ou sem conexão: a seção de clientes simplesmente não aparece
+        setClients([]);
+      }
+    }
+    fetchClients();
+  }, []);
+
+  useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 80);
     };
@@ -127,6 +144,7 @@ export default function App() {
     ...(experienceItems.length > 0 ? [{ id: "experiencia", label: "Experiência" }] : []),
     { id: "formacao", label: "Formação" },
     { id: "projetos", label: "Projetos" },
+    ...(clients.length > 0 ? [{ id: "clientes", label: "Clientes" }] : []),
     { id: "contato", label: "Contato" },
   ];
 
@@ -379,6 +397,17 @@ export default function App() {
 
         <ProjectCarousel />
       </section>
+
+      {/* Clients Section — caminho em "S" com um ponto para cada cliente */}
+      {clients.length > 0 && (
+        <Section id="clientes">
+          <SectionHeader
+            title="Quem confia no meu trabalho"
+            description="Empresas e parceiros que já contaram com meus sistemas e soluções. Cada novo cliente vira mais um ponto neste caminho."
+          />
+          <ClientsPath clients={clients} />
+        </Section>
+      )}
 
       {/* Contact Section — High-Contrast Architectural Closing */}
       <Section id="contato">
