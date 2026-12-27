@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import Markdown from 'react-markdown';
 import { supabase } from '../lib/supabase';
+import { HudCorners } from './futuristic';
 
 export interface Project {
   id?: string;
@@ -79,11 +80,11 @@ function getProjectTheme(_project: Project, index: number): ThemeConfig {
   const isTealAccent = index % 2 === 0;
   if (isTealAccent) {
     return {
-      topRule: 'border-t-[#2ca596]',
+      topRule: 'border-t-[#12cdb7]',
       headerBg: 'bg-[#0e141f]',
       cardBg: 'bg-[#0b0f18]',
-      tagColor: 'text-[#52c4b6]',
-      dotColor: 'bg-[#2ca596]',
+      tagColor: 'text-[#4ef0dc]',
+      dotColor: 'bg-[#12cdb7]',
     };
   }
   return {
@@ -160,8 +161,9 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
         viewport={{ once: true, margin: '0px 0px -10% 0px' }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         onPointerMove={handleSpotlight}
-        className={`spotlight-card group relative w-full rounded-2xl sm:rounded-3xl ${theme.cardBg} border border-white/10 hover:border-white/20 ${theme.topRule} border-t-2 overflow-hidden transition-colors duration-300 shadow-[0_-24px_48px_rgba(0,0,0,0.92),0_24px_60px_-12px_rgba(0,0,0,0.95)]`}
+        className={`spotlight-card group relative w-full rounded-2xl sm:rounded-3xl ${theme.cardBg} border border-white/10 hover:border-[#12cdb7]/45 ${theme.topRule} border-t-2 overflow-hidden transition-[border-color,box-shadow] duration-300 shadow-[0_-24px_48px_rgba(0,0,0,0.92),0_24px_60px_-12px_rgba(0,0,0,0.95)] hover:shadow-[0_-24px_48px_rgba(0,0,0,0.92),0_24px_60px_-12px_rgba(0,0,0,0.95),0_0_40px_-10px_rgba(18,205,183,0.45)]`}
       >
+        <HudCorners />
         {/* 
           CARD HEADER TAB (Visible top strip when cards stack on scroll)
         */}
@@ -183,7 +185,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
             <span className={`h-2 w-2 rounded-full ${theme.dotColor} shrink-0`} aria-hidden="true" />
 
             {/* Project Title */}
-            <span className="font-display font-bold text-sm sm:text-base lg:text-lg text-[#f4f7f6] truncate group-hover:text-[#52c4b6] transition-colors">
+            <span className="font-display font-bold text-sm sm:text-base lg:text-lg text-[#f4f7f6] truncate group-hover:text-[#4ef0dc] transition-colors">
               {project.title}
             </span>
 
@@ -201,8 +203,8 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
               </span>
             )}
             {project.link ? (
-              <span className="inline-flex items-center gap-1.5 text-[#52c4b6] text-[11px] font-mono">
-                <span className="live-dot w-1.5 h-1.5 rounded-full bg-[#2ca596]" />
+              <span className="inline-flex items-center gap-1.5 text-[#4ef0dc] text-[11px] font-mono">
+                <span className="live-dot w-1.5 h-1.5 rounded-full bg-[#12cdb7]" />
                 <span className="hidden sm:inline">Online</span>
               </span>
             ) : (
@@ -232,7 +234,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                 <button
                   type="button"
                   onClick={() => onOpenDetails(project, activeImageIdx)}
-                  className="text-left hover:text-[#52c4b6] transition-colors cursor-pointer"
+                  className="text-left hover:text-[#4ef0dc] transition-colors cursor-pointer"
                 >
                   {project.title}
                 </button>
@@ -248,7 +250,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                 {project.technologies.map((tech, idx) => (
                   <span 
                     key={idx}
-                    className="text-[11px] sm:text-xs font-mono text-zinc-300 bg-white/[0.03] border border-white/10 px-2.5 sm:px-3 py-1 rounded-md transition-colors duration-200 hover:border-[#2ca596]/50 hover:text-[#f4f7f6]"
+                    className="text-[11px] sm:text-xs font-mono text-zinc-300 bg-white/[0.03] border border-white/10 px-2.5 sm:px-3 py-1 rounded-md transition-colors duration-200 hover:border-[#12cdb7]/50 hover:text-[#f4f7f6]"
                   >
                     {tech}
                   </span>
@@ -263,7 +265,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group/cta inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#f4f7f6] text-[#080b11] hover:bg-[#52c4b6] transition-colors"
+                  className="group/cta inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#f4f7f6] text-[#080b11] hover:bg-[#4ef0dc] transition-colors"
                 >
                   <span>Acessar Projeto</span>
                   <ArrowUpRight size={16} aria-hidden="true" className="transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
@@ -272,7 +274,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                 <button
                   type="button"
                   onClick={() => onOpenDetails(project, activeImageIdx)}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#f4f7f6] text-[#080b11] hover:bg-[#52c4b6] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#f4f7f6] text-[#080b11] hover:bg-[#4ef0dc] transition-colors cursor-pointer"
                 >
                   <span>Inspecionar Arquitetura</span>
                   <Eye size={16} aria-hidden="true" />
@@ -298,7 +300,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
               {/* Minimalist Frame Top Bar */}
               <div className="flex items-center justify-between px-3.5 sm:px-4 py-2 bg-[#090d14] border-b border-white/[0.07] select-none">
                 <div className="flex items-center gap-1.5 text-[11px] font-mono text-zinc-400 min-w-0">
-                  <Lock size={10} aria-hidden="true" className="text-[#2ca596] shrink-0" />
+                  <Lock size={10} aria-hidden="true" className="text-[#12cdb7] shrink-0" />
                   <span className="truncate">{displayUrl}</span>
                 </div>
 
@@ -387,7 +389,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                           }}
                           aria-label={`Ver imagem ${idx + 1} de ${images.length}`}
                           className={`h-1.5 rounded-full transition-[width,background-color] cursor-pointer ${
-                            idx === activeImageIdx ? 'w-4 bg-[#52c4b6]' : 'w-1.5 bg-white/40 hover:bg-white/70'
+                            idx === activeImageIdx ? 'w-4 bg-[#4ef0dc]' : 'w-1.5 bg-white/40 hover:bg-white/70'
                           }`}
                         />
                       ))}
@@ -577,7 +579,7 @@ export function ProjectCarousel() {
                           }}
                           aria-label={`Ver imagem ${idx + 1} de ${modalImages.length}`}
                           className={`h-2 rounded-full transition-[width,background-color] cursor-pointer ${
-                            idx === modalImageIndex ? 'bg-[#52c4b6] w-5' : 'bg-white/30 hover:bg-white/60 w-2'
+                            idx === modalImageIndex ? 'bg-[#4ef0dc] w-5' : 'bg-white/30 hover:bg-white/60 w-2'
                           }`}
                         />
                       ))}
@@ -589,12 +591,12 @@ export function ProjectCarousel() {
               {/* Modal Body: Description & Details */}
               <div className="w-full p-6 sm:p-10 flex flex-col overflow-y-auto">
                 <div className="flex items-center justify-between gap-3 mb-4">
-                  <span className="font-mono text-xs text-[#52c4b6]">
+                  <span className="font-mono text-xs text-[#4ef0dc]">
                     {selectedProject.category}
                   </span>
                   {selectedProject.link && (
-                    <span className="text-[#52c4b6] font-mono text-xs flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#2ca596]" />
+                    <span className="text-[#4ef0dc] font-mono text-xs flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#12cdb7]" />
                       Online
                     </span>
                   )}
@@ -625,7 +627,7 @@ export function ProjectCarousel() {
                       href={selectedProject.link} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="w-full py-3.5 sm:py-4 bg-[#f4f7f6] hover:bg-[#52c4b6] text-[#080b11] font-semibold rounded-full flex items-center justify-center gap-2 transition-colors"
+                      className="w-full py-3.5 sm:py-4 bg-[#f4f7f6] hover:bg-[#4ef0dc] text-[#080b11] font-semibold rounded-full flex items-center justify-center gap-2 transition-colors"
                     >
                       <span>Acessar Aplicação Online</span>
                       <ExternalLink size={17} aria-hidden="true" />

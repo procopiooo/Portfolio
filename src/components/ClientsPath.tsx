@@ -116,9 +116,9 @@ export function ClientsPath({ clients }: { clients: Client[] }) {
           >
             <defs>
               <linearGradient id="clients-path-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={layout.height}>
-                <stop offset="0%" stopColor="#52c4b6" />
-                <stop offset="60%" stopColor="#2ca596" />
-                <stop offset="100%" stopColor="#156d62" />
+                <stop offset="0%" stopColor="#4ef0dc" />
+                <stop offset="60%" stopColor="#12cdb7" />
+                <stop offset="100%" stopColor="#087a70" />
               </linearGradient>
               <filter id="clients-head-glow" x="-200%" y="-200%" width="500%" height="500%">
                 <feGaussianBlur stdDeviation="5" />
@@ -138,7 +138,7 @@ export function ClientsPath({ clients }: { clients: Client[] }) {
             {/* Ponta luminosa */}
             {!reduce && (
               <motion.g style={{ x: headX, y: headY, opacity: headOpacity }}>
-                <circle r="10" fill="#2ca596" opacity="0.5" filter="url(#clients-head-glow)" />
+                <circle r="10" fill="#12cdb7" opacity="0.5" filter="url(#clients-head-glow)" />
                 <circle r="4" fill="#f4f7f6" />
               </motion.g>
             )}
@@ -212,8 +212,8 @@ function ClientNode({ client, point, width, progress }: { client: Client; point:
       style={{ ...place.style, opacity, scale }}
       className={`group absolute flex items-center gap-3 sm:gap-4 ${place.className}`}
     >
-      <span className="glass relative flex shrink-0 h-20 w-20 sm:h-24 sm:w-24 items-center justify-center overflow-hidden rounded-2xl transition-[border-color,transform] duration-300 group-hover:-translate-y-1 group-hover:border-[#2ca596]/50">
-        <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(44,165,150,0.18),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <span className="glass glass-hover relative flex shrink-0 h-20 w-20 sm:h-24 sm:w-24 items-center justify-center overflow-hidden rounded-2xl transition-[border-color,transform] duration-300 group-hover:-translate-y-1 group-hover:border-[#12cdb7]/50">
+        <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(18, 205, 183,0.18),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         {client.logo && !logoFailed ? (
           <img
             src={client.logo}
@@ -227,7 +227,7 @@ function ClientNode({ client, point, width, progress }: { client: Client; point:
             className="relative h-full w-full object-contain p-3 sm:p-4"
           />
         ) : (
-          <span className="relative font-display text-xl sm:text-2xl font-bold text-[#52c4b6]">{initials}</span>
+          <span className="relative font-display text-xl sm:text-2xl font-bold text-[#4ef0dc]">{initials}</span>
         )}
       </span>
       <span className="max-w-[8.5rem] sm:max-w-[14rem] font-sans text-sm sm:text-base font-semibold text-zinc-300 leading-snug text-balance line-clamp-2 transition-colors duration-300 group-hover:text-[#f4f7f6]">
@@ -260,13 +260,13 @@ function InviteNode({ point, width, progress }: { point: Point; width: number; p
       <a
         href="#contato"
         onClick={goToContact}
-        className={`group flex items-center gap-3 sm:gap-4 ${place.direction} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2ca596] rounded-2xl`}
+        className={`group flex items-center gap-3 sm:gap-4 ${place.direction} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#12cdb7] rounded-2xl`}
       >
-        <span className="relative flex shrink-0 h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-2xl border-2 border-dashed border-[#2ca596]/50 bg-[#2ca596]/[0.04] text-[#52c4b6] transition-[border-color,background-color,transform] duration-300 group-hover:-translate-y-1 group-hover:border-[#52c4b6] group-hover:bg-[#2ca596]/10">
-          <span aria-hidden="true" className="live-dot absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-[#2ca596]" />
+        <span className="relative flex shrink-0 h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-2xl border-2 border-dashed border-[#12cdb7]/50 bg-[#12cdb7]/[0.04] text-[#4ef0dc] transition-[border-color,background-color,transform] duration-300 group-hover:-translate-y-1 group-hover:border-[#4ef0dc] group-hover:bg-[#12cdb7]/10">
+          <span aria-hidden="true" className="live-dot absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-[#12cdb7]" />
           <Plus size={26} aria-hidden="true" className="transition-transform duration-300 group-hover:rotate-90" />
         </span>
-        <span className="max-w-[8.5rem] sm:max-w-[14rem] font-sans text-sm sm:text-base font-semibold text-[#52c4b6] leading-snug text-balance">
+        <span className="max-w-[8.5rem] sm:max-w-[14rem] font-sans text-sm sm:text-base font-semibold text-[#4ef0dc] leading-snug text-balance">
           Sua empresa aqui
         </span>
       </a>

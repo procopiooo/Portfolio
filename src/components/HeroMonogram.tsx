@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 
 /**
- * Monograma "MP" vetorial e animado, baseado na logo oficial (M em prata, P em verde-petróleo).
+ * Monograma "MP" vetorial e animado, baseado na logo oficial (M em prata, P em aqua neon).
  * As letras se desenham ao abrir a página, depois o conjunto flutua de leve,
  * com um anel de rede girando ao redor e pacotes de dados percorrendo o anel.
  */
@@ -29,16 +29,17 @@ export function HeroMonogram({ className = '' }: { className?: string }) {
       transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 2.4 }}
     >
       {/* Halo atrás do monograma */}
-      <div aria-hidden="true" className="absolute inset-[14%] rounded-full bg-[#2ca596]/15 blur-[70px]" />
+      <div aria-hidden="true" className="absolute inset-[14%] rounded-full bg-[#12cdb7]/15 blur-[70px]" />
 
       <svg viewBox="0 0 600 600" className="relative h-full w-full overflow-visible" aria-hidden="true">
         <defs>
-          {/* Um degradê só, do prata (M) ao verde-petróleo (P), fluindo de uma letra para a outra */}
+          {/* Um degradê só, do prata (M) ao aqua neon e azul elétrico (P), fluindo de uma letra para a outra */}
           <linearGradient id="mp-grad" gradientUnits="userSpaceOnUse" x1="3" y1="60" x2="450" y2="260">
             <stop offset="0%" stopColor="#ffffff" />
             <stop offset="40%" stopColor="#c9d1d0" />
-            <stop offset="64%" stopColor="#52c4b6" />
-            <stop offset="100%" stopColor="#156d62" />
+            <stop offset="62%" stopColor="#4ef0dc" />
+            <stop offset="84%" stopColor="#12cdb7" />
+            <stop offset="100%" stopColor="#3d8bff" />
           </linearGradient>
           <filter id="mp-glow" x="-30%" y="-30%" width="160%" height="160%">
             <feGaussianBlur stdDeviation="6" result="b" />
@@ -60,15 +61,15 @@ export function HeroMonogram({ className = '' }: { className?: string }) {
             rotate: { duration: 60, repeat: Infinity, ease: 'linear' },
           }}
         >
-          <circle cx="300" cy="300" r="250" fill="none" stroke="rgba(44,165,150,0.22)" strokeWidth="1" />
+          <circle cx="300" cy="300" r="250" fill="none" stroke="rgba(18, 205, 183,0.22)" strokeWidth="1" />
           {ringNodes.map((deg) => {
             const rad = (deg * Math.PI) / 180;
             const x = 300 + 250 * Math.cos(rad);
             const y = 300 + 250 * Math.sin(rad);
             return (
               <g key={deg}>
-                <circle cx={x} cy={y} r="7" fill="rgba(44,165,150,0.22)" />
-                <circle cx={x} cy={y} r="3" fill="#52c4b6" />
+                <circle cx={x} cy={y} r="7" fill="rgba(18, 205, 183,0.22)" />
+                <circle cx={x} cy={y} r="3" fill="#4ef0dc" />
               </g>
             );
           })}

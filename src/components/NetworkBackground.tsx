@@ -6,10 +6,30 @@ import { useEffect, useRef } from 'react';
  * - Roda em todos os tamanhos de tela, com densidade proporcional à área.
  * - Pausa sozinha quando sai da tela ou quando a aba fica em segundo plano.
  * - Com `prefers-reduced-motion`, desenha um único quadro estático.
- * - No desktop fica mais discreta para não competir com a foto do Hero.
+ * - No desktop fica mais discreta para não competir com o monograma do Hero.
+ * - `density` multiplica a quantidade de nós (a camada de fundo do site usa menos).
+ * - `paused` congela a animação (ex.: a camada de fundo para enquanto o Hero, que tem a
+ *   própria malha, está na tela), evitando duas malhas rodando ao mesmo tempo.
+ * - Reage ao mouse e também ao toque no celular (ao tocar ou arrastar).
  */
-export function NetworkBackground({ className = '' }: { className?: string }) {
+export function NetworkBackground({
+  className = '',
+  density = 1,
+  paused = false,
+}: {
+  className?: string;
+  density?: number;
+  paused?: boolean;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pausedRef = useRef(paused);
+  const controlsRef = useRef<{ start: () => void; stop: () => void } | null>(null);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+    if (paused) controlsRef.current?.stop();
+    else controlsRef.current?.start();
+  }, [paused]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -34,10 +54,10 @@ export function NetworkBackground({ className = '' }: { className?: string }) {
     const mouse = { x: -1000, y: -1000 };
 
     const colors = [
-      'rgba(82, 196, 182, ',  // #52c4b6
-      'rgba(44, 165, 150, ',  // #2ca596
+      'rgba(78, 240, 220, ',  // #4ef0dc
+      'rgba(18, 205, 183, ',  // #12cdb7
       'rgba(244, 247, 246, ', // #f4f7f6
-      'rgba(44, 165, 150, ',
+      'rgba(61, 139, 255, ',  // #3d8bff (azul elétrico)
     ];
 
     const init = () => {
@@ -45,7 +65,8 @@ export function NetworkBackground({ className = '' }: { className?: string }) {
       packets = [];
       const isMobile = width < 768;
       // ~1 nó a cada 16k px², limitado para manter o custo O(n²) baixo
-      const count = Math.max(28, Math.min(isMobile ? 46 : 70, Math.round((width * height) / 16000)));
+      const base = Math.max(28, Math.min(isMobile ? 46 : 70, Math.round((width * height) / 16000)));
+      const count = Math.max(14, Math.round(base * density));
       const speed = isMobile ? 0.5 : 0.32;
       for (let i = 0; i < count; i++) {
         nodes.push({
@@ -145,11 +166,11 @@ export function NetworkBackground({ className = '' }: { className?: string }) {
 
         ctx.beginPath();
         ctx.arc(px, py, 7, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(44, 165, 150, 0.3)';
+        ctx.fillStyle = 'rgba(18, 205, 183, 0.3)';
         ctx.fill();
         ctx.beginPath();
         ctx.arc(px, py, 2.8, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(82, 196, 182, 0.95)';
+        ctx.fillStyle = 'rgba(78, 240, 220, 0.95)';
         ctx.fill();
       }
     };
@@ -177,7 +198,7 @@ export function NetworkBackground({ className = '' }: { className?: string }) {
     };
 
     const start = () => {
-      if (running || reduceMotion || !visible || document.hidden) return;
+      if (running || reduceMotion || pausedRef.current || !visible || document.hidden) return;
       running = true;
       frame = requestAnimationFrame(loop);
     };
@@ -186,16 +207,22 @@ export function NetworkBackground({ className = '' }: { className?: string }) {
       cancelAnimationFrame(frame);
     };
 
+    let touchTimer = 0;
     const onPointerMove = (e: PointerEvent) => {
+      window.clearTimeout(touchTimer);
       const r = canvas.getBoundingClientRect();
       mouse.x = e.clientX - r.left;
       mouse.y = e.clientY - r.top;
     };
-    // No toque, o ponteiro termina em pointerup ou (quando vira rolagem) pointercancel
+    // No toque, o ponteiro termina em pointerup ou (quando vira rolagem) pointercancel.
+    // A reação fica um instante na tela depois do toque, para dar para ver.
     const clearTouch = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') {
-        mouse.x = -1000;
-        mouse.y = -1000;
+        window.clearTimeout(touchTimer);
+        touchTimer = window.setTimeout(() => {
+          mouse.x = -1000;
+          mouse.y = -1000;
+        }, 900);
       }
     };
     const onVisibility = () => (document.hidden ? stop() : start());
@@ -218,7 +245,10 @@ export function NetworkBackground({ className = '' }: { className?: string }) {
     const ro = new ResizeObserver(() => resize());
     if (canvas.parentElement) ro.observe(canvas.parentElement);
 
+    controlsRef.current = { start, stop };
+
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerdown', onPointerMove, { passive: true });
     window.addEventListener('pointerup', clearTouch, { passive: true });
     window.addEventListener('pointercancel', clearTouch, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
@@ -229,15 +259,19 @@ export function NetworkBackground({ className = '' }: { className?: string }) {
 
     return () => {
       stop();
+      window.clearTimeout(touchTimer);
       io.disconnect();
       ro.disconnect();
+      controlsRef.current = null;
       window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerdown', onPointerMove);
       window.removeEventListener('pointerup', clearTouch);
       window.removeEventListener('pointercancel', clearTouch);
       document.removeEventListener('visibilitychange', onVisibility);
       motionQuery.removeEventListener('change', onMotionChange);
     };
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [density]);
 
   return (
     <canvas
