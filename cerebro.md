@@ -36,11 +36,11 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
    - Na coluna direita (`lg:col-span-5`) da seção `#sobre`, deve ficar **exclusivamente o card retrato (`aspect-[4/5]`) com a foto do Mateus** carregada do Supabase (`content?.profile_image`).
    - **Proibido** colocar painéis interativos, textos ou caixas flutuantes em cima da foto.
 
-2. **Cabeçalho Fixo e Hero Minimalista de Alto Contraste:**
-   - No topo à esquerda, o nome `"Mateus Procópio"` permanece fixo durante o scroll e possui animação 3D ao passar o mouse (`rotateX(360deg)` em `300ms`).
-   - No topo ao centro (Desktop), os links das seções (`Sobre`, `Formação`, `Projetos`, `Contato`) desaparecem suavemente ao rolar para baixo (`scrolled`).
-   - No topo à direita, o botão pílula `"Meu WhatsApp"` permanece fixo durante o scroll com indicador aqua (`#12cdb7`).
-   - No centro do Hero: tag `"Olá, eu sou Mateus Procópio"` (sem emoji), H1 em duas linhas (`desenvolvedor full-stack` preenchido em branco platina + `& sistemas web` vazado com stroke), que se digitam como num terminal com cursor piscando, subtítulo curto, botão CTA sólido `"Veja meus trabalhos"`, monograma **MP** vetorial animado à direita no desktop (`src/components/HeroMonogram.tsx`, pedido do Mateus em dez/2026 no lugar da antiga foto P&B; no desktop o texto do Hero fica alinhado à esquerda) e rodapé discreto `"Tecnologia que Conecta • Goioerê, PR"`.
+2. **Layout de painel de controle (pedido do Mateus em dez/2026: "Refaz o layout inteiro"; peças em `src/components/dashboard.tsx`):**
+   - **Barra de status fixa no topo (`StatusBar`):** à esquerda o selo `MP` e o nome `"Mateus Procópio"` com a animação 3D no hover (`rotateX(360deg)` em `300ms`); ao centro (só `lg+`) as abas das seções em formato de caminho (`/sobre`, `/trajetoria`...) com a aba da seção atual destacada; à direita o relógio de Goioerê e o botão pílula `"Meu WhatsApp"`.
+   - **Dock no celular (`MobileDock`):** barra fixa embaixo, abaixo de `lg`, com ícone e nome de Início e das seções principais, destacando a seção atual. Por isso o conteúdo e o rodapé têm `pb-28` no celular e o botão "voltar ao topo" só aparece no computador.
+   - **Início em tela cheia como painel (`HeroDashboard` em `App.tsx`):** janela de terminal com `~$ whoami`, `"Olá, eu sou Mateus Procópio"` (sem emoji), H1 em duas linhas (`desenvolvedor full-stack` preenchido em branco platina + `& sistemas web` vazado com stroke) que se digitam como num terminal, subtítulo curto e os botões `"Veja meus trabalhos"` e `./contato`; módulo de topologia com o monograma **MP** (`src/components/HeroMonogram.tsx`, só `lg+`); e quatro módulos de status (disponível, Goioerê PR, stack trocando sozinha, ping/uptime ao vivo).
+   - **Seções em janelas de terminal (`Window`):** cada seção tem barra de título `mateus@portfolio:~/arquivo` e um status à direita, título com `>` e abre de cima para baixo ao entrar na tela. Em Projetos a janela é `flush` (só a barra emoldurada) para os cards empilhados continuarem grudando.
    - **Sem botão de Currículo:** o botão e o PDF do currículo foram removidos do site a pedido do Mateus (dez/2026). Não recolocar sem ele pedir.
 
 3. **Identidade Visual Editorial (Sem Vícios de IA — `frontend-design` + `Logo.png`):**
