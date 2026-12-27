@@ -1,10 +1,11 @@
-import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
-import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, useReducedMotion } from "motion/react";
+import React, { useState, useEffect, lazy, Suspense } from "react";
+import { motion, AnimatePresence, MotionConfig, useReducedMotion } from "motion/react";
 import { ProjectCarousel } from "./components/ProjectCarousel";
 import { NetworkBackground } from "./components/NetworkBackground";
 import { ClientsPath } from "./components/ClientsPath";
 import { HeroMonogram } from "./components/HeroMonogram";
 import { TerminalHeading, HudCorners, CursorTrail, NetworkStatus, ActiveCardsOnScroll } from "./components/futuristic";
+import { HorizontalHandoff, handoffScrollTargets } from "./components/handoff";
 import { StatusBar, MobileDock, Window, StatModule, StackTicker, NetworkModuleValue, useActiveSection } from "./components/dashboard";
 import {
   Reveal,
@@ -162,6 +163,13 @@ export default function App() {
 
   const handleNavClick = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
+    // Seções dentro da passagem lateral (Sobre/Trajetória) têm posição própria na rolagem
+    const handoffTarget = handoffScrollTargets[id];
+    if (handoffTarget) {
+      window.scrollTo({ top: handoffTarget(), behavior: "smooth" });
+      window.history.pushState(null, "", window.location.pathname);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
@@ -229,7 +237,11 @@ export default function App() {
           <Marquee items={TECH_STACK} />
         </div>
 
-        {/* Sobre */}
+        {/* Sobre e Trajetória: a passagem entre as duas vai para a direita */}
+        <HorizontalHandoff
+          firstId="sobre"
+          secondId={experienceItems.length > 0 ? "experiencia" : undefined}
+          first={
         <Window
           id="sobre"
           path="~/sobre.md"
@@ -295,10 +307,9 @@ export default function App() {
             </div>
           </div>
         </Window>
-
-        {/* Trajetória */}
-        {experienceItems.length > 0 && (
-          <Window
+          }
+          second={experienceItems.length > 0 ? (
+            <Window
             id="experiencia"
             path="~/trajetoria.log"
             status="registro"
@@ -307,7 +318,8 @@ export default function App() {
           >
             <ExperienceTimeline items={experienceItems} />
           </Window>
-        )}
+          ) : null}
+        />
 
         {/* Formação */}
         <Window
@@ -746,17 +758,19 @@ function PortraitReveal({ src }: { src?: string }) {
 }
 
 function ExperienceTimeline({ items }: { items: ExperienceItem[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 55%"] });
-  const fill = useTransform(scrollYProgress, [0, 1], [0, 1]);
-
+  const reduce = useReducedMotion();
+  // A trajetória fica dentro da passagem lateral (tela presa e deslocada), então as
+  // animações usam "entrou na tela" em vez de medir a posição na página.
   return (
-    <div ref={ref} className="relative w-full pl-6 sm:pl-10">
-      {/* Trilho da linha do tempo + preenchimento que acompanha a rolagem */}
+    <div className="relative w-full pl-6 sm:pl-10">
+      {/* Trilho da linha do tempo + preenchimento que desce quando a trajetória aparece */}
       <span aria-hidden="true" className="absolute left-0 top-2 bottom-2 w-px bg-white/10" />
       <motion.span
         aria-hidden="true"
-        style={{ scaleY: fill }}
+        initial={{ scaleY: reduce ? 1 : 0 }}
+        whileInView={{ scaleY: 1 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 1.8, ease: EASE_OUT }}
         className="absolute left-0 top-2 bottom-2 w-px origin-top bg-gradient-to-b from-[#4ef0dc] via-[#12cdb7] to-[#087a70]"
       />
 
@@ -770,37 +784,33 @@ function ExperienceTimeline({ items }: { items: ExperienceItem[] }) {
 }
 
 /**
- * Um item da trajetória que aparece aos poucos, acompanhando a rolagem:
- * o nó acende, a empresa entra pela esquerda e o cargo/descrição logo em seguida.
- * Ao rolar de volta para cima, o item recua do mesmo jeito.
+ * Um item da trajetória que aparece quando entra na tela: o nó acende, a empresa entra
+ * pela esquerda e o cargo/descrição logo em seguida. Ao sair da tela, o item recua.
  */
 function TimelineItem({ item }: { item: ExperienceItem }) {
-  const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 95%", "start 55%"] });
-
-  const nodeScale = useTransform(scrollYProgress, [0, 0.35], [reduce ? 1 : 0.2, 1]);
-  const nodeOpacity = useTransform(scrollYProgress, [0, 0.35], [reduce ? 1 : 0, 1]);
-  const leftOpacity = useTransform(scrollYProgress, [0.1, 0.7], [reduce ? 1 : 0, 1]);
-  const leftX = useTransform(scrollYProgress, [0.1, 0.7], [reduce ? 0 : -48, 0]);
-  const rightOpacity = useTransform(scrollYProgress, [0.25, 1], [reduce ? 1 : 0, 1]);
-  const rightY = useTransform(scrollYProgress, [0.25, 1], [reduce ? 0 : 32, 0]);
+  const show = (delay: number, from: { x?: number; y?: number; scale?: number }) => ({
+    initial: reduce ? { opacity: 1 } : { opacity: 0, ...from },
+    whileInView: { opacity: 1, x: 0, y: 0, scale: 1 },
+    viewport: { amount: 0.35 },
+    transition: { duration: 0.7, delay: reduce ? 0 : delay, ease: EASE_OUT },
+  });
 
   const isCurrent = (item.period || "").toLowerCase().includes("atual") || (item.period || "").toLowerCase().includes("presente");
 
   return (
-    <div ref={ref} className="relative py-3 sm:py-4">
+    <div className="relative py-3 sm:py-4">
       {/* Nó da linha do tempo */}
       <motion.span
         aria-hidden="true"
-        style={{ scale: nodeScale, opacity: nodeOpacity }}
+        {...show(0, { scale: 0.2 })}
         className={`absolute -left-6 sm:-left-10 top-[2.6rem] sm:top-[3.15rem] -ml-1.5 h-3 w-3 rounded-full border-2 ${
           isCurrent ? "border-[#4ef0dc] bg-[#12cdb7] live-dot" : "border-zinc-500 bg-[#080b11]"
         }`}
       />
       <div className="relative rounded-xl border border-white/[0.07] bg-white/[0.02] p-5 sm:p-6 grid md:grid-cols-12 gap-4 md:gap-8 items-start transition-[border-color,background-color] duration-300 hover:border-[#12cdb7]/40 hover:bg-white/[0.035]">
         {/* Left Column: Company & Period */}
-        <motion.div style={{ opacity: leftOpacity, x: leftX }} className="md:col-span-4 flex flex-col gap-1.5">
+        <motion.div {...show(0.1, { x: -48 })} className="md:col-span-4 flex flex-col gap-1.5">
           <span className="font-sans text-base sm:text-lg font-bold text-[#f4f7f6]">
             {item.company}
           </span>
@@ -822,7 +832,7 @@ function TimelineItem({ item }: { item: ExperienceItem }) {
         </motion.div>
 
         {/* Right Column: Role, Description & Technologies */}
-        <motion.div style={{ opacity: rightOpacity, y: rightY }} className="md:col-span-8 flex flex-col gap-3 min-w-0">
+        <motion.div {...show(0.22, { y: 32 })} className="md:col-span-8 flex flex-col gap-3 min-w-0">
           <h3 className="font-display text-lg sm:text-xl font-bold text-[#4ef0dc]">
             {item.role}
           </h3>
