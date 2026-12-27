@@ -41,7 +41,7 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
    - No topo ao centro (Desktop), os links das seções (`Sobre`, `Formação`, `Projetos`, `Contato`) desaparecem suavemente ao rolar para baixo (`scrolled`).
    - No topo à direita, o botão pílula `"Meu WhatsApp"` permanece fixo durante o scroll com indicador aqua (`#12cdb7`).
    - No centro do Hero: tag `"Olá, eu sou Mateus Procópio"` (sem emoji), H1 em duas linhas (`desenvolvedor full-stack` preenchido em branco platina + `& sistemas web` vazado com stroke), que se digitam como num terminal com cursor piscando, subtítulo curto, botão CTA sólido `"Veja meus trabalhos"`, monograma **MP** vetorial animado à direita no desktop (`src/components/HeroMonogram.tsx`, pedido do Mateus em dez/2026 no lugar da antiga foto P&B; no desktop o texto do Hero fica alinhado à esquerda) e rodapé discreto `"Tecnologia que Conecta • Goioerê, PR"`.
-   - **Botão de Currículo (PDF):** O link para baixar `/curriculo-mateus-procopio.pdf` deve ficar **exclusivamente na seção de Contato (`#contato`)**.
+   - **Sem botão de Currículo:** o botão e o PDF do currículo foram removidos do site a pedido do Mateus (dez/2026). Não recolocar sem ele pedir.
 
 3. **Identidade Visual Editorial (Sem Vícios de IA — `frontend-design` + `Logo.png`):**
    - Paleta unificada em Grafite/Azul-Marinho Profundo (`#080b11`), superfícies arquitetônicas (`#0b0f18` / `#0c1018`), Branco Platina (`#f4f7f6`) e Aqua Neon (`#12cdb7` / `#4ef0dc`) com Azul Elétrico de apoio (`#3d8bff`), usados com precisão e sobriedade.
@@ -120,7 +120,6 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
 | `public/llms-full.txt` | Documentação técnica aprofundada para mecanismos de busca por IA (padrão Answer.ai / Perplexity / ChatGPT Search), detalhando estudos de caso, arquitetura e serviços. |
 | `public/profile.webp` | Versão WebP ultraleve (~53 KB) da foto oficial de perfil para carregamento instantâneo (LCP otimizado), com fallback para `profile.png`. |
 | `public/sitemap.xml` & `public/robots.txt` | Arquivos de indexação para o Google Search Console (`googlef2cbb93f9c0fee3e.html`) e robôs de IA (ChatGPT, Claude, Perplexity, Googlebot). |
-| `public/curriculo-mateus-procopio.pdf` | Currículo oficial em PDF disponível para download direto nos botões do site. |
 | `README.md` | Documentação pública do repositório no GitHub (não incluir instruções de como rodar localmente por preferência do Mateus). |
 
 ---
