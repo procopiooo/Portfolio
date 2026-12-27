@@ -4,7 +4,7 @@ import { ProjectCarousel } from "./components/ProjectCarousel";
 import { NetworkBackground } from "./components/NetworkBackground";
 import { ClientsPath } from "./components/ClientsPath";
 import { HeroMonogram } from "./components/HeroMonogram";
-import { TerminalHeading, HudCorners, GlitchOnView, CursorTrail, NetworkStatus } from "./components/futuristic";
+import { TerminalHeading, HudCorners, GlitchOnView, CursorTrail, NetworkStatus, ActiveCardsOnScroll } from "./components/futuristic";
 import {
   Reveal,
   SplitHeading,
@@ -209,14 +209,15 @@ export default function App() {
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 technical-grid" />
       {/* Malha de rede viva no fundo do site inteiro (para enquanto o Hero, que tem a sua, está na tela) */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
-        <NetworkBackground density={0.55} paused={heroVisible} className="opacity-40 md:opacity-30" />
+        <NetworkBackground density={0.6} paused={heroVisible} className="opacity-60 md:opacity-30" />
       </div>
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[70] film-grain hidden md:block" />
-      {/* Linhas de varredura sutis + faixa de luz descendo (só desktop) */}
+      {/* Linhas de varredura sutis + faixa de luz descendo */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[71] scanlines" />
-      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[71] scan-band hidden md:block" />
+      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[71] scan-band" />
       <CursorSpotlight />
       <CursorTrail />
+      <ActiveCardsOnScroll />
       <ScrollProgress />
 
       <div className="relative z-[2] w-full">

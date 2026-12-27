@@ -98,6 +98,8 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
    - Linhas de varredura sutis (`.scanlines`), faixa de luz descendo só no desktop (`.scan-band`), glitch rápido quando cada título de seção entra na tela (`GlitchOnView`).
    - Rastro de luz do cursor só com mouse (`CursorTrail`).
    - Rodapé com status de rede (`NetworkStatus`): online/offline, uptime da visita e ping real até o site a cada 5 s.
+   - **Desempenho:** cards `.glass-hover` não usam `backdrop-filter` (refazer o desfoque sobre a malha animada a cada quadro deixava o site lento); a malha desenha os enlaces em poucos strokes agrupados, roda a ~30 fps no celular e ~45 no desktop, com DPR até 1.5; o rastro do cursor não usa `shadowBlur`; a granulação não usa `mix-blend-mode`.
+   - **Celular (sem hover):** o card no meio da tela acende sozinho (`ActiveCardsOnScroll`), uma luz percorre a borda de cima de cada card, a malha de fundo é mais visível e rápida e a faixa de varredura também roda.
    - Tudo desliga ou fica estático com `prefers-reduced-motion`.
 
 ---

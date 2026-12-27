@@ -53,12 +53,10 @@ export function NetworkBackground({
     let running = false;
     const mouse = { x: -1000, y: -1000 };
 
-    const colors = [
-      'rgba(78, 240, 220, ',  // #4ef0dc
-      'rgba(18, 205, 183, ',  // #12cdb7
-      'rgba(244, 247, 246, ', // #f4f7f6
-      'rgba(61, 139, 255, ',  // #3d8bff (azul elétrico)
-    ];
+    // Cores dos nós (a opacidade vem do globalAlpha)
+    const colors = ['#4ef0dc', '#12cdb7', '#f4f7f6', '#3d8bff'];
+    const LINK_COLOR = '#12cdb7';
+    const PACKET_COLOR = '#4ef0dc';
 
     const init = () => {
       nodes = [];
@@ -67,7 +65,7 @@ export function NetworkBackground({
       // ~1 nó a cada 16k px², limitado para manter o custo O(n²) baixo
       const base = Math.max(28, Math.min(isMobile ? 46 : 70, Math.round((width * height) / 16000)));
       const count = Math.max(14, Math.round(base * density));
-      const speed = isMobile ? 0.5 : 0.32;
+      const speed = isMobile ? 0.7 : 0.32;
       for (let i = 0; i < count; i++) {
         nodes.push({
           x: Math.random() * width,
@@ -81,20 +79,32 @@ export function NetworkBackground({
       }
     };
 
-    const drawFrame = (advance: boolean) => {
+    // Enlaces agrupados em poucas faixas de opacidade: um único stroke por faixa
+    // em vez de um por linha (é o que mais pesava por quadro).
+    const BUCKETS = 5;
+    const linkPaths: Path2D[] = [];
+    const packetPath = { halo: new Path2D(), core: new Path2D() };
+
+    /** `step` = quantos quadros de 60 fps se passaram (o movimento não depende do fps real). */
+    const drawFrame = (advance: boolean, step = 1) => {
       ctx.clearRect(0, 0, width, height);
-      if (advance) tick += 0.035;
+      if (advance) tick += 0.035 * step;
 
       const isMobile = width < 768;
       const maxDist = isMobile ? 140 : 150;
+      const maxDist2 = maxDist * maxDist;
       const mouseRadius = 170;
-      ctx.lineWidth = isMobile ? 1.05 : 0.7;
+      const mouseRadius2 = mouseRadius * mouseRadius;
+      const mouseOn = mouse.x > -500;
+
+      for (let b = 0; b < BUCKETS; b++) linkPaths[b] = new Path2D();
+      const mouseLinks = new Path2D();
 
       for (let i = 0; i < nodes.length; i++) {
         const p = nodes[i];
         if (advance) {
-          p.x += p.vx;
-          p.y += p.vy;
+          p.x += p.vx * step;
+          p.y += p.vy * step;
           if (p.x < 0 || p.x > width) p.vx *= -1;
           if (p.y < 0 || p.y > height) p.vy *= -1;
         }
@@ -102,55 +112,65 @@ export function NetworkBackground({
         let radius = p.radius;
         let opacity = Math.min(1, Math.max(0.35, 0.78 + Math.sin(tick + p.phase) * 0.22));
 
-        const dxm = p.x - mouse.x;
-        const dym = p.y - mouse.y;
-        const dm = Math.sqrt(dxm * dxm + dym * dym);
-        const near = dm < mouseRadius ? 1 - dm / mouseRadius : 0;
-
-        if (near > 0) {
-          radius += near * 1.6;
-          opacity = Math.min(1, opacity + near * 0.3);
-          if (advance) {
-            p.x += dxm * 0.004;
-            p.y += dym * 0.004;
+        let near = 0;
+        if (mouseOn) {
+          const dxm = p.x - mouse.x;
+          const dym = p.y - mouse.y;
+          const dm2 = dxm * dxm + dym * dym;
+          if (dm2 < mouseRadius2) {
+            near = 1 - Math.sqrt(dm2) / mouseRadius;
+            radius += near * 1.6;
+            opacity = Math.min(1, opacity + near * 0.3);
+            if (advance) {
+              p.x += dxm * 0.004 * step;
+              p.y += dym * 0.004 * step;
+            }
+            mouseLinks.moveTo(p.x, p.y);
+            mouseLinks.lineTo(mouse.x, mouse.y);
           }
-          ctx.beginPath();
-          ctx.strokeStyle = `${p.color}${0.4 * near})`;
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.stroke();
         }
 
+        ctx.globalAlpha = opacity * 0.2;
+        ctx.fillStyle = p.color;
         ctx.beginPath();
         ctx.arc(p.x, p.y, radius * 2.4, 0, Math.PI * 2);
-        ctx.fillStyle = `${p.color}${opacity * 0.2})`;
         ctx.fill();
-
+        ctx.globalAlpha = opacity;
         ctx.beginPath();
         ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-        ctx.fillStyle = `${p.color}${opacity})`;
         ctx.fill();
 
         for (let j = i + 1; j < nodes.length; j++) {
           const q = nodes[j];
           const dx = p.x - q.x;
           const dy = p.y - q.y;
-          const d = Math.sqrt(dx * dx + dy * dy);
-          if (d < maxDist) {
-            const alpha = 0.42 * (1 - d / maxDist) + near * 0.22;
-            ctx.beginPath();
-            ctx.strokeStyle = `${p.color}${alpha})`;
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.stroke();
+          const d2 = dx * dx + dy * dy;
+          if (d2 < maxDist2) {
+            const strength = 1 - Math.sqrt(d2) / maxDist + near * 0.5;
+            const b = Math.min(BUCKETS - 1, Math.floor(strength * BUCKETS));
+            linkPaths[b].moveTo(p.x, p.y);
+            linkPaths[b].lineTo(q.x, q.y);
 
-            if (advance && packets.length < 9 && Math.random() < 0.0022) {
+            if (advance && packets.length < 9 && Math.random() < 0.0022 * step) {
               packets.push({ from: i, to: j, progress: 0, speed: 0.016 + Math.random() * 0.016 });
             }
           }
         }
       }
 
+      ctx.lineWidth = isMobile ? 1.05 : 0.7;
+      ctx.strokeStyle = LINK_COLOR;
+      for (let b = 0; b < BUCKETS; b++) {
+        ctx.globalAlpha = 0.08 + (b / (BUCKETS - 1)) * 0.38;
+        ctx.stroke(linkPaths[b]);
+      }
+      if (mouseOn) {
+        ctx.globalAlpha = 0.3;
+        ctx.stroke(mouseLinks);
+      }
+
+      packetPath.halo = new Path2D();
+      packetPath.core = new Path2D();
       for (let k = packets.length - 1; k >= 0; k--) {
         const pkt = packets[k];
         const a = nodes[pkt.from];
@@ -158,21 +178,24 @@ export function NetworkBackground({
         if (!a || !b) { packets.splice(k, 1); continue; }
         const dx = b.x - a.x;
         const dy = b.y - a.y;
-        if (Math.sqrt(dx * dx + dy * dy) > maxDist * 1.15) { packets.splice(k, 1); continue; }
-        pkt.progress += pkt.speed;
+        if (dx * dx + dy * dy > maxDist2 * 1.32) { packets.splice(k, 1); continue; }
+        pkt.progress += pkt.speed * step;
         if (pkt.progress >= 1) { packets.splice(k, 1); continue; }
         const px = a.x + dx * pkt.progress;
         const py = a.y + dy * pkt.progress;
-
-        ctx.beginPath();
-        ctx.arc(px, py, 7, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(18, 205, 183, 0.3)';
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(px, py, 2.8, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(78, 240, 220, 0.95)';
-        ctx.fill();
+        packetPath.halo.moveTo(px + 7, py);
+        packetPath.halo.arc(px, py, 7, 0, Math.PI * 2);
+        packetPath.core.moveTo(px + 2.8, py);
+        packetPath.core.arc(px, py, 2.8, 0, Math.PI * 2);
       }
+      if (packets.length) {
+        ctx.fillStyle = PACKET_COLOR;
+        ctx.globalAlpha = 0.3;
+        ctx.fill(packetPath.halo);
+        ctx.globalAlpha = 0.95;
+        ctx.fill(packetPath.core);
+      }
+      ctx.globalAlpha = 1;
     };
 
     const resize = () => {
@@ -182,7 +205,8 @@ export function NetworkBackground({
       if (Math.abs(rect.width - width) < 1 && Math.abs(rect.height - height) < 80 && nodes.length > 0) return;
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Até 1.5x: no celular a diferença de nitidez é mínima e o custo cai bastante
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       canvas.style.width = `${width}px`;
@@ -192,14 +216,22 @@ export function NetworkBackground({
       if (reduceMotion) drawFrame(false);
     };
 
-    const loop = () => {
-      drawFrame(true);
+    // Limita a ~30 fps no celular e ~45 no desktop: a malha é lenta, e isso libera o
+    // processador para a rolagem e as outras animações.
+    let last = 0;
+    const loop = (now: number) => {
       frame = requestAnimationFrame(loop);
+      const minGap = width < 768 ? 1000 / 30 : 1000 / 45;
+      if (last && now - last < minGap - 1) return;
+      const step = last ? Math.min(3, (now - last) / (1000 / 60)) : 1;
+      last = now;
+      drawFrame(true, step);
     };
 
     const start = () => {
       if (running || reduceMotion || pausedRef.current || !visible || document.hidden) return;
       running = true;
+      last = 0;
       frame = requestAnimationFrame(loop);
     };
     const stop = () => {

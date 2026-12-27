@@ -106,8 +106,7 @@
 /* Granulação fina de filme por cima de tudo (dá textura "de estúdio" ao preto) */
 .film-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.035;
-  mix-blend-mode: overlay;
+  opacity: 0.03;
 }
 
 /* Superfície de vidro (glassmorphism) */
@@ -229,11 +228,47 @@
     transition: border-color 300ms ease, box-shadow 300ms ease;
   }
 }
-/* No celular o desfoque dos cards fica mais leve, porque a malha atrás deles se mexe */
-@media (max-width: 767px) {
-  .glass.glass-hover {
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+/* Cards com glass-hover não usam desfoque de fundo: com a malha se mexendo atrás, o
+   navegador teria de refazer o desfoque de cada card a cada quadro (era o que deixava o
+   site lento). Um fundo escuro translúcido dá o mesmo efeito de vidro sem esse custo. */
+.glass.glass-hover {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: linear-gradient(180deg, rgba(16, 22, 32, 0.78) 0%, rgba(10, 14, 21, 0.72) 100%);
+  overflow: hidden;
+}
+
+/* Luz que percorre a borda de cima dos cards sozinha (dá movimento também no celular) */
+@keyframes border-sweep {
+  0% { transform: translate3d(-120%, 0, 0); }
+  60%, 100% { transform: translate3d(320%, 0, 0); }
+}
+.glass-hover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-light-rgb), 0.9), transparent);
+  animation: border-sweep 5.5s ease-in-out infinite;
+  animation-delay: var(--sweep-delay, 0s);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Sem mouse (celular/tablet): o card que está no meio da tela acende sozinho */
+@media (hover: none) {
+  .glass-hover[data-active="true"] {
+    border-color: rgba(var(--accent-rgb), 0.55);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 0 0 1px rgba(var(--accent-rgb), 0.2),
+      0 0 32px -8px rgba(var(--accent-rgb), 0.5);
+  }
+  .glass-hover[data-active="true"] > .hud-corners {
+    opacity: 1;
+    inset: 6px;
   }
 }
 .glass-hover:hover,
@@ -324,7 +359,8 @@
 @media (prefers-reduced-motion: reduce) {
   .scan-band,
   .terminal-caret,
-  .glitch-in {
+  .glitch-in,
+  .glass-hover::after {
     animation: none !important;
   }
   .scan-band {

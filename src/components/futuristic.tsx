@@ -145,10 +145,12 @@ export function CursorTrail() {
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
-        ctx.strokeStyle = `rgba(78, 240, 220, ${0.55 * life})`;
-        ctx.lineWidth = 1 + 3 * life;
-        ctx.shadowColor = 'rgba(61, 139, 255, 0.8)';
-        ctx.shadowBlur = 12 * life;
+        // Duas passadas (halo largo e núcleo fino) no lugar de shadowBlur, que é caro
+        ctx.strokeStyle = `rgba(61, 139, 255, ${0.18 * life})`;
+        ctx.lineWidth = 6 * life + 2;
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(78, 240, 220, ${0.6 * life})`;
+        ctx.lineWidth = 1 + 2 * life;
         ctx.stroke();
       }
       if (points.length > 1) {
@@ -272,4 +274,58 @@ export function NetworkStatus({ className = '' }: { className?: string }) {
       </span>
     </div>
   );
+}
+
+/* --------------------------------------------------------------------------
+   Cards que acendem sozinhos no celular
+   -------------------------------------------------------------------------- */
+
+/**
+ * Sem mouse não existe hover, então marca com data-active="true" o card de vidro que
+ * está na faixa do meio da tela (o CSS acende a borda e os cantos de mira) e espalha o
+ * início da luz que percorre a borda de cada card, para não andarem todas juntas.
+ * Acompanha cards que aparecem depois (dados carregados do Supabase).
+ */
+export function ActiveCardsOnScroll() {
+  useEffect(() => {
+    const seen = new WeakSet<Element>();
+    let index = 0;
+    const touch = window.matchMedia('(hover: none)').matches;
+
+    const io = touch
+      ? new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) (e.target as HTMLElement).dataset.active = e.isIntersecting ? 'true' : 'false';
+          },
+          { rootMargin: '-30% 0px -30% 0px' },
+        )
+      : null;
+
+    const scan = () => {
+      document.querySelectorAll<HTMLElement>('.glass-hover').forEach((el) => {
+        if (seen.has(el)) return;
+        seen.add(el);
+        el.style.setProperty('--sweep-delay', `${((index++ * 1.3) % 5.5).toFixed(2)}s`);
+        io?.observe(el);
+      });
+    };
+
+    scan();
+    let pending = 0;
+    const mo = new MutationObserver(() => {
+      if (pending) return;
+      pending = window.requestAnimationFrame(() => {
+        pending = 0;
+        scan();
+      });
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      mo.disconnect();
+      io?.disconnect();
+      if (pending) cancelAnimationFrame(pending);
+    };
+  }, []);
+  return null;
 }
