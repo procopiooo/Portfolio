@@ -32,7 +32,6 @@ import {
   ArrowUpRight,
   Copy,
   Check,
-  Download
 } from "lucide-react";
 
 const Section = ({ children, id, className = "" }: { children: ReactNode, id?: string, className?: string }) => (
@@ -443,18 +442,6 @@ export default function App() {
                       <span className="live-dot h-2 w-2 rounded-full bg-[#156d62]" aria-hidden="true" />
                       <span>Chamar no WhatsApp</span>
                       <ArrowUpRight size={16} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
-                  </Magnetic>
-
-                  <Magnetic strength={0.2}>
-                    <a
-                      href="/curriculo-mateus-procopio.pdf"
-                      download="Curriculo-Mateus-Procopio.pdf"
-                      aria-label="Baixar Currículo em formato PDF"
-                      className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border border-white/15 bg-white/[0.03] px-6 sm:px-7 py-3.5 sm:py-4 text-xs sm:text-sm font-medium text-[#f4f7f6] transition-colors hover:border-[#2ca596]/60 hover:bg-[#2ca596]/[0.08]"
-                    >
-                      <Download size={15} aria-hidden="true" className="text-[#52c4b6] transition-transform duration-200 group-hover:translate-y-0.5" />
-                      <span>Currículo (PDF)</span>
                     </a>
                   </Magnetic>
                 </div>
