@@ -202,7 +202,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-[#156d62] via-[#2ca596] to-[#52c4b6]"
+      className="fixed top-0 left-0 right-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-[#087a70] via-[#12cdb7] to-[#4ef0dc]"
       style={{ scaleX }}
     />
   );
@@ -235,7 +235,7 @@ export function CursorSpotlight() {
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[1] h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(44,165,150,0.09)_0%,rgba(44,165,150,0.035)_35%,transparent_70%)]"
+      className="pointer-events-none fixed left-0 top-0 z-[1] h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(18, 205, 183,0.09)_0%,rgba(18, 205, 183,0.035)_35%,transparent_70%)]"
       style={{ x: tx, y: ty }}
     />
   );
@@ -251,7 +251,7 @@ export function Marquee({ items }: { items: string[] }) {
           <span className="font-display text-lg sm:text-2xl md:text-3xl font-semibold tracking-tight text-zinc-500 transition-colors duration-300 hover:text-[#f4f7f6]">
             {item}
           </span>
-          <span className="h-1.5 w-1.5 rounded-full bg-[#2ca596]/70" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#12cdb7]/70" />
         </li>
       ))}
     </ul>

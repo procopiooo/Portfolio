@@ -39,12 +39,12 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
 2. **Cabeçalho Fixo e Hero Minimalista de Alto Contraste:**
    - No topo à esquerda, o nome `"Mateus Procópio"` permanece fixo durante o scroll e possui animação 3D ao passar o mouse (`rotateX(360deg)` em `300ms`).
    - No topo ao centro (Desktop), os links das seções (`Sobre`, `Formação`, `Projetos`, `Contato`) desaparecem suavemente ao rolar para baixo (`scrolled`).
-   - No topo à direita, o botão pílula `"Meu WhatsApp"` permanece fixo durante o scroll com indicador verde-petróleo (`#2ca596`).
-   - No centro do Hero: tag `"Olá, eu sou Mateus Procópio"` (sem emoji), H1 em duas linhas (`desenvolvedor full-stack` preenchido em branco platina + `& sistemas web` vazado com stroke), subtítulo curto, botão CTA sólido `"Veja meus trabalhos"`, monograma **MP** vetorial animado à direita no desktop (`src/components/HeroMonogram.tsx`, pedido do Mateus em dez/2026 no lugar da antiga foto P&B; no desktop o texto do Hero fica alinhado à esquerda) e rodapé discreto `"Tecnologia que Conecta • Goioerê, PR"`.
+   - No topo à direita, o botão pílula `"Meu WhatsApp"` permanece fixo durante o scroll com indicador aqua (`#12cdb7`).
+   - No centro do Hero: tag `"Olá, eu sou Mateus Procópio"` (sem emoji), H1 em duas linhas (`desenvolvedor full-stack` preenchido em branco platina + `& sistemas web` vazado com stroke), que se digitam como num terminal com cursor piscando, subtítulo curto, botão CTA sólido `"Veja meus trabalhos"`, monograma **MP** vetorial animado à direita no desktop (`src/components/HeroMonogram.tsx`, pedido do Mateus em dez/2026 no lugar da antiga foto P&B; no desktop o texto do Hero fica alinhado à esquerda) e rodapé discreto `"Tecnologia que Conecta • Goioerê, PR"`.
    - **Botão de Currículo (PDF):** O link para baixar `/curriculo-mateus-procopio.pdf` deve ficar **exclusivamente na seção de Contato (`#contato`)**.
 
 3. **Identidade Visual Editorial (Sem Vícios de IA — `frontend-design` + `Logo.png`):**
-   - Paleta unificada em Grafite/Azul-Marinho Profundo (`#080b11`), superfícies arquitetônicas (`#0b0f18` / `#0c1018`), Branco Platina (`#f4f7f6`) e Verde-Petróleo da marca (`#2ca596` / `#52c4b6`) usado com precisão e sobriedade.
+   - Paleta unificada em Grafite/Azul-Marinho Profundo (`#080b11`), superfícies arquitetônicas (`#0b0f18` / `#0c1018`), Branco Platina (`#f4f7f6`) e Aqua Neon (`#12cdb7` / `#4ef0dc`) com Azul Elétrico de apoio (`#3d8bff`), usados com precisão e sobriedade.
    - **Zero clichês de template IA:** sem subtítulos ALL-CAPS com tracinho repetidos acima de cada seção, sem palavras isoladas coloridas no meio de parágrafos, sem caixinhas de ícone SaaS (`icon-in-a-box`), sem numeração falsa (`01–04`) na seção de Formação e sem botões falsos de janela macOS (`#ff5f56`, `#ffbd2e`, `#27c93f`) nos projetos.
    - **No Rodapé (`footer`):** Exibir a logo sem o fundo preto (`/Logo-sem-fundo.png`) em destaque (`h-16 sm:h-20 md:h-24`).
 
@@ -91,6 +91,17 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
    - No site, os clientes formam um caminho em "S" que desce pela página (`src/components/ClientsPath.tsx`), alternando esquerda e direita na ordem de cadastro: cada cliente novo vira o próximo ponto no fim do caminho. A linha se desenha para baixo com a rolagem, com um ponto de luz na ponta, e cada empresa aparece quando a linha chega nela. O nome fica ao lado do logo, virado para dentro do S (à direita no ponto da esquerda, à esquerda no ponto da direita).
    - No `/admin`, a aba **Clientes** (`src/components/ClientsAdmin.tsx`) cadastra, edita e remove nome e logo.
 
+11. **Visual "painel de rede" (pedido do Mateus em dez/2026, `src/components/futuristic.tsx`):**
+   - Malha de rede viva no fundo do site inteiro (`NetworkBackground` fixo, mais leve, que para enquanto o Hero está na tela) e reage ao mouse e ao toque.
+   - Cards de vidro (`.glass` + `.glass-hover`) com borda que acende em aqua no hover, em Sobre, Trajetória, Formação, Projetos, Clientes e Contato, com cantos de mira (`HudCorners`).
+   - H1 do Hero digitado como terminal (`TerminalHeading`), tag com prompt `~$`, números em fonte mono.
+   - Linhas de varredura sutis (`.scanlines`), faixa de luz descendo só no desktop (`.scan-band`), glitch rápido quando cada título de seção entra na tela (`GlitchOnView`).
+   - Rastro de luz do cursor só com mouse (`CursorTrail`).
+   - Rodapé com status de rede (`NetworkStatus`): online/offline, uptime da visita e ping real até o site a cada 5 s.
+   - **Desempenho:** cards `.glass-hover` não usam `backdrop-filter` (refazer o desfoque sobre a malha animada a cada quadro deixava o site lento); a malha desenha os enlaces em poucos strokes agrupados, roda a ~30 fps no celular e ~45 no desktop, com DPR até 1.5; o rastro do cursor não usa `shadowBlur`; a granulação não usa `mix-blend-mode`.
+   - **Celular (sem hover):** o card no meio da tela acende sozinho (`ActiveCardsOnScroll`), uma luz percorre a borda de cima de cada card, a malha de fundo é mais visível e rápida e a faixa de varredura também roda.
+   - Tudo desliga ou fica estático com `prefers-reduced-motion`.
+
 ---
 
 ## 3. Arquitetura de Arquivos
@@ -117,8 +128,9 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
 ## 4. Paleta de Cores e Tipografia (Extraída de `public/Logo.png`)
 
 - **Fundo Principal (Carbono Matte):** `#0b0d0d` com textura `.technical-grid` sutil em Verde-Petróleo e Prata.
-- **Superfícies e Cards:** `#111515` / `#0e1111` com bordas `border-white/10` e `border-[#2ca596]/30`.
-- **Destaques Primários (Teal / Verde-Petróleo da letra `P` e `PROCÓPIO`):** `#52c4b6` (Teal Claro), `#2ca596` (Teal Principal) e `#156d62` (Teal Profundo).
+- **Superfícies e Cards:** `#111515` / `#0e1111` com bordas `border-white/10` e `border-[#12cdb7]/30`.
+- **Destaques Primários (Aqua Neon, evolução do verde-petróleo da letra `P` e `PROCÓPIO`):** `#4ef0dc` (Aqua Claro), `#12cdb7` (Aqua Principal) e `#087a70` (Aqua Profundo). Paleta trocada a pedido do Mateus em dez/2026 (antes `#52c4b6` / `#2ca596` / `#156d62`).
+- **Destaque de apoio (Azul Elétrico):** `#3d8bff`, só em brilhos, glitch, rastro do cursor, fim do degradê do monograma e em parte dos nós da malha.
 - **Destaques Secundários (Prata Metálico / Branco Platina da letra `M` e `MATEUS`):** `#f4f7f6` (Branco Platina) e `#c9d1d0` (Prata Escovado).
 - **Fontes:**
   - `--font-display`: `"Chakra Petch"` (Títulos principais e cabeçalhos)
