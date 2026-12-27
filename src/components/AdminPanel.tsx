@@ -587,7 +587,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#080b11] text-[#f4f7f6] flex flex-col font-sans selection:bg-[#2ca596] selection:text-[#080b11] pb-16">
+    <div className="min-h-screen w-full bg-[#080b11] text-[#f4f7f6] flex flex-col font-sans selection:bg-[#12cdb7] selection:text-[#080b11] pb-16">
       {/* Top Header Bar for Dedicated Admin Page */}
       <header className="sticky top-0 z-50 w-full bg-[#080b11]/90 backdrop-blur-md border-b border-white/10 px-4 sm:px-8 py-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
@@ -603,7 +603,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
             </button>
             <div className="hidden sm:flex items-center gap-2 pl-2 border-l border-white/10">
               <span className="font-display font-bold text-sm tracking-tight text-[#f4f7f6]">Mateus Procópio</span>
-              <span className="text-[10px] font-mono uppercase bg-[#2ca596]/15 text-[#52c4b6] border border-[#2ca596]/30 px-2 py-0.5 rounded-full">Painel</span>
+              <span className="text-[10px] font-mono uppercase bg-[#12cdb7]/15 text-[#4ef0dc] border border-[#12cdb7]/30 px-2 py-0.5 rounded-full">Painel</span>
             </div>
           </div>
 
@@ -643,15 +643,15 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
         )}
         
         {successMsg && (
-          <div className="mb-6 p-4 bg-[#2ca596]/15 border border-[#2ca596]/40 rounded-2xl flex items-center gap-3 text-[#52c4b6] text-sm">
-            <Check size={20} className="shrink-0 text-[#52c4b6]" />
+          <div className="mb-6 p-4 bg-[#12cdb7]/15 border border-[#12cdb7]/40 rounded-2xl flex items-center gap-3 text-[#4ef0dc] text-sm">
+            <Check size={20} className="shrink-0 text-[#4ef0dc]" />
             <p className="font-medium">{successMsg}</p>
           </div>
         )}
 
         {loading ? (
           <div className="text-center py-24">
-            <div className="w-10 h-10 border-3 border-[#2ca596] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+            <div className="w-10 h-10 border-3 border-[#12cdb7] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
             <p className="text-zinc-400 text-sm">Carregando painel...</p>
           </div>
         ) : !user ? (
@@ -661,7 +661,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
             </div>
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#f4f7f6] mb-2">Acesso ao Painel</h1>
             <p className="text-zinc-400 text-xs sm:text-sm mb-8 leading-relaxed">
-              Autenticação de administrador para <span className="text-[#52c4b6] font-medium">{ALLOWED_EMAIL}</span>.
+              Autenticação de administrador para <span className="text-[#4ef0dc] font-medium">{ALLOWED_EMAIL}</span>.
             </p>
 
             <form onSubmit={handleLogin} className="flex flex-col gap-4 text-left">
@@ -671,14 +671,14 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                   type="password"
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
-                  className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3.5 text-white focus:outline-none transition-colors"
+                  className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3.5 text-white focus:outline-none transition-colors"
                   placeholder="Digite sua senha de administrador"
                   required
                 />
               </div>
               <button
                 type="submit"
-                className="w-full mt-2 py-3.5 px-6 bg-[#f4f7f6] hover:bg-[#52c4b6] text-[#080b11] font-semibold text-sm rounded-xl transition-all shadow-lg cursor-pointer active:scale-[0.98]"
+                className="w-full mt-2 py-3.5 px-6 bg-[#f4f7f6] hover:bg-[#4ef0dc] text-[#080b11] font-semibold text-sm rounded-xl transition-all shadow-lg cursor-pointer active:scale-[0.98]"
               >
                 Acessar Painel
               </button>
@@ -700,12 +700,12 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                   <h2 className="font-display font-bold text-lg text-[#f4f7f6]">
                     {user.user_metadata?.full_name || 'Mateus Procópio'}
                   </h2>
-                  <p className="font-mono text-xs text-[#52c4b6]">{user.email}</p>
+                  <p className="font-mono text-xs text-[#4ef0dc]">{user.email}</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 self-start sm:self-auto">
-                <span className="h-2 w-2 rounded-full bg-[#2ca596] animate-pulse" />
+                <span className="h-2 w-2 rounded-full bg-[#12cdb7] animate-pulse" />
                 <span className="font-mono text-xs text-zinc-400">Supabase Conectado</span>
               </div>
             </div>
@@ -717,7 +717,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                 onClick={() => setActiveTab('projetos')}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === 'projetos'
-                    ? 'bg-[#2ca596] text-[#080b11] shadow-md'
+                    ? 'bg-[#12cdb7] text-[#080b11] shadow-md'
                     : 'text-zinc-400 hover:text-white hover:bg-white/[0.05]'
                 }`}
               >
@@ -729,7 +729,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                 onClick={() => setActiveTab('clientes')}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === 'clientes'
-                    ? 'bg-[#2ca596] text-[#080b11] shadow-md'
+                    ? 'bg-[#12cdb7] text-[#080b11] shadow-md'
                     : 'text-zinc-400 hover:text-white hover:bg-white/[0.05]'
                 }`}
               >
@@ -741,7 +741,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                 onClick={() => setActiveTab('geral')}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === 'geral'
-                    ? 'bg-[#2ca596] text-[#080b11] shadow-md'
+                    ? 'bg-[#12cdb7] text-[#080b11] shadow-md'
                     : 'text-zinc-400 hover:text-white hover:bg-white/[0.05]'
                 }`}
               >
@@ -753,7 +753,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                 onClick={() => setActiveTab('experiencias')}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === 'experiencias'
-                    ? 'bg-[#2ca596] text-[#080b11] shadow-md'
+                    ? 'bg-[#12cdb7] text-[#080b11] shadow-md'
                     : 'text-zinc-400 hover:text-white hover:bg-white/[0.05]'
                 }`}
               >
@@ -765,7 +765,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                 onClick={() => setActiveTab('formacao')}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === 'formacao'
-                    ? 'bg-[#2ca596] text-[#080b11] shadow-md'
+                    ? 'bg-[#12cdb7] text-[#080b11] shadow-md'
                     : 'text-zinc-400 hover:text-white hover:bg-white/[0.05]'
                 }`}
               >
@@ -777,7 +777,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                 onClick={() => setActiveTab('contatos')}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === 'contatos'
-                    ? 'bg-[#2ca596] text-[#080b11] shadow-md'
+                    ? 'bg-[#12cdb7] text-[#080b11] shadow-md'
                     : 'text-zinc-400 hover:text-white hover:bg-white/[0.05]'
                 }`}
               >
@@ -792,7 +792,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                 <form onSubmit={handleSaveExpItem} className="bg-[#0c1018] p-6 sm:p-8 rounded-3xl border border-white/10 shadow-xl">
                   <div className="flex items-center justify-between gap-4 mb-6">
                     <h3 className="font-display text-lg sm:text-xl font-bold text-[#f4f7f6] flex items-center gap-2.5">
-                      <Building2 size={20} className="text-[#52c4b6]" />
+                      <Building2 size={20} className="text-[#4ef0dc]" />
                       <span>{isEditingExp ? 'Editar Experiência' : 'Cadastrar Onde Trabalhei'}</span>
                     </h3>
                     {isEditingExp && (
@@ -809,42 +809,42 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                   <div className="grid md:grid-cols-2 gap-5 mb-6">
                     <div>
                       <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">
-                        Cargo / Função <span className="text-[#52c4b6]">*</span>
+                        Cargo / Função <span className="text-[#4ef0dc]">*</span>
                       </label>
                       <input
                         type="text"
                         required
                         value={expRole}
                         onChange={(e) => setExpRole(e.target.value)}
-                        className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors"
+                        className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors"
                         placeholder="Ex: Desenvolvedor Full-Stack"
                       />
                     </div>
 
                     <div>
                       <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">
-                        Empresa / Organização <span className="text-[#52c4b6]">*</span>
+                        Empresa / Organização <span className="text-[#4ef0dc]">*</span>
                       </label>
                       <input
                         type="text"
                         required
                         value={expCompany}
                         onChange={(e) => setExpCompany(e.target.value)}
-                        className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors"
+                        className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors"
                         placeholder="Ex: Uniquebase Software House"
                       />
                     </div>
 
                     <div>
                       <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">
-                        Período / Tempo <span className="text-[#52c4b6]">*</span>
+                        Período / Tempo <span className="text-[#4ef0dc]">*</span>
                       </label>
                       <input
                         type="text"
                         required
                         value={expPeriod}
                         onChange={(e) => setExpPeriod(e.target.value)}
-                        className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors"
+                        className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors"
                         placeholder="Ex: 2024 — Presente ou Mar 2023 — Dez 2023"
                       />
                     </div>
@@ -857,7 +857,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                         type="text"
                         value={expLocation}
                         onChange={(e) => setExpLocation(e.target.value)}
-                        className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors"
+                        className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors"
                         placeholder="Ex: Remoto, Goioerê - PR, Presencial"
                       />
                     </div>
@@ -871,7 +871,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                         value={expDescription}
                         onChange={(e) => setExpDescription(e.target.value)}
                         rows={3}
-                        className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors leading-relaxed"
+                        className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors leading-relaxed"
                         placeholder="Descreva as responsabilidades, projetos entregues e contribuições práticas..."
                       />
                     </div>
@@ -884,7 +884,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                         type="text"
                         value={expTechs}
                         onChange={(e) => setExpTechs(e.target.value)}
-                        className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors"
+                        className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors"
                         placeholder="Ex: React, TypeScript, Node.js, Tailwind CSS, Supabase"
                       />
                     </div>
@@ -893,7 +893,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                   <div className="flex flex-col sm:flex-row gap-3">
                     <button
                       type="submit"
-                      className="flex-1 bg-[#2ca596] hover:bg-[#52c4b6] text-[#080b11] font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98]"
+                      className="flex-1 bg-[#12cdb7] hover:bg-[#4ef0dc] text-[#080b11] font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98]"
                     >
                       {isEditingExp ? <Check size={18} /> : <Plus size={18} />}
                       <span>{isEditingExp ? 'Salvar Edição na Lista' : 'Adicionar à Lista de Experiências'}</span>
@@ -949,7 +949,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                         type="button"
                         onClick={() => saveContent(content)}
                         disabled={savingContent}
-                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#f4f7f6] hover:bg-[#52c4b6] text-[#080b11] font-bold text-xs sm:text-sm rounded-xl transition-colors cursor-pointer shadow-md disabled:opacity-50"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#f4f7f6] hover:bg-[#4ef0dc] text-[#080b11] font-bold text-xs sm:text-sm rounded-xl transition-colors cursor-pointer shadow-md disabled:opacity-50"
                       >
                         {savingContent ? <div className="w-4 h-4 border-2 border-[#080b11] border-t-transparent rounded-full animate-spin" /> : <Check size={16} />}
                         <span>{savingContent ? 'Salvando...' : 'Salvar no Supabase'}</span>
@@ -971,14 +971,14 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                           <div className="flex-1 min-w-0">
                             <div className="flex flex-wrap items-center gap-2 mb-1.5">
                               <span className="font-sans font-bold text-base text-[#f4f7f6]">{item.company}</span>
-                              <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-[#2ca596]/10 text-[#52c4b6] border border-[#2ca596]/30">
+                              <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-[#12cdb7]/10 text-[#4ef0dc] border border-[#12cdb7]/30">
                                 {item.period}
                               </span>
                               {item.location && (
                                 <span className="text-xs font-mono text-zinc-500">&bull; {item.location}</span>
                               )}
                             </div>
-                            <h4 className="font-display font-semibold text-sm sm:text-base text-[#52c4b6] mb-2">{item.role}</h4>
+                            <h4 className="font-display font-semibold text-sm sm:text-base text-[#4ef0dc] mb-2">{item.role}</h4>
                             <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed line-clamp-3 mb-3">{item.description}</p>
                             {item.technologies && item.technologies.length > 0 && (
                               <div className="flex flex-wrap gap-1.5">
@@ -1013,7 +1013,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                             <button
                               type="button"
                               onClick={() => handleStartEditExp(item)}
-                              className="p-2 rounded-lg bg-[#2ca596]/10 text-[#52c4b6] hover:bg-[#2ca596]/20 transition-colors"
+                              className="p-2 rounded-lg bg-[#12cdb7]/10 text-[#4ef0dc] hover:bg-[#12cdb7]/20 transition-colors"
                               title="Editar experiência"
                             >
                               <Edit2 size={16} />
@@ -1040,36 +1040,36 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
               <div className="flex flex-col gap-8">
                 <form onSubmit={handleSubmitProject} className="bg-[#0c1018] p-6 sm:p-8 rounded-3xl border border-white/10 shadow-xl">
                   <h3 className="font-display text-lg sm:text-xl font-bold mb-6 text-white flex items-center gap-2">
-                    {isEditingProject ? <Edit2 size={20} className="text-[#52c4b6]" /> : <Plus size={20} className="text-[#52c4b6]" />}
+                    {isEditingProject ? <Edit2 size={20} className="text-[#4ef0dc]" /> : <Plus size={20} className="text-[#4ef0dc]" />}
                     <span>{isEditingProject ? 'Editar Projeto' : 'Adicionar Novo Projeto'}</span>
                   </h3>
                   
                   <div className="grid md:grid-cols-2 gap-5 mb-6">
                     <div>
                       <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Título do Projeto</label>
-                      <input type="text" required value={projectTitle} onChange={(e) => setProjectTitle(e.target.value)} className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" placeholder="Ex: Sistema de Gestão" />
+                      <input type="text" required value={projectTitle} onChange={(e) => setProjectTitle(e.target.value)} className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" placeholder="Ex: Sistema de Gestão" />
                     </div>
                     <div>
                       <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Categoria</label>
-                      <input type="text" required value={projectCategory} onChange={(e) => setProjectCategory(e.target.value)} className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" placeholder="Ex: Sistema Web" />
+                      <input type="text" required value={projectCategory} onChange={(e) => setProjectCategory(e.target.value)} className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" placeholder="Ex: Sistema Web" />
                     </div>
                     <div className="md:col-span-2">
                       <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Descrição Completa</label>
-                      <textarea required value={projectDescription} onChange={(e) => setProjectDescription(e.target.value)} rows={4} className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors leading-relaxed" placeholder="Descreva os desafios e a solução técnica..." />
+                      <textarea required value={projectDescription} onChange={(e) => setProjectDescription(e.target.value)} rows={4} className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors leading-relaxed" placeholder="Descreva os desafios e a solução técnica..." />
                     </div>
                     
                     {/* Imagens com Upload */}
                     <div className="md:col-span-2">
                       <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Galeria de Imagens</label>
                       <div className="flex flex-col md:flex-row gap-3">
-                        <input type="url" value={imageUrlInput} onChange={(e) => setImageUrlInput(e.target.value)} className="flex-1 bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" placeholder="Cole URL de imagem externa..." />
+                        <input type="url" value={imageUrlInput} onChange={(e) => setImageUrlInput(e.target.value)} className="flex-1 bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" placeholder="Cole URL de imagem externa..." />
                         <button type="button" onClick={handleAddUrl} className="px-5 py-3 bg-white/[0.06] hover:bg-white/[0.1] text-white border border-white/10 rounded-xl transition-colors font-semibold text-xs sm:text-sm">
                           Adicionar URL
                         </button>
                         <div className="relative">
                           <input type="file" multiple accept="image/*" onChange={handleImageUpload} ref={fileInputRef} className="hidden" id="file-upload" />
                           <label htmlFor="file-upload" className="cursor-pointer px-5 py-3 bg-[#121824] hover:bg-[#182030] border border-white/15 text-white rounded-xl transition-colors flex items-center justify-center gap-2 font-semibold text-xs sm:text-sm whitespace-nowrap">
-                            {uploadingImage ? <div className="w-4 h-4 border-2 border-[#2ca596] border-t-transparent rounded-full animate-spin" /> : <Upload size={16} />}
+                            {uploadingImage ? <div className="w-4 h-4 border-2 border-[#12cdb7] border-t-transparent rounded-full animate-spin" /> : <Upload size={16} />}
                             {uploadingImage ? 'Enviando...' : 'Upload de Fotos'}
                           </label>
                         </div>
@@ -1081,7 +1081,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                             <div key={idx} className="w-32 h-20 rounded-xl overflow-hidden border border-white/15 relative group">
                               <img src={imgUrl} alt={`Preview ${idx}`} className="w-full h-full object-cover" />
                               {idx === 0 && (
-                                <div className="absolute top-1 left-1 bg-[#2ca596] text-[#080b11] text-[9px] font-bold px-2 py-0.5 rounded shadow">CAPA</div>
+                                <div className="absolute top-1 left-1 bg-[#12cdb7] text-[#080b11] text-[9px] font-bold px-2 py-0.5 rounded shadow">CAPA</div>
                               )}
                               <button type="button" onClick={() => removeProjectImage(idx)} className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white">
                                 <Trash2 size={18} className="text-red-400" />
@@ -1094,16 +1094,16 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                     
                     <div>
                       <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Link do Projeto em Produção</label>
-                      <input type="text" value={projectLink} onChange={(e) => setProjectLink(e.target.value)} className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" placeholder="https://..." />
+                      <input type="text" value={projectLink} onChange={(e) => setProjectLink(e.target.value)} className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" placeholder="https://..." />
                     </div>
                     <div>
                       <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Tecnologias (separadas por vírgula)</label>
-                      <input type="text" required value={techInput} onChange={(e) => setTechInput(e.target.value)} className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" placeholder="React, TypeScript, Tailwind..." />
+                      <input type="text" required value={techInput} onChange={(e) => setTechInput(e.target.value)} className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" placeholder="React, TypeScript, Tailwind..." />
                     </div>
                   </div>
 
                   <div className="flex gap-3">
-                    <button type="submit" disabled={uploadingImage} className="flex-1 bg-[#2ca596] hover:bg-[#52c4b6] text-[#080b11] font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98] disabled:opacity-50">
+                    <button type="submit" disabled={uploadingImage} className="flex-1 bg-[#12cdb7] hover:bg-[#4ef0dc] text-[#080b11] font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98] disabled:opacity-50">
                       <Check size={18} />
                       <span>{isEditingProject ? 'Salvar Alterações' : 'Cadastrar Projeto'}</span>
                     </button>
@@ -1127,11 +1127,11 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                           <img src={proj.image} alt={proj.title} className="w-full sm:w-28 h-20 object-cover rounded-xl border border-white/10" />
                           <div className="flex-1 min-w-0">
                             <h4 className="font-bold text-base text-[#f4f7f6]">{proj.title}</h4>
-                            <p className="text-xs font-mono text-[#52c4b6]">{proj.category}</p>
+                            <p className="text-xs font-mono text-[#4ef0dc]">{proj.category}</p>
                             <p className="text-xs text-zinc-400 line-clamp-1 mt-1">{proj.technologies?.join(' • ')}</p>
                           </div>
                           <div className="flex gap-2 self-end sm:self-center">
-                            <button onClick={() => handleEditProject(proj)} className="p-2.5 bg-[#2ca596]/10 text-[#52c4b6] rounded-xl hover:bg-[#2ca596]/20 transition-colors" title="Editar"><Edit2 size={16} /></button>
+                            <button onClick={() => handleEditProject(proj)} className="p-2.5 bg-[#12cdb7]/10 text-[#4ef0dc] rounded-xl hover:bg-[#12cdb7]/20 transition-colors" title="Editar"><Edit2 size={16} /></button>
                             <button onClick={() => handleDeleteProject(proj.id)} className="p-2.5 bg-red-500/10 text-red-400 rounded-xl hover:bg-red-500/20 transition-colors" title="Deletar"><Trash2 size={16} /></button>
                           </div>
                         </div>
@@ -1151,18 +1151,18 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
             {activeTab === 'geral' && (
               <div className="bg-[#0c1018] p-6 sm:p-8 rounded-3xl border border-white/10 shadow-xl">
                 <h3 className="font-display text-lg sm:text-xl font-bold mb-6 text-white flex items-center gap-2">
-                  <UserIcon size={20} className="text-[#52c4b6]" />
+                  <UserIcon size={20} className="text-[#4ef0dc]" />
                   <span>Seção: Sobre Mim e Início</span>
                 </h3>
                 <div className="grid gap-6 mb-8">
                   <div>
                     <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Foto de Perfil</label>
                     <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
-                      <input type="url" value={content.profile_image || ''} onChange={(e) => setContent({...content, profile_image: e.target.value})} className="flex-1 w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" placeholder="URL da foto..." />
+                      <input type="url" value={content.profile_image || ''} onChange={(e) => setContent({...content, profile_image: e.target.value})} className="flex-1 w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" placeholder="URL da foto..." />
                       <div className="relative">
                         <input type="file" accept="image/*" onChange={handleProfileUpload} className="hidden" id="profile-upload" />
                         <label htmlFor="profile-upload" className="cursor-pointer px-5 py-3 bg-[#121824] hover:bg-[#182030] border border-white/15 text-white rounded-xl transition-colors flex items-center gap-2 font-semibold text-xs sm:text-sm whitespace-nowrap">
-                          {uploadingProfile ? <div className="w-4 h-4 border-2 border-[#2ca596] border-t-transparent rounded-full animate-spin" /> : <Upload size={16} />}
+                          {uploadingProfile ? <div className="w-4 h-4 border-2 border-[#12cdb7] border-t-transparent rounded-full animate-spin" /> : <Upload size={16} />}
                           {uploadingProfile ? 'Enviando...' : 'Upload de Foto'}
                         </label>
                       </div>
@@ -1176,18 +1176,18 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
 
                   <div>
                     <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Título Principal (Hero)</label>
-                    <input type="text" value={content.hero_title} onChange={(e) => setContent({...content, hero_title: e.target.value})} className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" />
+                    <input type="text" value={content.hero_title} onChange={(e) => setContent({...content, hero_title: e.target.value})} className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" />
                   </div>
                   <div>
                     <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Subtítulo Principal (Hero)</label>
-                    <input type="text" value={content.hero_subtitle} onChange={(e) => setContent({...content, hero_subtitle: e.target.value})} className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" />
+                    <input type="text" value={content.hero_subtitle} onChange={(e) => setContent({...content, hero_subtitle: e.target.value})} className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" />
                   </div>
                   <div>
                     <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Texto "Sobre Mim" (Suporta Markdown)</label>
-                    <textarea value={content.about_text} onChange={(e) => setContent({...content, about_text: e.target.value})} rows={6} className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors leading-relaxed" />
+                    <textarea value={content.about_text} onChange={(e) => setContent({...content, about_text: e.target.value})} rows={6} className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors leading-relaxed" />
                   </div>
                 </div>
-                <button onClick={() => saveContent(content)} disabled={savingContent} className="w-full bg-[#2ca596] hover:bg-[#52c4b6] text-[#080b11] font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98] disabled:opacity-50">
+                <button onClick={() => saveContent(content)} disabled={savingContent} className="w-full bg-[#12cdb7] hover:bg-[#4ef0dc] text-[#080b11] font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98] disabled:opacity-50">
                   {savingContent ? <div className="w-4 h-4 border-2 border-[#080b11] border-t-transparent rounded-full animate-spin" /> : <Check size={18} />}
                   <span>{savingContent ? 'Salvando...' : 'Salvar Conteúdo no Supabase'}</span>
                 </button>
@@ -1199,9 +1199,9 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
               <div className="bg-[#0c1018] p-6 sm:p-8 rounded-3xl border border-white/10 shadow-xl">
                 <div className="flex justify-between items-center mb-6">
                   <h3 className="font-display text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-                    <BookOpen size={20} className="text-[#52c4b6]" /> Cursos e Especializações
+                    <BookOpen size={20} className="text-[#4ef0dc]" /> Cursos e Especializações
                   </h3>
-                  <button onClick={addEdu} className="px-4 py-2 bg-[#2ca596]/10 text-[#52c4b6] font-bold rounded-xl hover:bg-[#2ca596]/20 transition-colors flex items-center gap-2 text-xs sm:text-sm">
+                  <button onClick={addEdu} className="px-4 py-2 bg-[#12cdb7]/10 text-[#4ef0dc] font-bold rounded-xl hover:bg-[#12cdb7]/20 transition-colors flex items-center gap-2 text-xs sm:text-sm">
                     <Plus size={16}/> Adicionar Novo
                   </button>
                 </div>
@@ -1213,19 +1213,19 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                       <div className="grid md:grid-cols-2 gap-4 pr-8">
                         <div>
                           <label className="block text-xs font-mono text-zinc-400 mb-1">Curso / Posição</label>
-                          <input type="text" value={edu.course} onChange={(e) => updateEdu(idx, 'course', e.target.value)} className="w-full bg-[#0c1018] border border-white/10 focus:border-[#2ca596] rounded-xl px-3 py-2 text-sm text-white" placeholder="Ex: Análise e Desenvolvimento de Sistemas" />
+                          <input type="text" value={edu.course} onChange={(e) => updateEdu(idx, 'course', e.target.value)} className="w-full bg-[#0c1018] border border-white/10 focus:border-[#12cdb7] rounded-xl px-3 py-2 text-sm text-white" placeholder="Ex: Análise e Desenvolvimento de Sistemas" />
                         </div>
                         <div>
                           <label className="block text-xs font-mono text-zinc-400 mb-1">Instituição</label>
-                          <input type="text" value={edu.school} onChange={(e) => updateEdu(idx, 'school', e.target.value)} className="w-full bg-[#0c1018] border border-white/10 focus:border-[#2ca596] rounded-xl px-3 py-2 text-sm text-white" placeholder="Ex: Faculdade Descomplica" />
+                          <input type="text" value={edu.school} onChange={(e) => updateEdu(idx, 'school', e.target.value)} className="w-full bg-[#0c1018] border border-white/10 focus:border-[#12cdb7] rounded-xl px-3 py-2 text-sm text-white" placeholder="Ex: Faculdade Descomplica" />
                         </div>
                         <div>
                           <label className="block text-xs font-mono text-zinc-400 mb-1">Status / Data</label>
-                          <input type="text" value={edu.status} onChange={(e) => updateEdu(idx, 'status', e.target.value)} className="w-full bg-[#0c1018] border border-white/10 focus:border-[#2ca596] rounded-xl px-3 py-2 text-sm text-white" placeholder="Ex: Graduação • Em andamento" />
+                          <input type="text" value={edu.status} onChange={(e) => updateEdu(idx, 'status', e.target.value)} className="w-full bg-[#0c1018] border border-white/10 focus:border-[#12cdb7] rounded-xl px-3 py-2 text-sm text-white" placeholder="Ex: Graduação • Em andamento" />
                         </div>
                         <div className="md:col-span-2">
                           <label className="block text-xs font-mono text-zinc-400 mb-1">Descrição</label>
-                          <textarea value={edu.description} onChange={(e) => updateEdu(idx, 'description', e.target.value)} rows={2} className="w-full bg-[#0c1018] border border-white/10 focus:border-[#2ca596] rounded-xl px-3 py-2 text-sm text-white leading-relaxed" placeholder="Resumo do curso..." />
+                          <textarea value={edu.description} onChange={(e) => updateEdu(idx, 'description', e.target.value)} rows={2} className="w-full bg-[#0c1018] border border-white/10 focus:border-[#12cdb7] rounded-xl px-3 py-2 text-sm text-white leading-relaxed" placeholder="Resumo do curso..." />
                         </div>
                       </div>
                     </div>
@@ -1233,7 +1233,7 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
                   {content.education.length === 0 && <p className="text-zinc-500 text-center py-6">Nenhum curso adicionado.</p>}
                 </div>
                 
-                <button onClick={() => saveContent(content)} disabled={savingContent} className="w-full bg-[#2ca596] hover:bg-[#52c4b6] text-[#080b11] font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98] disabled:opacity-50">
+                <button onClick={() => saveContent(content)} disabled={savingContent} className="w-full bg-[#12cdb7] hover:bg-[#4ef0dc] text-[#080b11] font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98] disabled:opacity-50">
                   {savingContent ? <div className="w-4 h-4 border-2 border-[#080b11] border-t-transparent rounded-full animate-spin" /> : <Check size={18} />}
                   <span>{savingContent ? 'Salvando...' : 'Salvar Formações no Supabase'}</span>
                 </button>
@@ -1244,19 +1244,19 @@ export function AdminPanel({ onBack, onClose }: { onBack?: () => void; onClose?:
             {activeTab === 'contatos' && (
               <div className="bg-[#0c1018] p-6 sm:p-8 rounded-3xl border border-white/10 shadow-xl">
                 <h3 className="font-display text-lg sm:text-xl font-bold mb-6 text-white flex items-center gap-2">
-                  <MessageSquare size={20} className="text-[#52c4b6]" /> Links de Contato
+                  <MessageSquare size={20} className="text-[#4ef0dc]" /> Links de Contato
                 </h3>
                 <div className="grid md:grid-cols-2 gap-5 mb-8">
                   <div>
                     <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">E-mail</label>
-                    <input type="email" value={content.contacts.email} onChange={(e) => setContent({...content, contacts: {...content.contacts, email: e.target.value}})} className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" placeholder="contato@..." />
+                    <input type="email" value={content.contacts.email} onChange={(e) => setContent({...content, contacts: {...content.contacts, email: e.target.value}})} className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" placeholder="contato@..." />
                   </div>
                   <div>
                     <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">URL do LinkedIn</label>
-                    <input type="url" value={content.contacts.linkedin} onChange={(e) => setContent({...content, contacts: {...content.contacts, linkedin: e.target.value}})} className="w-full bg-[#080b11] border border-white/15 focus:border-[#2ca596] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" placeholder="https://linkedin.com/in/..." />
+                    <input type="url" value={content.contacts.linkedin} onChange={(e) => setContent({...content, contacts: {...content.contacts, linkedin: e.target.value}})} className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors" placeholder="https://linkedin.com/in/..." />
                   </div>
                 </div>
-                <button onClick={() => saveContent(content)} disabled={savingContent} className="w-full bg-[#2ca596] hover:bg-[#52c4b6] text-[#080b11] font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98] disabled:opacity-50">
+                <button onClick={() => saveContent(content)} disabled={savingContent} className="w-full bg-[#12cdb7] hover:bg-[#4ef0dc] text-[#080b11] font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98] disabled:opacity-50">
                   {savingContent ? <div className="w-4 h-4 border-2 border-[#080b11] border-t-transparent rounded-full animate-spin" /> : <Check size={18} />}
                   <span>{savingContent ? 'Salvando...' : 'Salvar Contatos no Supabase'}</span>
                 </button>
