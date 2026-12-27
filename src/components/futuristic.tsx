@@ -189,7 +189,7 @@ export function CursorTrail() {
    Status de rede do rodapé: uptime da visita, ping real até o site e conexão
    -------------------------------------------------------------------------- */
 
-function formatUptime(totalSeconds: number) {
+export function formatUptime(totalSeconds: number) {
   const h = Math.floor(totalSeconds / 3600);
   const m = Math.floor((totalSeconds % 3600) / 60);
   const s = totalSeconds % 60;
@@ -202,7 +202,7 @@ function formatUptime(totalSeconds: number) {
  * - online/offline: conexão do navegador.
  * Tudo para quando a aba fica em segundo plano.
  */
-export function NetworkStatus({ className = '' }: { className?: string }) {
+export function useNetworkStats() {
   const [start] = useState(() => Date.now());
   const [uptime, setUptime] = useState(0);
   const [ping, setPing] = useState<number | null>(null);
@@ -254,6 +254,11 @@ export function NetworkStatus({ className = '' }: { className?: string }) {
     };
   }, [start]);
 
+  return { online, uptime, ping };
+}
+
+export function NetworkStatus({ className = '' }: { className?: string }) {
+  const { online, uptime, ping } = useNetworkStats();
   return (
     <div
       className={`inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 font-mono text-[11px] tabular-nums tracking-wide text-zinc-500 ${className}`}

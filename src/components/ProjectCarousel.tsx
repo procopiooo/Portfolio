@@ -123,8 +123,9 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
   const currentDisplayImage = images[activeImageIdx] || images[0];
 
   // Sticky offset using CSS variables for clean responsive support:
-  // Mobile: base 0.75rem (~12px), step 1.35rem (~21px)
-  // Desktop: base 2rem (~32px), step 1.75rem (~28px)
+  // O topo da pilha fica logo abaixo da barra de status fixa do layout de painel:
+  // Mobile: base 4.25rem, step 1.35rem
+  // Desktop: base 5rem, step 1.75rem
   const topStickyOffset = `calc(var(--stack-top, 0.75rem) + ${index} * var(--stack-step, 1.35rem))`;
 
   const formattedIndex = String(index + 1).padStart(2, '0');
@@ -139,7 +140,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
   const handleScrollToCard = () => {
     if (cardRef.current) {
       const isMobile = window.innerWidth < 768;
-      const yOffset = isMobile ? -20 : -45;
+      const yOffset = isMobile ? -72 : -88;
       const element = cardRef.current;
       const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: y, behavior: 'smooth' });
@@ -486,7 +487,7 @@ export function ProjectCarousel() {
         Each card is sticky and stacks with an incremental offset,
         showing the top tab of the preceding card behind!
       */}
-      <div className="relative flex flex-col w-full pb-16 [--stack-top:0.75rem] [--stack-step:1.35rem] md:[--stack-top:2rem] md:[--stack-step:1.75rem]">
+      <div className="relative flex flex-col w-full pb-16 [--stack-top:4.25rem] [--stack-step:1.35rem] md:[--stack-top:5rem] md:[--stack-step:1.75rem]">
         {projects.map((project, idx) => (
           <ProjectCard
             key={project.id || idx}
