@@ -229,19 +229,13 @@ export default function App() {
       <MobileDock items={navItems} active={activeSection} onNavigate={handleNavClick} />
 
       <main className="relative z-[2] w-full pb-28 lg:pb-0">
-        <HeroDashboard onNavigate={handleNavClick} />
-
-        {/* Fluxo de tecnologias */}
-        <div className="relative border-y border-white/[0.07] bg-[#080b11]/60 py-6 sm:py-8">
-          <p className="sr-only">Tecnologias com que trabalho</p>
-          <Marquee items={TECH_STACK} />
-        </div>
-
-        {/* Sobre e Trajetória: a passagem entre as duas vai para a direita */}
+        {/* Da tela inicial para o Sobre, o site desliza para a direita */}
         <HorizontalHandoff
-          firstId="sobre"
-          secondId={experienceItems.length > 0 ? "experiencia" : undefined}
-          first={
+          firstId="hero"
+          secondId="sobre"
+          firstClassName=""
+          first={<HeroDashboard onNavigate={handleNavClick} />}
+          second={
         <Window
           id="sobre"
           path="~/sobre.md"
@@ -308,8 +302,17 @@ export default function App() {
           </div>
         </Window>
           }
-          second={experienceItems.length > 0 ? (
-            <Window
+        />
+
+        {/* Fluxo de tecnologias */}
+        <div className="relative border-y border-white/[0.07] bg-[#080b11]/60 py-6 sm:py-8">
+          <p className="sr-only">Tecnologias com que trabalho</p>
+          <Marquee items={TECH_STACK} />
+        </div>
+
+        {/* Trajetória */}
+        {experienceItems.length > 0 && (
+          <Window
             id="experiencia"
             path="~/trajetoria.log"
             status="registro"
@@ -318,8 +321,7 @@ export default function App() {
           >
             <ExperienceTimeline items={experienceItems} />
           </Window>
-          ) : null}
-        />
+        )}
 
         {/* Formação */}
         <Window

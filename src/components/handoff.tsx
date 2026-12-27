@@ -2,8 +2,8 @@ import { ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 
 /**
- * Passagem lateral entre duas seções (pedido do Mateus: de Sobre para Trajetória o site
- * "vai para a direita" em vez de descer).
+ * Passagem lateral entre duas seções (pedido do Mateus: da tela inicial para o Sobre o
+ * site "vai para a direita" em vez de descer).
  *
  * As duas seções ficam lado a lado dentro de uma tela presa (sticky). A rolagem vertical
  * comanda tudo, em três fases:
@@ -15,6 +15,8 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
  */
 
 /** Posição de rolagem de cada seção que está dentro de uma passagem lateral (para o menu). */
+const PANEL_PADDING = 'pt-14 sm:pt-16 pb-24 lg:pb-6';
+
 export const handoffScrollTargets: Record<string, () => number> = {};
 
 export function HorizontalHandoff({
@@ -22,11 +24,16 @@ export function HorizontalHandoff({
   second,
   firstId,
   secondId,
+  firstClassName = PANEL_PADDING,
+  secondClassName = PANEL_PADDING,
 }: {
   first: ReactNode;
   second?: ReactNode;
   firstId: string;
   secondId?: string;
+  /** Espaço em volta de cada painel (a tela inicial já tem o seu; o Sobre precisa sair de baixo da barra de status e do dock). */
+  firstClassName?: string;
+  secondClassName?: string;
 }) {
   const reduce = useReducedMotion();
   const hasSecond = Boolean(second);
@@ -94,12 +101,12 @@ export function HorizontalHandoff({
       <div ref={stageRef} className="sticky top-0 h-[100dvh] w-full overflow-hidden">
         <motion.div style={{ x: rowX }} className="flex h-full w-[200%] will-change-transform">
           <motion.div style={{ opacity: firstOpacity }} className="relative h-full w-1/2 overflow-hidden">
-            <motion.div ref={firstRef} style={{ y: firstY }} className="pt-14 sm:pt-16 pb-24 lg:pb-6">
+            <motion.div ref={firstRef} style={{ y: firstY }} className={firstClassName}>
               {first}
             </motion.div>
           </motion.div>
           <motion.div style={{ opacity: secondOpacity }} className="relative h-full w-1/2 overflow-hidden">
-            <motion.div ref={secondRef} style={{ y: secondY }} className="pt-14 sm:pt-16 pb-24 lg:pb-6">
+            <motion.div ref={secondRef} style={{ y: secondY }} className={secondClassName}>
               {second}
             </motion.div>
           </motion.div>
