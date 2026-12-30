@@ -235,7 +235,7 @@ export function CursorSpotlight() {
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[1] h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(18, 205, 183,0.09)_0%,rgba(18, 205, 183,0.035)_35%,transparent_70%)]"
+      className="pointer-events-none fixed left-0 top-0 z-[1] h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(18,205,183,0.09)_0%,rgba(18,205,183,0.035)_35%,transparent_70%)]"
       style={{ x: tx, y: ty }}
     />
   );
