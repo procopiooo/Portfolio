@@ -213,18 +213,18 @@ function ClientNode({ client, point, width, progress }: { client: Client; point:
       className={`group absolute flex items-center gap-3 sm:gap-4 ${place.className}`}
     >
       <span className="glass glass-hover relative flex shrink-0 h-20 w-20 sm:h-24 sm:w-24 items-center justify-center overflow-hidden rounded-2xl transition-[border-color,transform] duration-300 group-hover:-translate-y-1 group-hover:border-[#12cdb7]/50">
-        <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(18, 205, 183,0.18),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(18,205,183,0.18),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         {client.logo && !logoFailed ? (
           <img
             src={client.logo}
             alt={`Logo de ${client.name}`}
-            width={96}
-            height={96}
+            width={192}
+            height={192}
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setLogoFailed(true)}
-            className="relative h-full w-full object-contain p-3 sm:p-4"
+            className="absolute inset-0 h-full w-full object-contain bg-white"
           />
         ) : (
           <span className="relative font-display text-xl sm:text-2xl font-bold text-[#4ef0dc]">{initials}</span>
