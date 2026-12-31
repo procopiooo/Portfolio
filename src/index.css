@@ -2,27 +2,33 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-display: "Chakra Petch", sans-serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-code: #10b981;
 }
 
 :root {
-  --brand-bg: #080b11;
+  --brand-bg: #060b13;
   --brand-surface: #0d1118;
   --brand-surface-elevated: #121822;
-  --brand-silver-bright: #f4f7f6;
+  --brand-silver-bright: #ffffff;
   --brand-silver: #c9d1d0;
   --brand-silver-muted: #8e9896;
-  /* Paleta "aqua neon + azul elétrico" (dez/2026): o verde-petróleo da marca ficou mais
-     vivo e ganhou um azul de apoio para os brilhos, o glitch e os degradês. */
-  --brand-teal-light: #4ef0dc;
-  --brand-teal: #12cdb7;
-  --brand-teal-deep: #087a70;
-  --brand-electric: #3d8bff;
-  --accent-light: #4ef0dc;
-  --accent-light-rgb: 78, 240, 220;
-  --accent-rgb: 18, 205, 183;
-  --accent-2-rgb: 61, 139, 255;
+  /* Identidade visual (dez/2026, guia de marca enviado pelo Mateus):
+     Cyber Cyan #00F0FF (destaque principal), Electric Violet #6366F1 (destaque secundário),
+     Terminal Green #10B981 (código), Deep Obsidian #060B13 (fundo), Dark Slate #1E293B
+     (cards) e Pure White #FFFFFF (texto). */
+  --brand-teal-light: #5cf6ff;
+  --brand-teal: #00f0ff;
+  --brand-teal-deep: #0891b2;
+  --brand-electric: #6366f1;
+  --brand-code: #10b981;
+  --brand-card: #1e293b;
+  --accent-light: #5cf6ff;
+  --accent-light-rgb: 92, 246, 255;
+  --accent-rgb: 0, 240, 255;
+  --accent-2-rgb: 99, 102, 241;
+  --code-rgb: 16, 185, 129;
 }
 
 @layer base {
@@ -44,9 +50,9 @@
     scroll-margin-top: 5.5rem;
   }
 
-  /* Accessibility: Focus visible outline matching Logo Teal (#12cdb7) */
+  /* Accessibility: Focus visible outline matching Logo Teal (#00f0ff) */
   :focus-visible {
-    outline: 2px solid #12cdb7;
+    outline: 2px solid #00f0ff;
     outline-offset: 3px;
   }
 }
@@ -57,7 +63,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background-color: #080b11;
+  background-color: #060b13;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -67,7 +73,7 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #12cdb7;
+  background-color: #00f0ff;
 }
 
 /* Accessibility: Respect user reduced motion preference */
@@ -95,12 +101,11 @@
 
 /* Grade técnica sutil em todo o fundo, que desaparece nas bordas */
 .technical-grid {
-  background-image:
-    linear-gradient(to right, rgba(244, 247, 246, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 247, 246, 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 0%, transparent 75%);
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 0%, transparent 75%);
+  /* Grade de pontos (elemento gráfico da identidade), que some nas bordas */
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 30%, black 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 30%, black 0%, transparent 78%);
 }
 
 /* Granulação fina de filme por cima de tudo (dá textura "de estúdio" ao preto) */
@@ -133,7 +138,7 @@
   100% { background-position: -200% 0; }
 }
 .hollow-sheen {
-  background-image: linear-gradient(100deg, transparent 35%, rgba(78, 240, 220, 0.55) 50%, transparent 65%);
+  background-image: linear-gradient(100deg, transparent 35%, rgba(92, 246, 255, 0.55) 50%, transparent 65%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -159,7 +164,7 @@
   inset: 0;
   padding: 1px;
   border-radius: inherit;
-  background: conic-gradient(from var(--angle), transparent 0deg, rgba(78, 240, 220, 0.75) 60deg, transparent 140deg, transparent 220deg, rgba(244, 247, 246, 0.25) 290deg, transparent 360deg);
+  background: conic-gradient(from var(--angle), transparent 0deg, rgba(92, 246, 255, 0.75) 60deg, transparent 140deg, transparent 220deg, rgba(255, 255, 255, 0.25) 290deg, transparent 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -177,7 +182,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, -20%), rgba(18, 205, 183, 0.1), transparent 45%);
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, -20%), rgba(0, 240, 255, 0.1), transparent 45%);
   opacity: 0;
   transition: opacity 300ms ease;
   pointer-events: none;
@@ -234,7 +239,7 @@
 .glass.glass-hover {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: linear-gradient(180deg, rgba(16, 22, 32, 0.78) 0%, rgba(10, 14, 21, 0.72) 100%);
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.62) 0%, rgba(15, 23, 42, 0.66) 100%);
   overflow: hidden;
 }
 
@@ -366,4 +371,9 @@
   .scan-band {
     display: none;
   }
+}
+
+/* Texto de código no verde terminal da identidade */
+.text-code {
+  color: var(--brand-code);
 }

@@ -6,7 +6,7 @@ import { ClientsPath } from "./components/ClientsPath";
 import { HeroMonogram } from "./components/HeroMonogram";
 import { TerminalHeading, HudCorners, CursorTrail, NetworkStatus, ActiveCardsOnScroll } from "./components/futuristic";
 import { HorizontalHandoff, handoffScrollTargets } from "./components/handoff";
-import { StatusBar, MobileDock, Window, StatModule, StackTicker, NetworkModuleValue, useActiveSection } from "./components/dashboard";
+import { MonogramTag, StatusBar, MobileDock, Window, StatModule, StackTicker, NetworkModuleValue, useActiveSection } from "./components/dashboard";
 import {
   Reveal,
   Magnetic,
@@ -195,8 +195,8 @@ export default function App() {
   if (route === "admin") {
     return (
       <Suspense fallback={
-        <div className="min-h-screen bg-[#080b11] text-[#f4f7f6] flex flex-col items-center justify-center p-6">
-          <div className="w-10 h-10 border-3 border-[#12cdb7] border-t-transparent rounded-full animate-spin mb-4" />
+        <div className="min-h-screen bg-[#060b13] text-[#ffffff] flex flex-col items-center justify-center p-6">
+          <div className="w-10 h-10 border-3 border-[#00f0ff] border-t-transparent rounded-full animate-spin mb-4" />
           <p className="font-mono text-xs text-zinc-400">Carregando Painel Administrativo...</p>
         </div>
       }>
@@ -210,7 +210,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="relative min-h-screen bg-[#080b11] text-[#f4f7f6] selection:bg-[#12cdb7] selection:text-[#080b11] font-sans antialiased overflow-x-clip w-full">
+    <div className="relative min-h-screen bg-[#060b13] text-[#ffffff] selection:bg-[#00f0ff] selection:text-[#060b13] font-sans antialiased overflow-x-clip w-full">
       {/* Camadas de atmosfera: grade técnica, malha de rede, granulação, varredura e cursor */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 technical-grid" />
       {/* Malha de rede viva no fundo do site inteiro (para enquanto o painel inicial, que tem a sua, está na tela) */}
@@ -252,7 +252,7 @@ export default function App() {
                     </div>
                   ) : (
                     <p>
-                      Sou <strong className="text-[#f4f7f6] font-semibold">Mateus Procópio Rodrigues da Silva</strong>, estudante de Análise e Desenvolvimento de Sistemas com atuação focada em desenvolvimento web full-stack e conhecimentos fundamentais em infraestrutura de TI e redes.
+                      Sou <strong className="text-[#ffffff] font-semibold">Mateus Procópio Rodrigues da Silva</strong>, estudante de Análise e Desenvolvimento de Sistemas com atuação focada em desenvolvimento web full-stack e conhecimentos fundamentais em infraestrutura de TI e redes.
                     </p>
                   )}
                 </div>
@@ -268,21 +268,21 @@ export default function App() {
 
               <div className="grid sm:grid-cols-2 gap-4 w-full">
                 <Reveal delay={0.1} className="min-w-0 rounded-xl border border-white/[0.08] bg-white/[0.02] p-5">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4ef0dc] mb-2">módulo principal</p>
-                  <h3 className="font-display text-base sm:text-lg font-bold text-[#f4f7f6] mb-2">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5cf6ff] mb-2">módulo principal</p>
+                  <h3 className="font-display text-base sm:text-lg font-bold text-[#ffffff] mb-2">
                     Análise e Desenvolvimento de Sistemas
                   </h3>
                   <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed text-pretty mb-4">
                     Sites institucionais de alta conversão, plataformas web, sistemas de gestão interna e automações integradas via API.
                   </p>
-                  <p className="font-mono text-[11px] sm:text-xs text-[#4ef0dc] leading-relaxed">
+                  <p className="font-mono text-[11px] sm:text-xs text-[#5cf6ff] leading-relaxed">
                     React.js &middot; TypeScript &middot; Node.js &middot; Tailwind CSS &middot; Supabase &amp; PostgreSQL &middot; REST APIs &middot; Telegram Bot API &middot; Git
                   </p>
                 </Reveal>
 
                 <Reveal delay={0.2} className="min-w-0 rounded-xl border border-white/[0.08] bg-white/[0.02] p-5">
                   <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500 mb-2">módulo de apoio</p>
-                  <h3 className="font-display text-base sm:text-lg font-bold text-[#f4f7f6] mb-2">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-[#ffffff] mb-2">
                     Base em Infraestrutura &amp; Redes
                   </h3>
                   <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed text-pretty mb-4">
@@ -305,7 +305,7 @@ export default function App() {
         />
 
         {/* Fluxo de tecnologias */}
-        <div className="relative border-y border-white/[0.07] bg-[#080b11]/60 py-6 sm:py-8">
+        <div className="relative border-y border-white/[0.07] bg-[#060b13]/60 py-6 sm:py-8">
           <p className="sr-only">Tecnologias com que trabalho</p>
           <Marquee items={TECH_STACK} />
         </div>
@@ -343,17 +343,17 @@ export default function App() {
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute left-0 top-0 bottom-0 w-[2px] origin-top scale-y-0 bg-[#12cdb7] transition-transform duration-500 ease-out group-hover:scale-y-100"
+                    className="absolute left-0 top-0 bottom-0 w-[2px] origin-top scale-y-0 bg-[#00f0ff] transition-transform duration-500 ease-out group-hover:scale-y-100"
                   />
                   <div className="py-5 sm:py-7 pl-0 group-hover:pl-4 md:group-hover:pl-6 grid md:grid-cols-12 gap-2 md:gap-8 items-baseline transition-[padding] duration-500 ease-out">
                     <div className="md:col-span-4 flex flex-col gap-1">
-                      <span className={`font-sans text-sm sm:text-base font-semibold ${isPrimaryDegree ? "text-[#4ef0dc]" : "text-zinc-200"}`}>
+                      <span className={`font-sans text-sm sm:text-base font-semibold ${isPrimaryDegree ? "text-[#5cf6ff]" : "text-zinc-200"}`}>
                         {item.school}
                       </span>
                       <span className="font-mono text-xs text-zinc-500">{item.status}</span>
                     </div>
                     <div className="md:col-span-4">
-                      <h3 className="font-display text-lg sm:text-xl font-bold text-[#f4f7f6] leading-snug text-balance transition-colors duration-300 group-hover:text-[#4ef0dc]">
+                      <h3 className="font-display text-lg sm:text-xl font-bold text-[#ffffff] leading-snug text-balance transition-colors duration-300 group-hover:text-[#5cf6ff]">
                         {item.course}
                       </h3>
                     </div>
@@ -410,14 +410,14 @@ export default function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Entrar em contato via WhatsApp com Mateus Procópio"
-                className="group flex min-h-14 items-center justify-between gap-4 rounded-xl border border-[#12cdb7]/45 bg-[#12cdb7]/10 px-4 sm:px-5 py-3.5 text-[#f4f7f6] transition-[border-color,background-color,transform] duration-200 hover:border-[#4ef0dc] hover:bg-[#12cdb7]/20 active:scale-[0.99]"
+                className="group flex min-h-14 items-center justify-between gap-4 rounded-xl border border-[#00f0ff]/45 bg-[#00f0ff]/10 px-4 sm:px-5 py-3.5 text-[#ffffff] transition-[border-color,background-color,transform] duration-200 hover:border-[#5cf6ff] hover:bg-[#00f0ff]/20 active:scale-[0.99]"
               >
                 <span className="flex min-w-0 items-center gap-3">
-                  <span aria-hidden="true" className="text-[#4ef0dc]">$</span>
-                  <span className="truncate">./contato <span className="text-[#4ef0dc]">--whatsapp</span></span>
+                  <span aria-hidden="true" className="text-code">$</span>
+                  <span className="truncate">./contato <span className="text-[#5cf6ff]">--whatsapp</span></span>
                 </span>
                 <span className="inline-flex shrink-0 items-center gap-2 font-sans font-semibold">
-                  <span className="live-dot h-2 w-2 rounded-full bg-[#4ef0dc]" aria-hidden="true" />
+                  <span className="live-dot h-2 w-2 rounded-full bg-[#5cf6ff]" aria-hidden="true" />
                   Chamar no WhatsApp
                   <ArrowUpRight size={16} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
@@ -435,11 +435,11 @@ export default function App() {
                 aria-live="polite"
                 title="Copiar e-mail"
                 aria-label="Copiar endereço de e-mail de Mateus Procópio"
-                className="group flex w-full min-h-14 items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.02] px-4 sm:px-5 py-3.5 text-left text-zinc-300 transition-[border-color,background-color] duration-200 hover:border-[#12cdb7]/50 hover:bg-white/[0.04] cursor-pointer"
+                className="group flex w-full min-h-14 items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.02] px-4 sm:px-5 py-3.5 text-left text-zinc-300 transition-[border-color,background-color] duration-200 hover:border-[#00f0ff]/50 hover:bg-white/[0.04] cursor-pointer"
               >
                 <span className="flex min-w-0 items-center gap-3">
-                  <span aria-hidden="true" className="text-[#4ef0dc]">$</span>
-                  <span className="truncate">./contato <span className="text-[#4ef0dc]">--email</span></span>
+                  <span aria-hidden="true" className="text-code">$</span>
+                  <span className="truncate">./contato <span className="text-[#5cf6ff]">--email</span></span>
                 </span>
                 <AnimatePresence mode="wait" initial={false}>
                   {copiedEmail ? (
@@ -449,7 +449,7 @@ export default function App() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.18 }}
-                      className="inline-flex shrink-0 items-center gap-2 text-[#4ef0dc]"
+                      className="inline-flex shrink-0 items-center gap-2 text-[#5cf6ff]"
                     >
                       <Check size={15} aria-hidden="true" />
                       E-mail copiado
@@ -464,7 +464,7 @@ export default function App() {
                       className="inline-flex min-w-0 items-center gap-2"
                     >
                       <span className="truncate break-all">{emailAddress}</span>
-                      <Copy size={13} aria-hidden="true" className="shrink-0 text-zinc-500 group-hover:text-[#4ef0dc]" />
+                      <Copy size={13} aria-hidden="true" className="shrink-0 text-zinc-500 group-hover:text-[#5cf6ff]" />
                     </motion.span>
                   )}
                 </AnimatePresence>
@@ -477,14 +477,14 @@ export default function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Perfil do LinkedIn"
-                className="group flex min-h-14 items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.02] px-4 sm:px-5 py-3.5 text-zinc-300 transition-[border-color,background-color] duration-200 hover:border-[#12cdb7]/50 hover:bg-white/[0.04]"
+                className="group flex min-h-14 items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.02] px-4 sm:px-5 py-3.5 text-zinc-300 transition-[border-color,background-color] duration-200 hover:border-[#00f0ff]/50 hover:bg-white/[0.04]"
               >
                 <span className="flex min-w-0 items-center gap-3">
-                  <span aria-hidden="true" className="text-[#4ef0dc]">$</span>
-                  <span className="truncate">./contato <span className="text-[#4ef0dc]">--linkedin</span></span>
+                  <span aria-hidden="true" className="text-code">$</span>
+                  <span className="truncate">./contato <span className="text-[#5cf6ff]">--linkedin</span></span>
                 </span>
                 <span className="inline-flex shrink-0 items-center gap-2">
-                  <Linkedin size={15} aria-hidden="true" className="text-[#12cdb7]" />
+                  <Linkedin size={15} aria-hidden="true" className="text-[#00f0ff]" />
                   LinkedIn
                   <ArrowUpRight size={13} aria-hidden="true" className="text-zinc-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
@@ -493,7 +493,7 @@ export default function App() {
 
             <Reveal delay={0.24}>
               <p className="pt-2 text-zinc-500">
-                <span aria-hidden="true" className="text-[#4ef0dc]">$ </span>
+                <span aria-hidden="true" className="text-code">$ </span>
                 <span>aguardando sua mensagem</span>
                 <span aria-hidden="true" className="terminal-caret" />
               </p>
@@ -503,7 +503,7 @@ export default function App() {
       </main>
 
       {/* Rodapé em forma de barra de status */}
-      <footer className="relative z-[2] border-t border-white/[0.07] bg-[#080b11]/70 py-8 sm:py-10 pb-28 lg:pb-10">
+      <footer className="relative z-[2] border-t border-white/[0.07] bg-[#060b13]/70 py-8 sm:py-10 pb-28 lg:pb-10">
         <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center gap-6 px-4 sm:px-6 lg:px-8 md:flex-row md:justify-between">
           <a
             href="#hero"
@@ -511,15 +511,13 @@ export default function App() {
             className="flex items-center justify-center md:justify-start group cursor-pointer"
             aria-label="Mateus Procópio - Início"
           >
-            <img
-              src="/Logo-sem-fundo.png"
-              alt="Mateus Procópio - Tecnologia que Conecta"
-              width={240}
-              height={96}
-              loading="lazy"
-              decoding="async"
-              className="h-14 sm:h-16 md:h-20 w-auto object-contain select-none transition-[opacity,transform] duration-300 group-hover:opacity-85 group-hover:scale-[1.03]"
-            />
+            <span className="flex items-center gap-3">
+              <MonogramTag className="text-3xl sm:text-4xl" />
+              <span className="flex flex-col text-left leading-tight">
+                <span className="font-display text-base sm:text-lg font-bold tracking-tight text-[#ffffff] transition-colors group-hover:text-[#5cf6ff]">Mateus Procópio</span>
+                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-zinc-500">Tecnologia que Conecta</span>
+              </span>
+            </span>
           </a>
           <NetworkStatus />
           <p className="text-zinc-500 text-xs font-mono tracking-wide px-2 break-words text-center">
@@ -534,14 +532,14 @@ export default function App() {
               }}
               role="button"
               tabIndex={0}
-              className="cursor-pointer opacity-15 hover:opacity-100 focus:opacity-100 transition-opacity text-[#12cdb7]"
+              className="cursor-pointer opacity-15 hover:opacity-100 focus:opacity-100 transition-opacity text-[#00f0ff]"
               title="Acesso Admin"
               aria-label="Acesso ao Painel Administrativo"
             >.</span>
           </p>
           <div className="flex gap-2">
-            <a href={`mailto:${emailAddress}`} className="inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-500 hover:text-[#f4f7f6] hover:bg-white/[0.05] transition-colors" aria-label="Enviar e-mail"><Mail size={18} aria-hidden="true" /></a>
-            <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-500 hover:text-[#f4f7f6] hover:bg-white/[0.05] transition-colors" aria-label="Perfil no LinkedIn"><Linkedin size={18} aria-hidden="true" /></a>
+            <a href={`mailto:${emailAddress}`} className="inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-500 hover:text-[#ffffff] hover:bg-white/[0.05] transition-colors" aria-label="Enviar e-mail"><Mail size={18} aria-hidden="true" /></a>
+            <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-500 hover:text-[#ffffff] hover:bg-white/[0.05] transition-colors" aria-label="Perfil no LinkedIn"><Linkedin size={18} aria-hidden="true" /></a>
           </div>
         </div>
       </footer>
@@ -557,7 +555,7 @@ export default function App() {
             exit={{ opacity: 0, y: 12, scale: 0.9 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Voltar ao topo"
-            className="hidden lg:inline-flex fixed right-8 bottom-8 z-40 p-3 rounded-full bg-[#0c1018]/90 hover:bg-[#131926] border border-white/15 hover:border-[#12cdb7]/60 text-[#f4f7f6] shadow-[0_8px_25px_rgba(0,0,0,0.6)] backdrop-blur-md transition-colors group cursor-pointer"
+            className="hidden lg:inline-flex fixed right-8 bottom-8 z-40 p-3 rounded-full bg-[#0c1018]/90 hover:bg-[#131926] border border-white/15 hover:border-[#00f0ff]/60 text-[#ffffff] shadow-[0_8px_25px_rgba(0,0,0,0.6)] backdrop-blur-md transition-colors group cursor-pointer"
           >
             <ArrowRight size={17} aria-hidden="true" className="-rotate-90 group-hover:-translate-y-0.5 transition-transform" />
           </motion.button>
@@ -587,11 +585,11 @@ function HeroDashboard({
     <section
       id="hero"
       aria-label="Apresentação principal"
-      className="relative min-h-[100dvh] w-full overflow-hidden bg-[#080b11] text-[#f4f7f6] pt-20 sm:pt-24 pb-6 sm:pb-8"
+      className="relative min-h-[100dvh] w-full overflow-hidden bg-[#060b13] text-[#ffffff] pt-20 sm:pt-24 pb-6 sm:pb-8"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_35%,rgba(18,205,183,0.10)_0%,rgba(61,139,255,0.05)_35%,rgba(8,11,17,0)_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_35%,rgba(0,240,255,0.10)_0%,rgba(99,102,241,0.05)_35%,rgba(6,11,19,0)_70%)]"
       />
       <NetworkBackground className="z-[1] opacity-100 md:opacity-50 lg:opacity-40" />
 
@@ -606,19 +604,19 @@ function HeroDashboard({
           <HudCorners />
           <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] px-4 sm:px-6 py-3 font-mono text-[11px] sm:text-xs text-zinc-400">
             <span className="truncate">
-              <span className="text-[#4ef0dc]">mateus@portfolio</span>
+              <span className="text-code">mateus@portfolio</span>
               <span className="text-zinc-600">:</span>
               <span className="text-zinc-300">~</span>
             </span>
             <span className="inline-flex items-center gap-1.5 text-zinc-500">
-              <span aria-hidden="true" className="live-dot h-1.5 w-1.5 rounded-full bg-[#12cdb7]" />
+              <span aria-hidden="true" className="live-dot h-1.5 w-1.5 rounded-full bg-[#00f0ff]" />
               sessão ativa
             </span>
           </div>
 
           <div className="flex flex-1 flex-col justify-center px-5 sm:px-8 lg:px-12 py-8 sm:py-12">
             <p className="mb-4 sm:mb-6 font-mono text-xs sm:text-sm text-zinc-400">
-              <span className="text-[#4ef0dc]">~$</span> whoami
+              <span className="text-code">~$</span> whoami
               <span className="mt-1.5 block text-zinc-200">Olá, eu sou Mateus Procópio</span>
             </p>
 
@@ -629,12 +627,12 @@ function HeroDashboard({
                   {
                     text: "desenvolvedor full-stack",
                     wrapperClassName: "block pb-[0.06em]",
-                    className: "text-[clamp(1.75rem,7.4vw,3.2rem)] sm:text-[clamp(2.2rem,5.6vw,4rem)] lg:text-[clamp(2.4rem,3.6vw,4.2rem)] text-[#f4f7f6] lowercase",
+                    className: "text-[clamp(1.75rem,7.4vw,3.2rem)] sm:text-[clamp(2.2rem,5.6vw,4rem)] lg:text-[clamp(2.4rem,3.6vw,4.2rem)] text-[#ffffff] lowercase",
                   },
                   {
                     text: "& sistemas web",
                     wrapperClassName: "block pb-[0.06em] mt-1 sm:mt-2",
-                    className: "hollow-sheen text-[clamp(1.95rem,8.2vw,3.5rem)] sm:text-[clamp(2.4rem,6.2vw,4.4rem)] lg:text-[clamp(2.6rem,4vw,4.7rem)] text-transparent lowercase [-webkit-text-stroke:1.25px_rgba(244,247,246,0.82)] sm:[-webkit-text-stroke:1.75px_rgba(244,247,246,0.85)] md:[-webkit-text-stroke:2px_rgba(244,247,246,0.88)]",
+                    className: "hollow-sheen text-[clamp(1.95rem,8.2vw,3.5rem)] sm:text-[clamp(2.4rem,6.2vw,4.4rem)] lg:text-[clamp(2.6rem,4vw,4.7rem)] text-transparent lowercase [-webkit-text-stroke:1.25px_rgba(255,255,255,0.82)] sm:[-webkit-text-stroke:1.75px_rgba(255,255,255,0.85)] md:[-webkit-text-stroke:2px_rgba(255,255,255,0.88)]",
                   },
                 ]}
               />
@@ -659,7 +657,7 @@ function HeroDashboard({
                 <a
                   href="#projetos"
                   onClick={(e) => onNavigate(e, "projetos")}
-                  className="group relative inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#f4f7f6] px-7 sm:px-9 py-3.5 sm:py-4 text-xs sm:text-sm font-semibold tracking-wide text-[#080b11] shadow-[0_10px_40px_-8px_rgba(18,205,183,0.55)] transition-[background-color,transform] duration-200 hover:bg-[#4ef0dc] active:scale-[0.98]"
+                  className="group relative inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#ffffff] px-7 sm:px-9 py-3.5 sm:py-4 text-xs sm:text-sm font-semibold tracking-wide text-[#060b13] shadow-[0_10px_40px_-8px_rgba(0,240,255,0.55)] transition-[background-color,transform] duration-200 hover:bg-[#5cf6ff] active:scale-[0.98]"
                 >
                   <span>Veja meus trabalhos</span>
                   <ArrowRight size={16} aria-hidden="true" className="rotate-90 transition-transform duration-300 group-hover:translate-y-0.5" />
@@ -668,9 +666,9 @@ function HeroDashboard({
               <a
                 href="#contato"
                 onClick={(e) => onNavigate(e, "contato")}
-                className="inline-flex w-full sm:w-auto min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 px-7 py-3.5 font-mono text-xs sm:text-sm text-zinc-200 transition-[border-color,background-color] duration-200 hover:border-[#12cdb7]/60 hover:bg-[#12cdb7]/10"
+                className="inline-flex w-full sm:w-auto min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 px-7 py-3.5 font-mono text-xs sm:text-sm text-zinc-200 transition-[border-color,background-color] duration-200 hover:border-[#00f0ff]/60 hover:bg-[#00f0ff]/10"
               >
-                <span className="text-[#4ef0dc]">$</span> ./contato
+                <span className="text-code">$</span> ./contato
               </a>
             </motion.div>
           </div>
@@ -699,7 +697,7 @@ function HeroDashboard({
         {/* Módulos de status */}
         <StatModule label="status" delay={0.5} className="col-span-1 lg:col-span-3">
           <span className="inline-flex items-center gap-2">
-            <span aria-hidden="true" className="live-dot h-2 w-2 rounded-full bg-[#4ef0dc]" />
+            <span aria-hidden="true" className="live-dot h-2 w-2 rounded-full bg-[#5cf6ff]" />
             disponível
           </span>
         </StatModule>
@@ -716,7 +714,7 @@ function HeroDashboard({
 
       <p className="relative z-10 mx-auto mt-4 w-full max-w-[1400px] px-4 sm:px-6 lg:px-8 font-mono text-[11px] sm:text-xs tracking-wider text-zinc-500">
         <span className="font-medium text-zinc-300">Tecnologia que Conecta</span>
-        <span className="mx-2 text-[#12cdb7]" aria-hidden="true">&bull;</span>
+        <span className="mx-2 text-[#00f0ff]" aria-hidden="true">&bull;</span>
         <span>Goioerê, PR</span>
       </p>
     </section>
@@ -753,7 +751,7 @@ function PortraitReveal({ src }: { src?: string }) {
           loading="lazy"
           decoding="async"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080b11]/55 via-transparent to-transparent pointer-events-none" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#060b13]/55 via-transparent to-transparent pointer-events-none" aria-hidden="true" />
       </motion.div>
     </div>
   );
@@ -773,7 +771,7 @@ function ExperienceTimeline({ items }: { items: ExperienceItem[] }) {
         whileInView={{ scaleY: 1 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 1.8, ease: EASE_OUT }}
-        className="absolute left-0 top-2 bottom-2 w-px origin-top bg-gradient-to-b from-[#4ef0dc] via-[#12cdb7] to-[#087a70]"
+        className="absolute left-0 top-2 bottom-2 w-px origin-top bg-gradient-to-b from-[#5cf6ff] via-[#00f0ff] to-[#6366f1]"
       />
 
       <div className="flex flex-col">
@@ -807,22 +805,22 @@ function TimelineItem({ item }: { item: ExperienceItem }) {
         aria-hidden="true"
         {...show(0, { scale: 0.2 })}
         className={`absolute -left-6 sm:-left-10 top-[2.6rem] sm:top-[3.15rem] -ml-1.5 h-3 w-3 rounded-full border-2 ${
-          isCurrent ? "border-[#4ef0dc] bg-[#12cdb7] live-dot" : "border-zinc-500 bg-[#080b11]"
+          isCurrent ? "border-[#5cf6ff] bg-[#00f0ff] live-dot" : "border-zinc-500 bg-[#060b13]"
         }`}
       />
-      <div className="relative rounded-xl border border-white/[0.07] bg-white/[0.02] p-5 sm:p-6 grid md:grid-cols-12 gap-4 md:gap-8 items-start transition-[border-color,background-color] duration-300 hover:border-[#12cdb7]/40 hover:bg-white/[0.035]">
+      <div className="relative rounded-xl border border-white/[0.07] bg-white/[0.02] p-5 sm:p-6 grid md:grid-cols-12 gap-4 md:gap-8 items-start transition-[border-color,background-color] duration-300 hover:border-[#00f0ff]/40 hover:bg-white/[0.035]">
         {/* Left Column: Company & Period */}
         <motion.div {...show(0.1, { x: -48 })} className="md:col-span-4 flex flex-col gap-1.5">
-          <span className="font-sans text-base sm:text-lg font-bold text-[#f4f7f6]">
+          <span className="font-sans text-base sm:text-lg font-bold text-[#ffffff]">
             {item.company}
           </span>
           <div className="flex flex-wrap items-center gap-2">
             <span className={`inline-flex items-center gap-1.5 font-mono text-xs px-2.5 py-0.5 rounded-full border ${
               isCurrent 
-                ? "text-[#4ef0dc] border-[#12cdb7]/40 bg-[#12cdb7]/10" 
+                ? "text-[#5cf6ff] border-[#00f0ff]/40 bg-[#00f0ff]/10" 
                 : "text-zinc-400 border-white/10 bg-white/[0.02]"
             }`}>
-              {isCurrent && <span className="h-1.5 w-1.5 rounded-full bg-[#12cdb7] animate-pulse" aria-hidden="true" />}
+              {isCurrent && <span className="h-1.5 w-1.5 rounded-full bg-[#00f0ff] animate-pulse" aria-hidden="true" />}
               <span>{item.period}</span>
             </span>
             {item.location && (
@@ -835,7 +833,7 @@ function TimelineItem({ item }: { item: ExperienceItem }) {
 
         {/* Right Column: Role, Description & Technologies */}
         <motion.div {...show(0.22, { y: 32 })} className="md:col-span-8 flex flex-col gap-3 min-w-0">
-          <h3 className="font-display text-lg sm:text-xl font-bold text-[#4ef0dc]">
+          <h3 className="font-display text-lg sm:text-xl font-bold text-[#5cf6ff]">
             {item.role}
           </h3>
           <p className="text-zinc-300 text-sm sm:text-base leading-relaxed text-pretty">
@@ -846,7 +844,7 @@ function TimelineItem({ item }: { item: ExperienceItem }) {
               {item.technologies.map((tech, tIdx) => (
                 <span
                   key={tIdx}
-                  className="font-mono text-[11px] sm:text-xs text-zinc-300 bg-white/[0.04] border border-white/10 px-2.5 py-1 rounded-md transition-colors duration-200 hover:border-[#12cdb7]/50 hover:text-[#f4f7f6]"
+                  className="font-mono text-[11px] sm:text-xs text-zinc-300 bg-white/[0.04] border border-white/10 px-2.5 py-1 rounded-md transition-colors duration-200 hover:border-[#00f0ff]/50 hover:text-[#ffffff]"
                 >
                   {tech}
                 </span>

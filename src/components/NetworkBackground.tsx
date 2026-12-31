@@ -54,9 +54,9 @@ export function NetworkBackground({
     const mouse = { x: -1000, y: -1000 };
 
     // Cores dos nós (a opacidade vem do globalAlpha)
-    const colors = ['#4ef0dc', '#12cdb7', '#f4f7f6', '#3d8bff'];
-    const LINK_COLOR = '#12cdb7';
-    const PACKET_COLOR = '#4ef0dc';
+    const colors = ['#5cf6ff', '#00f0ff', '#ffffff', '#6366f1'];
+    const LINK_COLOR = '#00f0ff';
+    const PACKET_COLOR = '#5cf6ff';
 
     const init = () => {
       nodes = [];

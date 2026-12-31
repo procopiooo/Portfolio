@@ -132,12 +132,12 @@ export function ClientsAdmin({
         </h3>
         <p className="text-sm text-zinc-300 leading-relaxed mb-2">
           No Supabase, abra <strong>SQL Editor → New query</strong>, cole o conteúdo do arquivo{' '}
-          <code className="font-mono text-[#4ef0dc]">supabase/migrations/20261223_clients.sql</code> do repositório e clique em <strong>Run</strong>.
+          <code className="font-mono text-[#5cf6ff]">supabase/migrations/20261223_clients.sql</code> do repositório e clique em <strong>Run</strong>.
         </p>
         <p className="text-sm text-zinc-400 leading-relaxed mb-4">
           Se você já rodou o SQL, rode também estas linhas no mesmo SQL Editor para liberar a tabela na API e atualizar o cache:
         </p>
-        <pre className="mb-4 overflow-x-auto rounded-xl border border-white/10 bg-[#080b11] p-4 font-mono text-xs text-[#4ef0dc]">{`grant select on public.clients to anon, authenticated;
+        <pre className="mb-4 overflow-x-auto rounded-xl border border-white/10 bg-[#060b13] p-4 font-mono text-xs text-[#5cf6ff]">{`grant select on public.clients to anon, authenticated;
 grant insert, update, delete on public.clients to authenticated;
 notify pgrst, 'reload schema';`}</pre>
         <p className="text-sm text-zinc-400 leading-relaxed mb-4">Confira também se rodou no mesmo projeto do Supabase que o site usa. Depois clique em "Verificar de novo".</p>
@@ -159,8 +159,8 @@ notify pgrst, 'reload schema';`}</pre>
     <div className="flex flex-col gap-8">
       <form onSubmit={handleSubmit} className="bg-[#0c1018] p-6 sm:p-8 rounded-3xl border border-white/10 shadow-xl">
         <div className="flex items-center justify-between gap-4 mb-6">
-          <h3 className="font-display text-lg sm:text-xl font-bold text-[#f4f7f6] flex items-center gap-2.5">
-            <Handshake size={20} className="text-[#4ef0dc]" />
+          <h3 className="font-display text-lg sm:text-xl font-bold text-[#ffffff] flex items-center gap-2.5">
+            <Handshake size={20} className="text-[#5cf6ff]" />
             <span>{editingId ? 'Editar Cliente' : 'Cadastrar Cliente'}</span>
           </h3>
           {editingId && (
@@ -183,7 +183,7 @@ notify pgrst, 'reload schema';`}</pre>
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors"
+                className="w-full bg-[#060b13] border border-white/15 focus:border-[#00f0ff] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors"
                 placeholder="Ex.: Uniquebase Software House"
                 required
               />
@@ -196,7 +196,7 @@ notify pgrst, 'reload schema';`}</pre>
                   type="url"
                   value={logo}
                   onChange={(e) => setLogo(e.target.value)}
-                  className="flex-1 min-w-0 bg-[#080b11] border border-white/15 focus:border-[#12cdb7] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors"
+                  className="flex-1 min-w-0 bg-[#060b13] border border-white/15 focus:border-[#00f0ff] rounded-xl px-4 py-3 text-white focus:outline-none transition-colors"
                   placeholder="Cole a URL da logo ou envie um arquivo"
                 />
                 <input type="file" accept="image/*" onChange={handleLogoUpload} ref={fileRef} className="hidden" id="client-logo-upload" />
@@ -204,7 +204,7 @@ notify pgrst, 'reload schema';`}</pre>
                   htmlFor="client-logo-upload"
                   className="cursor-pointer min-h-11 px-5 py-3 bg-[#121824] hover:bg-[#182030] border border-white/15 text-white rounded-xl transition-colors flex items-center justify-center gap-2 font-semibold text-xs sm:text-sm whitespace-nowrap"
                 >
-                  {uploading ? <div className="w-4 h-4 border-2 border-[#12cdb7] border-t-transparent rounded-full animate-spin" /> : <Upload size={16} />}
+                  {uploading ? <div className="w-4 h-4 border-2 border-[#00f0ff] border-t-transparent rounded-full animate-spin" /> : <Upload size={16} />}
                   {uploading ? 'Enviando...' : 'Enviar Logo'}
                 </label>
               </div>
@@ -214,7 +214,7 @@ notify pgrst, 'reload schema';`}</pre>
 
           <div className="flex flex-col items-center gap-2">
             <span className="text-xs font-mono uppercase tracking-wider text-zinc-400">Prévia</span>
-            <div className="h-24 w-24 rounded-2xl border border-white/10 bg-[#080b11] flex items-center justify-center overflow-hidden">
+            <div className="h-24 w-24 rounded-2xl border border-white/10 bg-[#060b13] flex items-center justify-center overflow-hidden">
               {logo ? (
                 <img src={logo} alt="Prévia da logo" className="h-full w-full object-contain p-3" referrerPolicy="no-referrer" />
               ) : (
@@ -227,9 +227,9 @@ notify pgrst, 'reload schema';`}</pre>
         <button
           type="submit"
           disabled={saving || uploading}
-          className="mt-8 w-full bg-[#12cdb7] hover:bg-[#4ef0dc] text-[#080b11] font-bold py-3.5 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98] disabled:opacity-50"
+          className="mt-8 w-full bg-[#00f0ff] hover:bg-[#5cf6ff] text-[#060b13] font-bold py-3.5 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98] disabled:opacity-50"
         >
-          {saving ? <div className="w-4 h-4 border-2 border-[#080b11] border-t-transparent rounded-full animate-spin" /> : <Check size={18} />}
+          {saving ? <div className="w-4 h-4 border-2 border-[#060b13] border-t-transparent rounded-full animate-spin" /> : <Check size={18} />}
           <span>{saving ? 'Salvando...' : editingId ? 'Salvar Alterações' : 'Adicionar Cliente'}</span>
         </button>
       </form>
@@ -239,14 +239,14 @@ notify pgrst, 'reload schema';`}</pre>
         <p className="text-xs text-zinc-500 mb-6">Aparecem no site na ordem de cadastro: o mais recente é o último ponto do caminho.</p>
         {loading ? (
           <div className="flex justify-center py-10">
-            <div className="w-6 h-6 border-2 border-[#12cdb7] border-t-transparent rounded-full animate-spin" />
+            <div className="w-6 h-6 border-2 border-[#00f0ff] border-t-transparent rounded-full animate-spin" />
           </div>
         ) : clients.length === 0 ? (
-          <p className="text-zinc-500 text-center py-12 bg-[#080b11] rounded-2xl border border-white/5">Nenhum cliente cadastrado ainda.</p>
+          <p className="text-zinc-500 text-center py-12 bg-[#060b13] rounded-2xl border border-white/5">Nenhum cliente cadastrado ainda.</p>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2">
             {clients.map((client, i) => (
-              <li key={client.id} className="flex items-center gap-4 bg-[#080b11] p-4 rounded-2xl border border-white/10 hover:border-white/20 transition-colors">
+              <li key={client.id} className="flex items-center gap-4 bg-[#060b13] p-4 rounded-2xl border border-white/10 hover:border-white/20 transition-colors">
                 <span className="font-mono text-xs text-zinc-500 tabular-nums w-6 text-right">{String(i + 1).padStart(2, '0')}</span>
                 <div className="h-14 w-14 shrink-0 rounded-xl border border-white/10 bg-[#0c1018] flex items-center justify-center overflow-hidden">
                   {client.logo ? (
@@ -255,9 +255,9 @@ notify pgrst, 'reload schema';`}</pre>
                     <Handshake size={18} className="text-zinc-600" />
                   )}
                 </div>
-                <span className="flex-1 min-w-0 font-semibold text-sm text-[#f4f7f6] truncate">{client.name}</span>
+                <span className="flex-1 min-w-0 font-semibold text-sm text-[#ffffff] truncate">{client.name}</span>
                 <div className="flex gap-2">
-                  <button type="button" onClick={() => handleEdit(client)} className="p-3 bg-[#12cdb7]/10 text-[#4ef0dc] rounded-xl hover:bg-[#12cdb7]/20 transition-colors" title="Editar" aria-label={`Editar ${client.name}`}><Edit2 size={16} /></button>
+                  <button type="button" onClick={() => handleEdit(client)} className="p-3 bg-[#00f0ff]/10 text-[#5cf6ff] rounded-xl hover:bg-[#00f0ff]/20 transition-colors" title="Editar" aria-label={`Editar ${client.name}`}><Edit2 size={16} /></button>
                   <button type="button" onClick={() => handleDelete(client)} className="p-3 bg-red-500/10 text-red-400 rounded-xl hover:bg-red-500/20 transition-colors" title="Remover" aria-label={`Remover ${client.name}`}><Trash2 size={16} /></button>
                 </div>
               </li>

@@ -146,10 +146,10 @@ export function CursorTrail() {
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
         // Duas passadas (halo largo e núcleo fino) no lugar de shadowBlur, que é caro
-        ctx.strokeStyle = `rgba(61, 139, 255, ${0.18 * life})`;
+        ctx.strokeStyle = `rgba(99, 102, 241, ${0.18 * life})`;
         ctx.lineWidth = 6 * life + 2;
         ctx.stroke();
-        ctx.strokeStyle = `rgba(78, 240, 220, ${0.6 * life})`;
+        ctx.strokeStyle = `rgba(92, 246, 255, ${0.6 * life})`;
         ctx.lineWidth = 1 + 2 * life;
         ctx.stroke();
       }
@@ -267,9 +267,9 @@ export function NetworkStatus({ className = '' }: { className?: string }) {
       <span className="inline-flex items-center gap-1.5">
         <span
           aria-hidden="true"
-          className={`h-1.5 w-1.5 rounded-full ${online ? 'live-dot bg-[#12cdb7]' : 'bg-red-400'}`}
+          className={`h-1.5 w-1.5 rounded-full ${online ? 'live-dot bg-[#00f0ff]' : 'bg-red-400'}`}
         />
-        <span className={online ? 'text-[#4ef0dc]' : 'text-red-300'}>{online ? 'online' : 'offline'}</span>
+        <span className={online ? 'text-[#5cf6ff]' : 'text-red-300'}>{online ? 'online' : 'offline'}</span>
       </span>
       <span title="Tempo desde que você abriu a página">
         uptime <span className="text-zinc-300">{formatUptime(uptime)}</span>

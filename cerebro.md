@@ -45,9 +45,9 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
    - **Sem botão de Currículo:** o botão e o PDF do currículo foram removidos do site a pedido do Mateus (dez/2026). Não recolocar sem ele pedir.
 
 3. **Identidade Visual Editorial (Sem Vícios de IA — `frontend-design` + `Logo.png`):**
-   - Paleta unificada em Grafite/Azul-Marinho Profundo (`#080b11`), superfícies arquitetônicas (`#0b0f18` / `#0c1018`), Branco Platina (`#f4f7f6`) e Aqua Neon (`#12cdb7` / `#4ef0dc`) com Azul Elétrico de apoio (`#3d8bff`), usados com precisão e sobriedade.
+   - Paleta da identidade visual (dez/2026, guia de marca do Mateus): Deep Obsidian (`#060B13`) no fundo, Dark Slate (`#1E293B`) nos cards, Pure White (`#FFFFFF`) no texto, Cyber Cyan (`#00F0FF`) como destaque principal, Electric Violet (`#6366F1`) como destaque secundário e Terminal Green (`#10B981`) só em código e prompts (`.text-code`).
    - **Zero clichês de template IA:** sem subtítulos ALL-CAPS com tracinho repetidos acima de cada seção, sem palavras isoladas coloridas no meio de parágrafos, sem caixinhas de ícone SaaS (`icon-in-a-box`), sem numeração falsa (`01–04`) na seção de Formação e sem botões falsos de janela macOS (`#ff5f56`, `#ffbd2e`, `#27c93f`) nos projetos.
-   - **No Rodapé (`footer`):** Exibir a logo sem o fundo preto (`/Logo-sem-fundo.png`) em destaque (`h-16 sm:h-20 md:h-24`).
+   - **No Rodapé (`footer`):** monograma `<MP/>` em texto (`MonogramTag`) com "Mateus Procópio" e "Tecnologia que Conecta" ao lado. A imagem `Logo-sem-fundo.png` saiu do rodapé com a identidade nova.
 
 4. **Projetos com Efeito de Empilhamento no Scroll (`Sticky Stacking Cards`):**
    - Em `src/components/ProjectCarousel.tsx`, os cards de projetos utilizam `position: sticky` com offset incremental (`calc(var(--stack-top) + index * var(--stack-step))`).
@@ -94,7 +94,7 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
 
 11. **Visual "painel de rede" (pedido do Mateus em dez/2026, `src/components/futuristic.tsx`):**
    - Malha de rede viva no fundo do site inteiro (`NetworkBackground` fixo, mais leve, que para enquanto o Hero está na tela) e reage ao mouse e ao toque.
-   - Cards de vidro (`.glass` + `.glass-hover`) com borda que acende em aqua no hover, em Sobre, Trajetória, Formação, Projetos, Clientes e Contato, com cantos de mira (`HudCorners`).
+   - Cards de vidro (`.glass` + `.glass-hover`) com borda que acende em ciano no hover, em Sobre, Trajetória, Formação, Projetos, Clientes e Contato, com cantos de mira (`HudCorners`).
    - H1 do Hero digitado como terminal (`TerminalHeading`), tag com prompt `~$`, números em fonte mono.
    - Linhas de varredura sutis (`.scanlines`), faixa de luz descendo só no desktop (`.scan-band`), glitch rápido quando cada título de seção entra na tela (`GlitchOnView`).
    - Rastro de luz do cursor só com mouse (`CursorTrail`).
@@ -116,7 +116,7 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
 | `src/components/NetworkBackground.tsx` | Canvas animado de nós, enlaces e pacotes de dados em Verde-Petróleo e Prata (todas as telas, pausa fora da viewport, estático com reduced-motion). |
 | `src/components/motion.tsx` | Primitivas de animação do redesign (Reveal, SplitHeading, DrawLine, Magnetic, Tilt, ScrollProgress, CursorSpotlight, Marquee). |
 | `src/components/AdminPanel.tsx` | Página dedicada de administração autenticada via Supabase para gerenciar projetos, textos, foto de perfil, formação e a seção "Onde Trabalhei". |
-| `src/index.css` | Configuração do Tailwind CSS v4 (`@theme`), fontes (`Inter`, `JetBrains Mono`, `Chakra Petch`), `.technical-grid` e regras de acessibilidade (`:focus-visible`, `scroll-margin-top`). |
+| `src/index.css` | Configuração do Tailwind CSS v4 (`@theme`), fontes (`Inter`, `Fira Code`, `Space Grotesk`), `.technical-grid` e regras de acessibilidade (`:focus-visible`, `scroll-margin-top`). |
 | `public/llms.txt` | Manifesto sintético estruturado em Markdown para leitura rápida por IAs e mecanismos de busca generativos (GEO / AI SEO). |
 | `public/llms-full.txt` | Documentação técnica aprofundada para mecanismos de busca por IA (padrão Answer.ai / Perplexity / ChatGPT Search), detalhando estudos de caso, arquitetura e serviços. |
 | `public/profile.webp` | Versão WebP ultraleve (~53 KB) da foto oficial de perfil para carregamento instantâneo (LCP otimizado), com fallback para `profile.png`. |
@@ -125,17 +125,19 @@ Qualquer IA que dê manutenção neste projeto **DEVE preservar** os seguintes c
 
 ---
 
-## 4. Paleta de Cores e Tipografia (Extraída de `public/Logo.png`)
+## 4. Paleta de Cores e Tipografia (Identidade visual de dez/2026)
 
-- **Fundo Principal (Carbono Matte):** `#0b0d0d` com textura `.technical-grid` sutil em Verde-Petróleo e Prata.
-- **Superfícies e Cards:** `#111515` / `#0e1111` com bordas `border-white/10` e `border-[#12cdb7]/30`.
-- **Destaques Primários (Aqua Neon, evolução do verde-petróleo da letra `P` e `PROCÓPIO`):** `#4ef0dc` (Aqua Claro), `#12cdb7` (Aqua Principal) e `#087a70` (Aqua Profundo). Paleta trocada a pedido do Mateus em dez/2026 (antes `#52c4b6` / `#2ca596` / `#156d62`).
-- **Destaque de apoio (Azul Elétrico):** `#3d8bff`, só em brilhos, glitch, rastro do cursor, fim do degradê do monograma e em parte dos nós da malha.
-- **Destaques Secundários (Prata Metálico / Branco Platina da letra `M` e `MATEUS`):** `#f4f7f6` (Branco Platina) e `#c9d1d0` (Prata Escovado).
+- **Fundo (Deep Obsidian):** `#060B13`, com grade de pontos sutil (`.technical-grid`).
+- **Cards (Dark Slate):** `#1E293B` translúcido nos cards `.glass-hover`, com bordas `border-white/10` que acendem em ciano.
+- **Destaque principal (Cyber Cyan):** `#00F0FF`, com `#5CF6FF` (claro) e `#0891B2` (profundo).
+- **Destaque secundário (Electric Violet):** `#6366F1`, nos degradês (ciano → violeta), no glitch e no sinal `/>` do monograma.
+- **Código (Terminal Green):** `#10B981`, em prompts (`$`, `~$`, `mateus@portfolio`) e nos indicadores de status das janelas.
+- **Texto (Pure White):** `#FFFFFF`.
+- **Monograma:** `<MP/>` no formato de tag — sinais em ciano/violeta e as iniciais em branco (`MonogramTag` no topo e no rodapé, `HeroMonogram` no início). Nunca usar nome ou iniciais de outra pessoa.
 - **Fontes:**
-  - `--font-display`: `"Chakra Petch"` (Títulos principais e cabeçalhos)
-  - `--font-sans`: `"Inter"` (Textos corridos, leitura limpa e assinatura `"TECNOLOGIA QUE CONECTA"`)
-  - `--font-mono`: `"JetBrains Mono"` (Tags técnicas, contadores `CASE 01`, metadados)
+  - `--font-display`: `"Space Grotesk"` (títulos e cabeçalhos)
+  - `--font-sans`: `"Inter"` (textos corridos e interface)
+  - `--font-mono`: `"Fira Code"` (código, tags técnicas, caminhos das janelas e metadados)
 
 ---
 
