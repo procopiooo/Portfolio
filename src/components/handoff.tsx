@@ -114,7 +114,7 @@ export function HorizontalHandoff({
 
         {/* Trilho de progresso da passagem, embaixo da barra de status */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-14 sm:top-16 h-px bg-white/[0.06]">
-          <motion.div style={{ scaleX: lineScale }} className="h-full origin-left bg-gradient-to-r from-[#4ef0dc] to-[#3d8bff]" />
+          <motion.div style={{ scaleX: lineScale }} className="h-full origin-left bg-gradient-to-r from-[#5cf6ff] to-[#6366f1]" />
         </div>
       </div>
     </div>

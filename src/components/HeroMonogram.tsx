@@ -1,7 +1,8 @@
 import { motion, useReducedMotion } from 'motion/react';
 
 /**
- * Monograma "MP" vetorial e animado, baseado na logo oficial (M em prata, P em aqua neon).
+ * Monograma <MP/> vetorial e animado, no formato de tag da identidade visual (dez/2026):
+ * os sinais < /> em ciano e violeta e as letras MP em branco.
  * As letras se desenham ao abrir a página, depois o conjunto flutua de leve,
  * com um anel de rede girando ao redor e pacotes de dados percorrendo o anel.
  */
@@ -29,17 +30,20 @@ export function HeroMonogram({ className = '' }: { className?: string }) {
       transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 2.4 }}
     >
       {/* Halo atrás do monograma */}
-      <div aria-hidden="true" className="absolute inset-[14%] rounded-full bg-[#12cdb7]/15 blur-[70px]" />
+      <div aria-hidden="true" className="absolute inset-[14%] rounded-full bg-[#00f0ff]/15 blur-[70px]" />
 
       <svg viewBox="0 0 600 600" className="relative h-full w-full overflow-visible" aria-hidden="true">
         <defs>
-          {/* Um degradê só, do prata (M) ao aqua neon e azul elétrico (P), fluindo de uma letra para a outra */}
+          {/* Letras em branco puro com um leve reflexo ciano no P, como no guia da marca */}
           <linearGradient id="mp-grad" gradientUnits="userSpaceOnUse" x1="3" y1="60" x2="450" y2="260">
             <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="40%" stopColor="#c9d1d0" />
-            <stop offset="62%" stopColor="#4ef0dc" />
-            <stop offset="84%" stopColor="#12cdb7" />
-            <stop offset="100%" stopColor="#3d8bff" />
+            <stop offset="70%" stopColor="#f1fbff" />
+            <stop offset="100%" stopColor="#b8f9ff" />
+          </linearGradient>
+          {/* Sinais de tag < /> em ciano, passando para violeta */}
+          <linearGradient id="mp-tag" gradientUnits="userSpaceOnUse" x1="100" y1="230" x2="540" y2="370">
+            <stop offset="0%" stopColor="#00f0ff" />
+            <stop offset="100%" stopColor="#6366f1" />
           </linearGradient>
           <filter id="mp-glow" x="-30%" y="-30%" width="160%" height="160%">
             <feGaussianBlur stdDeviation="6" result="b" />
@@ -61,15 +65,15 @@ export function HeroMonogram({ className = '' }: { className?: string }) {
             rotate: { duration: 60, repeat: Infinity, ease: 'linear' },
           }}
         >
-          <circle cx="300" cy="300" r="250" fill="none" stroke="rgba(18, 205, 183,0.22)" strokeWidth="1" />
+          <circle cx="300" cy="300" r="250" fill="none" stroke="rgba(0, 240, 255,0.22)" strokeWidth="1" />
           {ringNodes.map((deg) => {
             const rad = (deg * Math.PI) / 180;
             const x = 300 + 250 * Math.cos(rad);
             const y = 300 + 250 * Math.sin(rad);
             return (
               <g key={deg}>
-                <circle cx={x} cy={y} r="7" fill="rgba(18, 205, 183,0.22)" />
-                <circle cx={x} cy={y} r="3" fill="#4ef0dc" />
+                <circle cx={x} cy={y} r="7" fill="rgba(0, 240, 255,0.22)" />
+                <circle cx={x} cy={y} r="3" fill="#5cf6ff" />
               </g>
             );
           })}
@@ -79,7 +83,7 @@ export function HeroMonogram({ className = '' }: { className?: string }) {
         {!reduce && (
           <motion.circle
             r="4"
-            fill="#f4f7f6"
+            fill="#ffffff"
             filter="url(#mp-glow)"
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 1, 1, 0] }}
@@ -89,8 +93,15 @@ export function HeroMonogram({ className = '' }: { className?: string }) {
           </motion.circle>
         )}
 
+        {/* Sinais da tag <MP/>, que se desenham primeiro */}
+        <g fill="none" stroke="url(#mp-tag)" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" filter="url(#mp-glow)">
+          <motion.path d="M 150 240 L 106 300 L 150 360" {...draw(0.2, 0.8)} />
+          <motion.path d="M 446 372 L 472 228" {...draw(1.9, 0.5)} />
+          <motion.path d="M 500 240 L 544 300 L 500 360" {...draw(2.1, 0.8)} />
+        </g>
+
         {/* Monograma MP: M geométrico cuja perna direita é também a haste do P */}
-        <g transform="translate(76 135)">
+        <g transform="translate(178 215) scale(0.54)">
           {/* Contorno do M se desenhando... */}
           <motion.path
             d={M_SHAPE}

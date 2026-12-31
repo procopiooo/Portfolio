@@ -80,11 +80,11 @@ function getProjectTheme(_project: Project, index: number): ThemeConfig {
   const isTealAccent = index % 2 === 0;
   if (isTealAccent) {
     return {
-      topRule: 'border-t-[#12cdb7]',
+      topRule: 'border-t-[#00f0ff]',
       headerBg: 'bg-[#0e141f]',
       cardBg: 'bg-[#0b0f18]',
-      tagColor: 'text-[#4ef0dc]',
-      dotColor: 'bg-[#12cdb7]',
+      tagColor: 'text-[#5cf6ff]',
+      dotColor: 'bg-[#00f0ff]',
     };
   }
   return {
@@ -162,7 +162,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
         viewport={{ once: true, margin: '0px 0px -10% 0px' }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         onPointerMove={handleSpotlight}
-        className={`spotlight-card group relative w-full rounded-2xl sm:rounded-3xl ${theme.cardBg} border border-white/10 hover:border-[#12cdb7]/45 ${theme.topRule} border-t-2 overflow-hidden transition-[border-color,box-shadow] duration-300 shadow-[0_-24px_48px_rgba(0,0,0,0.92),0_24px_60px_-12px_rgba(0,0,0,0.95)] hover:shadow-[0_-24px_48px_rgba(0,0,0,0.92),0_24px_60px_-12px_rgba(0,0,0,0.95),0_0_40px_-10px_rgba(18,205,183,0.45)]`}
+        className={`spotlight-card group relative w-full rounded-2xl sm:rounded-3xl ${theme.cardBg} border border-white/10 hover:border-[#00f0ff]/45 ${theme.topRule} border-t-2 overflow-hidden transition-[border-color,box-shadow] duration-300 shadow-[0_-24px_48px_rgba(0,0,0,0.92),0_24px_60px_-12px_rgba(0,0,0,0.95)] hover:shadow-[0_-24px_48px_rgba(0,0,0,0.92),0_24px_60px_-12px_rgba(0,0,0,0.95),0_0_40px_-10px_rgba(0,240,255,0.45)]`}
       >
         <HudCorners />
         {/* 
@@ -186,7 +186,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
             <span className={`h-2 w-2 rounded-full ${theme.dotColor} shrink-0`} aria-hidden="true" />
 
             {/* Project Title */}
-            <span className="font-display font-bold text-sm sm:text-base lg:text-lg text-[#f4f7f6] truncate group-hover:text-[#4ef0dc] transition-colors">
+            <span className="font-display font-bold text-sm sm:text-base lg:text-lg text-[#ffffff] truncate group-hover:text-[#5cf6ff] transition-colors">
               {project.title}
             </span>
 
@@ -204,8 +204,8 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
               </span>
             )}
             {project.link ? (
-              <span className="inline-flex items-center gap-1.5 text-[#4ef0dc] text-[11px] font-mono">
-                <span className="live-dot w-1.5 h-1.5 rounded-full bg-[#12cdb7]" />
+              <span className="inline-flex items-center gap-1.5 text-[#5cf6ff] text-[11px] font-mono">
+                <span className="live-dot w-1.5 h-1.5 rounded-full bg-[#00f0ff]" />
                 <span className="hidden sm:inline">Online</span>
               </span>
             ) : (
@@ -231,11 +231,11 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                 </span>
               </div>
 
-              <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-[#f4f7f6] tracking-tight mb-4 text-balance">
+              <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-[#ffffff] tracking-tight mb-4 text-balance">
                 <button
                   type="button"
                   onClick={() => onOpenDetails(project, activeImageIdx)}
-                  className="text-left hover:text-[#4ef0dc] transition-colors cursor-pointer"
+                  className="text-left hover:text-[#5cf6ff] transition-colors cursor-pointer"
                 >
                   {project.title}
                 </button>
@@ -251,7 +251,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                 {project.technologies.map((tech, idx) => (
                   <span 
                     key={idx}
-                    className="text-[11px] sm:text-xs font-mono text-zinc-300 bg-white/[0.03] border border-white/10 px-2.5 sm:px-3 py-1 rounded-md transition-colors duration-200 hover:border-[#12cdb7]/50 hover:text-[#f4f7f6]"
+                    className="text-[11px] sm:text-xs font-mono text-zinc-300 bg-white/[0.03] border border-white/10 px-2.5 sm:px-3 py-1 rounded-md transition-colors duration-200 hover:border-[#00f0ff]/50 hover:text-[#ffffff]"
                   >
                     {tech}
                   </span>
@@ -266,7 +266,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group/cta inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#f4f7f6] text-[#080b11] hover:bg-[#4ef0dc] transition-colors"
+                  className="group/cta inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#ffffff] text-[#060b13] hover:bg-[#5cf6ff] transition-colors"
                 >
                   <span>Acessar Projeto</span>
                   <ArrowUpRight size={16} aria-hidden="true" className="transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
@@ -275,7 +275,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                 <button
                   type="button"
                   onClick={() => onOpenDetails(project, activeImageIdx)}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#f4f7f6] text-[#080b11] hover:bg-[#4ef0dc] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#ffffff] text-[#060b13] hover:bg-[#5cf6ff] transition-colors cursor-pointer"
                 >
                   <span>Inspecionar Arquitetura</span>
                   <Eye size={16} aria-hidden="true" />
@@ -285,7 +285,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
               <button
                 type="button"
                 onClick={() => onOpenDetails(project, activeImageIdx)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-medium text-zinc-300 hover:text-[#f4f7f6] bg-white/[0.03] hover:bg-white/[0.07] border border-white/12 hover:border-white/25 transition-colors text-center cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-medium text-zinc-300 hover:text-[#ffffff] bg-white/[0.03] hover:bg-white/[0.07] border border-white/12 hover:border-white/25 transition-colors text-center cursor-pointer"
               >
                 <span>Especificações &amp; Telas</span>
                 <Maximize2 size={14} aria-hidden="true" className="text-zinc-400" />
@@ -301,7 +301,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
               {/* Minimalist Frame Top Bar */}
               <div className="flex items-center justify-between px-3.5 sm:px-4 py-2 bg-[#090d14] border-b border-white/[0.07] select-none">
                 <div className="flex items-center gap-1.5 text-[11px] font-mono text-zinc-400 min-w-0">
-                  <Lock size={10} aria-hidden="true" className="text-[#12cdb7] shrink-0" />
+                  <Lock size={10} aria-hidden="true" className="text-[#00f0ff] shrink-0" />
                   <span className="truncate">{displayUrl}</span>
                 </div>
 
@@ -311,7 +311,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                   onClick={() => onOpenDetails(project, activeImageIdx)}
                   title="Expandir imagem"
                   aria-label={`Expandir imagem do projeto ${project.title}`}
-                  className="p-1 rounded text-zinc-400 hover:text-[#f4f7f6] hover:bg-white/10 transition-colors cursor-pointer"
+                  className="p-1 rounded text-zinc-400 hover:text-[#ffffff] hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <Maximize2 size={13} aria-hidden="true" />
                 </button>
@@ -329,7 +329,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                 role="button"
                 tabIndex={0}
                 aria-label={`Ampliar captura de tela de ${project.title}`}
-                className="relative aspect-[16/10] bg-[#080b11] overflow-hidden cursor-pointer group/image"
+                className="relative aspect-[16/10] bg-[#060b13] overflow-hidden cursor-pointer group/image"
               >
                 <img 
                   src={currentDisplayImage} 
@@ -344,7 +344,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
 
                 {/* Hover overlay hint */}
                 <div className="absolute inset-0 bg-black/35 opacity-0 group-hover/image:opacity-100 transition-opacity duration-200 flex items-center justify-center pointer-events-none">
-                  <div className="px-3.5 py-1.5 rounded-full bg-[#080b11]/85 backdrop-blur-md border border-white/20 text-[#f4f7f6] font-mono text-xs flex items-center gap-2">
+                  <div className="px-3.5 py-1.5 rounded-full bg-[#060b13]/85 backdrop-blur-md border border-white/20 text-[#ffffff] font-mono text-xs flex items-center gap-2">
                     <Maximize2 size={12} aria-hidden="true" />
                     <span>Ampliar visualização</span>
                   </div>
@@ -359,7 +359,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                         e.stopPropagation();
                         setActiveImageIdx((prev) => (prev - 1 + images.length) % images.length);
                       }}
-                      className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#080b11]/75 hover:bg-[#f4f7f6] hover:text-[#080b11] text-[#f4f7f6] flex items-center justify-center backdrop-blur-md transition-colors border border-white/15 z-20 cursor-pointer"
+                      className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#060b13]/75 hover:bg-[#ffffff] hover:text-[#060b13] text-[#ffffff] flex items-center justify-center backdrop-blur-md transition-colors border border-white/15 z-20 cursor-pointer"
                       title="Imagem anterior"
                       aria-label="Imagem anterior"
                     >
@@ -371,7 +371,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                         e.stopPropagation();
                         setActiveImageIdx((prev) => (prev + 1) % images.length);
                       }}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#080b11]/75 hover:bg-[#f4f7f6] hover:text-[#080b11] text-[#f4f7f6] flex items-center justify-center backdrop-blur-md transition-colors border border-white/15 z-20 cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#060b13]/75 hover:bg-[#ffffff] hover:text-[#060b13] text-[#ffffff] flex items-center justify-center backdrop-blur-md transition-colors border border-white/15 z-20 cursor-pointer"
                       title="Próxima imagem"
                       aria-label="Próxima imagem"
                     >
@@ -379,7 +379,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                     </button>
 
                     {/* Image indicator dots */}
-                    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 bg-[#080b11]/75 backdrop-blur-md rounded-full border border-white/15 z-20">
+                    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 bg-[#060b13]/75 backdrop-blur-md rounded-full border border-white/15 z-20">
                       {images.map((_, idx) => (
                         <button
                           type="button"
@@ -390,7 +390,7 @@ function ProjectCard({ project, index, total, onOpenDetails }: ProjectCardProps)
                           }}
                           aria-label={`Ver imagem ${idx + 1} de ${images.length}`}
                           className={`h-1.5 rounded-full transition-[width,background-color] cursor-pointer ${
-                            idx === activeImageIdx ? 'w-4 bg-[#4ef0dc]' : 'w-1.5 bg-white/40 hover:bg-white/70'
+                            idx === activeImageIdx ? 'w-4 bg-[#5cf6ff]' : 'w-1.5 bg-white/40 hover:bg-white/70'
                           }`}
                         />
                       ))}
@@ -552,7 +552,7 @@ export function ProjectCarousel() {
                         e.stopPropagation(); 
                         setModalImageIndex((prev) => (prev - 1 + modalImages.length) % modalImages.length); 
                       }}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 bg-[#080b11]/80 hover:bg-[#f4f7f6] hover:text-[#080b11] text-[#f4f7f6] rounded-full transition-colors backdrop-blur-md border border-white/15 cursor-pointer"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 bg-[#060b13]/80 hover:bg-[#ffffff] hover:text-[#060b13] text-[#ffffff] rounded-full transition-colors backdrop-blur-md border border-white/15 cursor-pointer"
                       aria-label="Imagem anterior"
                     >
                       <ChevronLeft size={20} aria-hidden="true" />
@@ -563,13 +563,13 @@ export function ProjectCarousel() {
                         e.stopPropagation(); 
                         setModalImageIndex((prev) => (prev + 1) % modalImages.length); 
                       }}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 bg-[#080b11]/80 hover:bg-[#f4f7f6] hover:text-[#080b11] text-[#f4f7f6] rounded-full transition-colors backdrop-blur-md border border-white/15 cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 bg-[#060b13]/80 hover:bg-[#ffffff] hover:text-[#060b13] text-[#ffffff] rounded-full transition-colors backdrop-blur-md border border-white/15 cursor-pointer"
                       aria-label="Próxima imagem"
                     >
                       <ChevronRight size={20} aria-hidden="true" />
                     </button>
 
-                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1 bg-[#080b11]/80 backdrop-blur-md rounded-full border border-white/15 z-20">
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1 bg-[#060b13]/80 backdrop-blur-md rounded-full border border-white/15 z-20">
                       {modalImages.map((_, idx) => (
                         <button 
                           type="button"
@@ -580,7 +580,7 @@ export function ProjectCarousel() {
                           }}
                           aria-label={`Ver imagem ${idx + 1} de ${modalImages.length}`}
                           className={`h-2 rounded-full transition-[width,background-color] cursor-pointer ${
-                            idx === modalImageIndex ? 'bg-[#4ef0dc] w-5' : 'bg-white/30 hover:bg-white/60 w-2'
+                            idx === modalImageIndex ? 'bg-[#5cf6ff] w-5' : 'bg-white/30 hover:bg-white/60 w-2'
                           }`}
                         />
                       ))}
@@ -592,18 +592,18 @@ export function ProjectCarousel() {
               {/* Modal Body: Description & Details */}
               <div className="w-full p-6 sm:p-10 flex flex-col overflow-y-auto">
                 <div className="flex items-center justify-between gap-3 mb-4">
-                  <span className="font-mono text-xs text-[#4ef0dc]">
+                  <span className="font-mono text-xs text-[#5cf6ff]">
                     {selectedProject.category}
                   </span>
                   {selectedProject.link && (
-                    <span className="text-[#4ef0dc] font-mono text-xs flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#12cdb7]" />
+                    <span className="text-[#5cf6ff] font-mono text-xs flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#00f0ff]" />
                       Online
                     </span>
                   )}
                 </div>
 
-                <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#f4f7f6] mb-6 leading-tight text-balance">
+                <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#ffffff] mb-6 leading-tight text-balance">
                   {selectedProject.title}
                 </h3>
 
@@ -628,7 +628,7 @@ export function ProjectCarousel() {
                       href={selectedProject.link} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="w-full py-3.5 sm:py-4 bg-[#f4f7f6] hover:bg-[#4ef0dc] text-[#080b11] font-semibold rounded-full flex items-center justify-center gap-2 transition-colors"
+                      className="w-full py-3.5 sm:py-4 bg-[#ffffff] hover:bg-[#5cf6ff] text-[#060b13] font-semibold rounded-full flex items-center justify-center gap-2 transition-colors"
                     >
                       <span>Acessar Aplicação Online</span>
                       <ExternalLink size={17} aria-hidden="true" />

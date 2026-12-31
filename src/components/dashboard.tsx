@@ -7,6 +7,7 @@ import {
   Handshake,
   Home,
   Send,
+  Terminal,
   User,
 } from 'lucide-react';
 import { GlitchOnView, HudCorners, formatUptime, useNetworkStats } from './futuristic';
@@ -57,6 +58,21 @@ function useClock() {
 }
 
 /* --------------------------------------------------------------------------
+   Monograma em formato de tag: <MP/>
+   -------------------------------------------------------------------------- */
+
+/** O monograma da identidade visual em texto: sinais de tag em ciano e as iniciais em branco. */
+export function MonogramTag({ className = '' }: { className?: string }) {
+  return (
+    <span aria-hidden="true" className={`font-display font-bold tracking-tight ${className}`}>
+      <span className="text-[#00f0ff] drop-shadow-[0_0_8px_rgba(0,240,255,0.6)]">&lt;</span>
+      <span className="text-[#ffffff]">MP</span>
+      <span className="text-[#6366f1] drop-shadow-[0_0_8px_rgba(99,102,241,0.6)]">/&gt;</span>
+    </span>
+  );
+}
+
+/* --------------------------------------------------------------------------
    Barra de status fixa no topo
    -------------------------------------------------------------------------- */
 
@@ -77,21 +93,16 @@ export function StatusBar({
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, delay: 0.1, ease: EASE_OUT }}
-      className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#080b11]/85 backdrop-blur-md"
+      className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#060b13]/85 backdrop-blur-md"
     >
       <div className="mx-auto flex h-14 sm:h-16 w-full max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
           href="#hero"
           onClick={(e) => onNavigate(e, 'hero')}
-          className="group inline-flex min-h-11 items-center gap-2.5 [perspective:600px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#12cdb7]"
+          className="group inline-flex min-h-11 items-center gap-2.5 [perspective:600px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00f0ff]"
         >
-          <span
-            aria-hidden="true"
-            className="grid h-8 w-8 place-items-center rounded-lg border border-[#12cdb7]/40 bg-[#12cdb7]/10 font-display text-xs font-bold text-[#4ef0dc]"
-          >
-            MP
-          </span>
-          <span className="inline-block origin-center font-sans text-sm sm:text-base font-semibold tracking-tight text-[#f4f7f6] transition-transform duration-300 ease-in-out [transform-style:preserve-3d] group-hover:[transform:rotateX(360deg)]">
+          <MonogramTag className="text-sm sm:text-base" />
+          <span className="inline-block origin-center font-sans text-sm sm:text-base font-semibold tracking-tight text-[#ffffff] transition-transform duration-300 ease-in-out [transform-style:preserve-3d] group-hover:[transform:rotateX(360deg)]">
             Mateus Procópio
           </span>
         </a>
@@ -107,14 +118,14 @@ export function StatusBar({
                 onClick={(e) => onNavigate(e, item.id)}
                 aria-current={on ? 'true' : undefined}
                 className={`relative rounded-md px-3 py-2 font-mono text-xs transition-colors ${
-                  on ? 'text-[#4ef0dc]' : 'text-zinc-400 hover:text-[#f4f7f6]'
+                  on ? 'text-[#5cf6ff]' : 'text-zinc-400 hover:text-[#ffffff]'
                 }`}
               >
                 {on && (
                   <motion.span
                     layoutId="nav-active"
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-md border border-[#12cdb7]/40 bg-[#12cdb7]/10"
+                    className="absolute inset-0 rounded-md border border-[#00f0ff]/40 bg-[#00f0ff]/10"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -126,7 +137,7 @@ export function StatusBar({
 
         <div className="flex items-center gap-3">
           <span className="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] tabular-nums text-zinc-500">
-            <span className="live-dot h-1.5 w-1.5 rounded-full bg-[#12cdb7]" aria-hidden="true" />
+            <span className="live-dot h-1.5 w-1.5 rounded-full bg-[#00f0ff]" aria-hidden="true" />
             <span>GOIOERÊ {time}</span>
           </span>
           <a
@@ -134,9 +145,9 @@ export function StatusBar({
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Entrar em contato via WhatsApp"
-            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#12cdb7]/40 bg-[#12cdb7]/10 px-4 py-2 text-xs sm:text-sm font-medium text-[#f4f7f6] transition-[border-color,background-color,transform] duration-200 hover:border-[#4ef0dc] hover:bg-[#12cdb7]/20 active:scale-[0.98]"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#00f0ff]/40 bg-[#00f0ff]/10 px-4 py-2 text-xs sm:text-sm font-medium text-[#ffffff] transition-[border-color,background-color,transform] duration-200 hover:border-[#5cf6ff] hover:bg-[#00f0ff]/20 active:scale-[0.98]"
           >
-            <span className="live-dot h-1.5 w-1.5 rounded-full bg-[#4ef0dc]" aria-hidden="true" />
+            <span className="live-dot h-1.5 w-1.5 rounded-full bg-[#5cf6ff]" aria-hidden="true" />
             <span>Meu WhatsApp</span>
           </a>
         </div>
@@ -189,14 +200,14 @@ export function MobileDock({
                 onClick={(e) => onNavigate(e, item.id)}
                 aria-current={on ? 'true' : undefined}
                 className={`relative flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-medium transition-colors ${
-                  on ? 'text-[#4ef0dc]' : 'text-zinc-400'
+                  on ? 'text-[#5cf6ff]' : 'text-zinc-400'
                 }`}
               >
                 {on && (
                   <motion.span
                     layoutId="dock-active"
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-xl bg-[#12cdb7]/12 border border-[#12cdb7]/30"
+                    className="absolute inset-0 rounded-xl bg-[#00f0ff]/12 border border-[#00f0ff]/30"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -245,22 +256,22 @@ export function Window({
     <>
       <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] px-4 sm:px-6 py-3 font-mono text-[11px] sm:text-xs">
         <span className="flex min-w-0 items-center gap-2.5 text-zinc-400">
-          <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-sm bg-[#12cdb7] shadow-[0_0_10px_rgba(18,205,183,0.8)]" />
+          <Terminal size={14} aria-hidden="true" className="shrink-0 text-[#00f0ff] drop-shadow-[0_0_6px_rgba(0,240,255,0.7)]" />
           <span className="truncate">
-            <span className="text-[#4ef0dc]">mateus@portfolio</span>
+            <span className="text-code">mateus@portfolio</span>
             <span className="text-zinc-600">:</span>
             <span className="text-zinc-300">{path}</span>
           </span>
         </span>
         <span className="inline-flex shrink-0 items-center gap-1.5 text-zinc-500">
-          <span aria-hidden="true" className="live-dot h-1.5 w-1.5 rounded-full bg-[#12cdb7]" />
+          <span aria-hidden="true" className="live-dot h-1.5 w-1.5 rounded-full bg-[#10b981]" />
           {status}
         </span>
       </div>
       <div className="px-5 sm:px-8 lg:px-10 pt-7 sm:pt-9">
         <GlitchOnView>
-          <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#f4f7f6] text-balance">
-            <span aria-hidden="true" className="mr-2 font-mono text-[0.55em] align-middle text-[#12cdb7]">&gt;</span>
+          <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#ffffff] text-balance">
+            <span aria-hidden="true" className="mr-2 font-mono text-[0.55em] align-middle text-[#00f0ff]">&gt;</span>
             {title}
           </h2>
         </GlitchOnView>
@@ -322,7 +333,7 @@ export function StatModule({
     >
       <HudCorners />
       <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-zinc-500">{label}</p>
-      <div className="mt-1.5 font-mono text-sm sm:text-base tabular-nums text-[#f4f7f6]">{children}</div>
+      <div className="mt-1.5 font-mono text-sm sm:text-base tabular-nums text-[#ffffff]">{children}</div>
     </motion.div>
   );
 }
@@ -345,7 +356,7 @@ export function StackTicker({ items }: { items: string[] }) {
           animate={{ y: '0%', opacity: 1 }}
           exit={{ y: '-100%', opacity: 0 }}
           transition={{ duration: 0.4, ease: EASE_OUT }}
-          className="inline-block text-[#4ef0dc]"
+          className="inline-block text-[#5cf6ff]"
         >
           {items[i]}
         </motion.span>
@@ -359,7 +370,7 @@ export function NetworkModuleValue() {
   const { online, uptime, ping } = useNetworkStats();
   return (
     <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-      <span className={online ? 'text-[#4ef0dc]' : 'text-red-300'}>{ping === null ? '-- ms' : `${ping} ms`}</span>
+      <span className={online ? 'text-[#5cf6ff]' : 'text-red-300'}>{ping === null ? '-- ms' : `${ping} ms`}</span>
       <span className="text-xs text-zinc-500">up {formatUptime(uptime)}</span>
     </span>
   );
